@@ -75,4 +75,4 @@ This repository is generated from a radio that runs every day: an English copy i
 
 ## Licence
 
-[WTFPL](LICENSE), without any warranty. Bundled: [hls.js](licenses/hls.js.txt) (Apache 2.0), [Anton](licenses/anton.txt) (OFL 1.1) and [Pictos](https://github.com/philament-club/pictos), the drawings that replace the emoji (WTFPL). The first two keep their own licences; the covers in the pictures belong to their owners.
+[WTFPL](LICENSE), without any warranty. Bundled: [hls.js](licenses/hls.js.txt) (Apache 2.0), [Anton](licenses/anton.txt) (OFL 1.1) and [Pictos](https://github.com/philament-club/pictos), the drawings that replace the emoji ([OFL 1.1](licenses/pictos.txt)). These three keep their own licences; the covers in the pictures belong to their owners.
