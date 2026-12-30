@@ -107,7 +107,12 @@ def track_info(path, size, mtime):
         album, year = release(mutagen.File(ROOT / path), p.parent.name)
     except Exception as e:
         print(f"  unreadable tags: {path} ({e})", file=sys.stderr)
-    return {"p": path, "a": a or p.parts[2 if p.parts[1] == "_Unsorted" else 1], "t": t or re.sub(r"^[\d-]+ ", "", p.stem),
+    t = t or re.sub(r"^[\d-]+ ", "", p.stem)
+    if not a and p.parts[1] == "_Unsorted" and (m := re.fullmatch(r"(?!\d+ -)(.+?) ?- (.+)", t)):
+        a, t = m[1], m[2]
+    folder = p.parts[2 if p.parts[1] == "_Unsorted" else 1]
+    # the folder of a mixed bag may carry someone's name, and the artist is public
+    return {"p": path, "a": a or ("Unknown artist" if re.match("unsorted", folder, re.I) else folder), "t": t,
             "al": p.parent.name, "album": album, "year": year, "d": round(d, 1), "s": size, "m": mtime}
 
 
