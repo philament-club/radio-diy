@@ -1298,8 +1298,16 @@ def change_schedule(entries):
     save("schedule.json", entries)
 
 
+def past_slots():
+    """One-off slots already played, latest first: the studio can schedule them again."""
+    t = time.time()
+    r = [e | {"tracks": slot_tracks(e, o[0][0]), "next": o[0][0], "minutes": round((o[0][1] - o[0][0]) / 60)}
+         for e in slots() if not e["weekly"] and (o := occurrences(e, 0, t)) and o[0][1] <= t]
+    return sorted(r, key=lambda e: -e["next"])
+
+
 def schedule():
-    """For the studio: past one-off slots are gone."""
+    """For the studio: past one-off slots are in past_slots."""
     t = time.time()
     playable = lambda l: [p for p in l if p not in removed and p in index()]
     removed = set(load("removed.json", []))
@@ -1438,7 +1446,7 @@ class Handler(BaseHTTPRequestHandler):
                     self.reply([{k: f[k] for k in ("p", "a", "t", "al", "d")} | {"track_id": track_key(f["p"]), "out": f["p"] in removed, "g": genres_of(f), "auto": auto(f), "tags": tags.get(f["p"], []), "last": last.get(track_key(f["p"]), 0)} for f in index().values()])
                 case "GET", "/api/state":
                     self.reply({"draft": load("draft.json", {"set": [], "base": []}),
-                                 "on_air": on_air(), "reserve": reserve_sets(), "people": personal_sets(), "announcement": announcement(), "schedule": schedule(), "synonyms": genres()[1], "labels": {n: l["emoji"] for n, l in labels().items()}})
+                                 "on_air": on_air(), "reserve": reserve_sets(), "people": personal_sets(), "announcement": announcement(), "schedule": schedule(), "past": past_slots(), "synonyms": genres()[1], "labels": {n: l["emoji"] for n, l in labels().items()}})
                 case "GET", "/api/dashboard" | "/api/totals":
                     self.reply(dashboard(names=True))
                 case "GET", "/api/analysis":

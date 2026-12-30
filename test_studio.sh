@@ -257,6 +257,10 @@ def refused(f, *a):
     try: f(*a)
     except studio.StudioError: return True
 # written before lists had a date
+# one-off slots already played stay at hand, latest first
+gone = lambda n, **k: {"id": f"{-n:08}", "name": str(n), "tracks": [one], "date": day(n), "from": "10:00", "to": "", "weekly": False} | k
+studio.save("schedule.json", [gone(-3), gone(-2), gone(-9, weekly=True), gone(2)])
+assert [e["name"] for e in studio.past_slots()] == ["-2", "-3"] and sorted(e["name"] for e in studio.schedule()) == ["-9", "2"]
 studio.save("schedule.json", [{"id": "aaaaaaaa", "name": "Old", "tracks": [one], "date": day(-12), "from": "10:00", "to": "", "weekly": True}])
 e = get("Old"); assert e["lists"] == {monday(2): [one]} and e["tracks"] == [one]
 studio.fill_slot("aaaaaaaa", [two], day(9)); e = get("Old")

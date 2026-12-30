@@ -106,7 +106,7 @@ dialog{width:min(420px,calc(100vw - 28px));padding:20px;background:var(--green);
 table:has([data-act=remove]) .c-a{width:138px}
 #schedule{flex:1;min-height:0;overflow:auto;display:grid;grid-template-columns:minmax(320px,420px) minmax(0,1fr)}#schedule>*{padding:22px}#schedule form{border-right:4px solid var(--black)}#schedule h2{font:400 27px/1.15 Pictos,EmojiTitle,Anton,Impact,sans-serif;text-transform:uppercase;margin:0 0 14px}#schedule p{max-width:62ch}#schedule a{color:inherit;font-weight:700}
 #schedule label:not(.check){display:block;font-weight:700;margin-bottom:12px}#schedule label:not(.check) :is(input,select,textarea){font:inherit;display:block;width:100%;margin-top:4px;padding:9px 11px;min-height:44px;background:var(--white);border:3px solid var(--black);border-radius:0;font-weight:400}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}#schedule .check{font-weight:700;margin-bottom:12px}#slot-reply{font-weight:700}#slot-reply:empty,#slot-hint:empty{display:none}#slot-cancel{width:100%;padding:12px;margin-top:8px}#slots .do{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}#slot-add{width:100%;padding:12px;margin-top:8px}
-#slots{list-style:none;margin:0 0 16px;padding:0}#slots li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 0;border-top:2px solid var(--black)}#slots b{font-size:18px;overflow-wrap:anywhere}@media(max-width:560px){#slots li{grid-template-columns:minmax(0,1fr)}#slots .do{justify-content:flex-start}}
+#slots,#past{list-style:none;margin:0 0 16px;padding:0}:is(#slots,#past) li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 0;border-top:2px solid var(--black)}:is(#slots,#past) b{font-size:18px;overflow-wrap:anywhere}@media(max-width:560px){:is(#slots,#past) li{grid-template-columns:minmax(0,1fr)}:is(#slots,#past) .do{justify-content:flex-start}}
 #schedule section{container-type:inline-size}#slots-head{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between;margin-bottom:14px}#schedule #slots-head h2{margin:0}#slots-head button,#week-nav button,#slot-more button{padding:8px 14px;min-height:44px}#schedule textarea{resize:none;overflow:hidden;line-height:1.4}#slot-sets{border:3px solid var(--black);margin-bottom:12px}#slot-sets summary{padding:10px 11px;font-weight:700;cursor:pointer}#slot-sets div{max-height:236px;overflow:auto;border-top:3px solid var(--black);padding:6px 11px}#schedule #slot-sets .check{display:flex;align-items:center;gap:8px;margin:0;padding:7px 0}#slot-sets input{margin:0;flex:none}#days .slot .word{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden}#slot-more{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
 #week-nav{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-bottom:14px}#week-nav b{font-size:18px}#days{list-style:none;margin:0 0 16px;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border:4px solid var(--black)}#days>li{display:flex;flex-direction:column;min-height:380px;min-width:0}#days>li+li{border-left:4px solid var(--black)}
 #days h3{font:400 20px/1.15 Pictos,EmojiTitle,Anton,Impact,sans-serif;text-transform:uppercase;margin:0;padding:10px;border-bottom:4px solid var(--black)}#days .today h3{background:var(--black);color:var(--green)}#days .past h3{color:#1119}#days button{border:0;width:100%;text-align:left;padding:12px 10px;white-space:normal;overflow-wrap:anywhere}#days .slot{display:block;background:var(--c);color:var(--black);border-bottom:4px solid var(--black);font-weight:400}#days .slot :is(b,span,strong){display:block}#schedule .word{display:block;font-style:italic;margin-top:4px;overflow-wrap:anywhere}#days .slot span:first-child{font:400 30px/1.1 Pictos,EmojiTitle,Anton,Impact,sans-serif}#days .slot strong{margin:4px 0;font-size:17px;line-height:1.2}#days .slot:is(:hover,[aria-pressed=true]){background:var(--black)!important;color:var(--c)!important}#days .add{flex:1;display:flex;align-items:flex-start;min-height:44px}
@@ -137,7 +137,7 @@ table:has([data-act=remove]) .c-a{width:138px}
 </main>
 <div id="dashboard" hidden></div>
 <div id="schedule" hidden><form><h2 id="slot-title">New slot</h2><div id="slot-what"><label>Search for a set or a playlist<input type="search" id="slot-q" placeholder="Name, artist or title" autocomplete="off" enterkeyhint="done"></label><label>What plays<select id="slot-set"></select></label></div><details id="slot-sets" hidden><summary></summary><div></div></details><label>Its name on the page<input id="slot-name" required maxlength="40" placeholder="Funk night" autocomplete="off"></label><label>On<input type="date" id="slot-date" required></label><div class="two"><label>From<input type="time" id="slot-from" value="20:00" required></label><label><span id="slot-to-label">To (optional)</span><input type="time" id="slot-to"></label></div><label class="check"><input type="checkbox" id="slot-weekly"> Every week</label><label>A few words on the page (optional)<textarea id="slot-text" rows="3" maxlength="300"></textarea></label><div id="slot-note-box" hidden><label>Extra words for a single week<select id="slot-week"></select></label><label>These words<textarea id="slot-note" rows="3" maxlength="300"></textarea></label></div><p id="slot-hint"></p><p id="slot-reply" role="status"></p><button class="strong" id="slot-add">Add to the programme</button><div id="slot-more" hidden></div><button type="button" id="slot-cancel" hidden>Cancel</button></form>
-<section><div id="slots-head"><h2>Coming up</h2><div class="grp" id="slot-views" role="group" aria-label="Programme layout"><button type="button" data-as="list">List</button><button type="button" data-as="week">Week</button></div></div><ol id="slots"></ol><div id="week" hidden><div id="week-nav"><button type="button" data-week="-1">Previous</button><button type="button" data-week="1">Next</button><b role="status"></b></div><ol id="days"></ol></div><p>A slot starts when the current track ends. If your queue is not empty, it plays first. Without an end time, it lasts as long as its tracks. Then the 🤖 DJ picks up where it left off. <a href="http://localhost:8080/programme" target="_blank" rel="noopener">See the programme page</a></p></section></div>
+<section><div id="slots-head"><h2>Coming up</h2><div class="grp" id="slot-views" role="group" aria-label="Programme layout"><button type="button" data-as="list">List</button><button type="button" data-as="week">Week</button><button type="button" data-as="past">Past</button></div></div><ol id="slots"></ol><ol id="past" hidden></ol><div id="week" hidden><div id="week-nav"><button type="button" data-week="-1">Previous</button><button type="button" data-week="1">Next</button><b role="status"></b></div><ol id="days"></ol></div><p>A slot starts when the current track ends. If your queue is not empty, it plays first. Without an end time, it lasts as long as its tracks. Then the 🤖 DJ picks up where it left off. <a href="http://localhost:8080/programme" target="_blank" rel="noopener">See the programme page</a></p></section></div>
 <footer><p id="status" role="status">Reading the library…</p><span class="help"><kbd>/</kbd> search <kbd>Space</kbd> play <kbd>Del</kbd> remove <kbd>Alt</kbd> and arrows move</span></footer>
 <dialog id="create" aria-labelledby="create-title"><form><h2 id="create-title">New set</h2><label>For<select id="for"></select></label><label id="who-label" hidden>Their first name<input id="who" maxlength="30" autocomplete="off" autocapitalize="words"></label><label>Name of the set<input id="name" required maxlength="60" autocomplete="off" enterkeyhint="done"></label><div class="buttons"><button type="button" id="cancel">Cancel</button><button id="confirm">Create the set</button></div></form></dialog>
 <dialog id="people" aria-labelledby="people-title"><h2 id="people-title">People and links</h2><p>Each person has their own playlist on the radio’s page, with a link just for them. It never goes on air.</p><p id="people-reply" role="status"></p><div id="people-list"></div><div class="buttons"><button type="button" id="people-close">Close</button><button type="button" class="strong" id="people-new">New person</button></div></dialog>
@@ -562,6 +562,7 @@ document.addEventListener('click', e => {
   if (act === 'del') removeTrack(n)
   if (act === 'event') { show('program'); const e = schedule.find(x => x.id === b.dataset.n), c = codeOf(e, b.closest('form') && $('#slot-week').value); openSet(c); say(eventHint(c)) }
   if (act === 'reschedule') editSlot(b.dataset.n, b.closest('li').dataset.week)
+  if (act === 'again') scheduleAgain(b.dataset.n)
   if (act === 'unschedule') unschedule(b.dataset.n)
   if (act === 'slot-on') slotOn(b.dataset.n)
   if (act === 'remove') askRemove(lib.get(b.dataset.n))
@@ -647,11 +648,12 @@ $('#tags-track').onclick = () => saveTags([tagging.f.p]); $('#tags-album').oncli
 
 // --- Schedule: slots the radio plays by itself
 const slotTime = t => t
-const slotDay = e => { const d = new Date(e.next * 1000); return e.weekly ? `every ${d.toLocaleDateString('en-GB', { weekday: 'long' })}` : d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }) }
+const slotDay = e => { const d = new Date(e.next * 1000); return e.weekly ? `every ${d.toLocaleDateString('en-GB', { weekday: 'long' })}` : d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', ...past.includes(e) && d.getFullYear() !== new Date().getFullYear() && { year: 'numeric' } }) }
 const long = m => m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')}`
 const minutesOf = s => Math.round(s.reduce((t, p) => t + (lib.get(p)?.d || 0), 0) / 60)
 const FREE = ':free', EMPTY = ':empty', PICK = ':pick'
 let slotId = '' // the slot being changed, '' for a new one
+let past = [], again // the past slot that the new one copies
 function drawSlots() {
   if ($('#schedule').hidden) return
   const s = $('#slot-set'), words = fold($('#slot-q').value).split(/\s+/).filter(Boolean), has = t => words.every(w => fold(t).includes(w))
@@ -667,18 +669,21 @@ function drawSlots() {
     if (v === FREE && s.value !== v) $('#slot-weekly').checked = false
     hintSlot()
   }
+  const row = (e, what, buttons) => `<li><span><b>${esc(named(e))}</b><br>${esc(capitalise(slotDay(e)))}, ${e.to ? `from ${slotTime(e.from)} to ${slotTime(e.to)}` : `at ${slotTime(e.from)}`}<br>${what}${slotWords(e, new Date(e.next * 1000))}</span><span class="do">${buttons}${btn('unschedule', e.id, `Delete ${e.name}`, 'Delete')}</span></li>`
   const list = schedule.map(e => {
     const n = e.tracks.length, m = minutesOf(e.tracks), what = `${slotWhat(e)}${n && e.to && m < e.minutes - 5 ? ': they will start again before the end' : ''}`
-    return `<li><span><b>${esc(named(e))}</b><br>${esc(capitalise(slotDay(e)))}, ${e.to ? `from ${slotTime(e.from)} to ${slotTime(e.to)}` : `at ${slotTime(e.from)}`}<br>${what}${slotWords(e, new Date(e.next * 1000))}</span><span class="do">${btn('event', e.id, `Tracks of ${e.name}`, 'Tracks')}${btn('reschedule', e.id, `Name and time of ${e.name}`, 'Name and time')}${btn('unschedule', e.id, `Delete ${e.name}`, 'Delete')}</span></li>`
+    return row(e, what, btn('event', e.id, `Tracks of ${e.name}`, 'Tracks') + btn('reschedule', e.id, `Name and time of ${e.name}`, 'Name and time'))
   }).join('') || '<li>Nothing planned yet.</li>'
   if ($('#slots').dataset.html !== list) keepFocus(() => { $('#slots').innerHTML = $('#slots').dataset.html = list })
+  const gone = past.map(e => row(e, slotWhat(e), btn('again', e.id, `Schedule ${e.name} again`, 'Schedule again'))).join('') || '<li>No past slot yet.</li>'
+  if ($('#past').dataset.html !== gone) keepFocus(() => { $('#past').innerHTML = $('#past').dataset.html = gone })
   drawWeek()
 }
 // The list of a week: its own, else the latest one before it
 const listOf = (e, w) => { if (!e.weekly) return { l: e.tracks }; const k = Object.keys(e.lists).filter(x => x <= w).sort().at(-1); return k && (k === w || !e.sets?.length) ? { l: e.lists[k], k } : { l: [] } }
 // The DJ's own slots: the weekly ones, and those where it picks in sets
 const named = e => `${(e.weekly || e.sets?.length) && !e.name.includes('🤖') ? '🤖\u00a0' : ''}${e.name}`
-const slotWhat = (e, w = nextWeek(e)) => { const { l, k } = listOf(e, w); return l.length ? `${k ? `Playlist of ${dated(dateIn(e, k))}:  ` : ''}${plural(l.length, 'track', 'tracks')}, ${long(minutesOf(l))}` : e.sets?.length ? `The 🤖 DJ picks from ${esc(e.sets.join(' and '))}` : e.weekly ? 'The 🤖 DJ chooses' : '<b>No tracks yet, nothing will play</b>' }
+const slotWhat = (e, w = nextWeek(e)) => { const { l, k } = listOf(e, w); return l.length ? `${k ? `Playlist of ${dated(dateIn(e, k))}:  ` : ''}${plural(l.length, 'track', 'tracks')}, ${long(minutesOf(l))}` : e.sets?.length ? `The 🤖 DJ picks from ${esc(e.sets.join(' and '))}` : e.weekly ? 'The 🤖 DJ chooses' : past.includes(e) ? 'No tracks' : '<b>No tracks yet, nothing will play</b>' }
 function eventCodes(e) {
   if (!e.weekly) return [codeOf(e)]
   const m = new Date(nextWeek(e) + 'T12:00'), weeks = Array.from({ length: 4 }, (_, i) => isoDay(new Date(m.getFullYear(), m.getMonth(), m.getDate() + 7 * i)))
@@ -693,30 +698,32 @@ const slotWords = (e, d) => [e.text, e.weekly && e.notes?.[isoDay(monday(d))]].f
 let week = 0 // 0 is the current week
 const isoDay = d => d.toLocaleDateString('sv'), monday = (d = new Date()) => new Date(d.getFullYear(), d.getMonth(), d.getDate() - (d.getDay() + 6) % 7)
 const slotsOn = (d, l = schedule) => l.filter(e => e.date === isoDay(d) || e.weekly && e.date < isoDay(d) && new Date(e.date + 'T12:00').getDay() === d.getDay()).sort((a, b) => a.from < b.from ? -1 : 1)
+const weekFrom = date => Math.round((monday(new Date(date + 'T12:00')) - monday()) / 6048e5), firstWeek = () => Math.min(0, ...past.map(e => weekFrom(e.date)))
 function drawWeek() {
-  const on = localStorage.programme === 'week'; $('#slots').hidden = on; $('#week').hidden = !on
-  $$('#slot-views button').forEach(b => b.setAttribute('aria-pressed', (b.dataset.as === 'week') === on)); if (!on) return
+  const as = ['week', 'past'].includes(localStorage.programme) ? localStorage.programme : 'list'; $('#slots').hidden = as !== 'list'; $('#past').hidden = as !== 'past'; $('#week').hidden = as !== 'week'
+  $('#slots-head h2').textContent = as === 'past' || as === 'week' && week < 0 ? 'Already aired' : 'Coming up'
+  $$('#slot-views button').forEach(b => b.setAttribute('aria-pressed', b.dataset.as === as)); if (as !== 'week') return
   const m = monday(), days = Array.from({ length: 7 }, (_, i) => new Date(m.getFullYear(), m.getMonth(), m.getDate() + week * 7 + i)), today = isoDay(new Date())
   const full = d => d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }), short = d => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long' })
-  $('#week-nav b').textContent = `${week ? 'From' : 'This week, from'} ${short(days[0])} to ${short(days[6])}`; $('[data-week="-1"]').disabled = !week
+  $('#week-nav b').textContent = `${week ? 'From' : 'This week, from'} ${short(days[0])} to ${short(days[6])}`; $('[data-week="-1"]').disabled = week <= firstWeek()
   const html = days.map(d => {
-    const iso = isoDay(d), past = iso < today
-    return `<li data-week="${isoDay(days[0])}" class="${past ? 'past' : iso === today ? 'today' : ''}"><h3>${iso === today ? 'Today' : d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric' })}</h3>${slotsOn(d).map(e => `<button type="button" class="slot" style="--c:${['#ff4f3f', '#ffc928', '#f07fb4', '#8fd14f'][parseInt(e.id, 16) % 4]}" data-act="reschedule" data-n="${e.id}" aria-pressed="${e.id === slotId}"><span>${slotTime(e.from)}</span><strong>${esc(named(e))}</strong>${e.to ? `until ${slotTime(e.to)}<br>` : ''}${slotWhat(e, isoDay(days[0]))}${e.weekly ? '<br>Every week' : ''}${slotWords(e, d)}</button>`).join('')}${past ? '' : `<button type="button" class="add" data-act="slot-on" data-n="${iso}" aria-label="Add a slot on ${esc(full(d))}">Add</button>`}</li>`
+    const iso = isoDay(d), over = iso < today
+    return `<li data-week="${isoDay(days[0])}" class="${over ? 'past' : iso === today ? 'today' : ''}"><h3>${iso === today ? 'Today' : d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric' })}</h3>${slotsOn(d, week < 0 ? past : [...schedule, ...past]).map(e => `<button type="button" class="slot" style="--c:${['#ff4f3f', '#ffc928', '#f07fb4', '#8fd14f'][parseInt(e.id, 16) % 4]}" data-act="${past.includes(e) ? 'again' : 'reschedule'}" data-n="${e.id}" aria-pressed="${e.id === (again?.id || slotId)}"><span>${slotTime(e.from)}</span><strong>${esc(named(e))}</strong>${e.to ? `until ${slotTime(e.to)}<br>` : ''}${slotWhat(e, isoDay(days[0]))}${e.weekly ? '<br>Every week' : ''}${slotWords(e, d)}</button>`).join('')}${over ? '' : `<button type="button" class="add" data-act="slot-on" data-n="${iso}" aria-label="Add a slot on ${esc(full(d))}">Add</button>`}</li>`
   }).join('')
   if ($('#days').dataset.html !== html) keepFocus(() => { $('#days').innerHTML = $('#days').dataset.html = html })
 }
 $('#slot-views').onclick = e => { if (e.target.dataset.as) { localStorage.programme = e.target.dataset.as; drawWeek() } }
-$('#week-nav').onclick = e => { if (e.target.dataset.week) { week = Math.max(0, week + +e.target.dataset.week); drawWeek() } }
+$('#week-nav').onclick = e => { if (e.target.dataset.week) { week = Math.max(firstWeek(), week + +e.target.dataset.week); drawWeek() } }
 function slotOn(date) {
-  if (slotId) editSlot('')
+  if (slotId || again) editSlot('')
   $('#slot-date').value = date; $('#slot-reply').textContent = ''; $('#schedule form').scrollIntoView(); $('#slot-set').focus({ preventScroll: true })
 }
 // A set created or changed here and not sent yet lives in edits
 const slotTracks = n => edits[n] || tracksOf(n) || []
 function hintSlot() {
   $('#slot-to-label').textContent = $('#slot-to').value && $('#slot-to').value < $('#slot-from').value ? 'To (the next day)' : 'To (optional)'
-  const v = $('#slot-set').value, set = (djSets.has(v) || isPersonal(v)) && slotTracks(v); $('#slot-sets').hidden = !slotId && v !== PICK; $('#slot-sets').open ||= v === PICK && !slotId
-  $('#slot-hint').textContent = slotId ? '' : !v ? 'No set or playlist matches. Try another word.' : v === PICK ? 'Tick the sets. The DJ picks from them and arranges enough to last until the end time, or about 2 h if you give none. Its list arrives a week ahead, and you can still change it.' : v === FREE ? 'Every week, the 🤖 DJ plays what it likes. Without an end time, its tracks play once.' : set ? `${isPersonal(v) ? 'This playlist' : 'This set'} lasts ${long(minutesOf(set))}. You can change the slot’s tracks afterwards, ${isPersonal(v) ? 'the playlist stays as it is' : 'the set stays as it is'}.` : ''
+  const v = $('#slot-set').value, set = (djSets.has(v) || isPersonal(v)) && slotTracks(v); $('#slot-sets').hidden = again ? !again.sets?.length : !slotId && v !== PICK; $('#slot-sets').open ||= v === PICK && !slotId
+  $('#slot-hint').textContent = slotId ? '' : again ? againHint() : !v ? 'No set or playlist matches. Try another word.' : v === PICK ? 'Tick the sets. The DJ picks from them and arranges enough to last until the end time, or about 2 h if you give none. Its list arrives a week ahead, and you can still change it.' : v === FREE ? 'Every week, the 🤖 DJ plays what it likes. Without an end time, its tracks play once.' : set ? `${isPersonal(v) ? 'This playlist' : 'This set'} lasts ${long(minutesOf(set))}. You can change the slot’s tracks afterwards, ${isPersonal(v) ? 'the playlist stays as it is' : 'the set stays as it is'}.` : ''
 }
 $('#slot-set').onchange = e => { $('#slot-weekly').checked = e.target.value === FREE; if (e.target.value === PICK) drawSets(); hintSlot() }
 $('#slot-q').oninput = drawSlots
@@ -741,9 +748,20 @@ function drawSets(e) {
   $('#slot-sets').open = !!e?.sets?.length
   $('#slot-sets div').innerHTML = [...djSets.keys()].filter(n => !created.includes(n)).map(unnumbered).map(n => `<label class="check"><input type="checkbox" value="${esc(n)}"${e?.sets?.includes(n) ? ' checked' : ''}> ${esc(n)}</label>`).join(''); countSets()
 }
-$('#slot-sets').onchange = countSets
+$('#slot-sets').onchange = () => { countSets(); hintSlot() }
+// What the DJ picked in sets is picked again, a list made by hand is copied
+const againTracks = () => pickedSets().length && again.auto?.length ? [] : again.tracks
+const againHint = () => againTracks().length ? `With its ${plural(again.tracks.length, 'track', 'tracks')}, ${long(minutesOf(again.tracks))}. You can change them later, the past slot stays as it is.` : pickedSets().length ? 'The 🤖 DJ will pick new tracks in them, a week ahead.' : 'It had no tracks: you will choose them next.'
+function scheduleAgain(id) {
+  const e = past.find(x => x.id === id); if (!e) return
+  editSlot(''); again = e; drawSets(e); $('#slot-title').textContent = 'Schedule again'; $('#slot-what').hidden = true; $('#slot-cancel').hidden = false
+  const now = new Date(), wait = (new Date(e.date + 'T12:00').getDay() - now.getDay() + 7) % 7 || 7
+  $('#slot-date').value = isoDay(new Date(now.getFullYear(), now.getMonth(), now.getDate() + wait))
+  $('#slot-name').value = e.name; $('#slot-from').value = e.from; $('#slot-to').value = e.to; $('#slot-text').value = e.text || ''
+  hintSlot(); drawWeek(); grow(); $('#schedule form').scrollIntoView(); $('#slot-date').focus()
+}
 function editSlot(id, chosen) {
-  const e = schedule.find(x => x.id === id); slotId = e ? id : ''; drawNotes(e, chosen); drawSets(e); $('#slot-text').value = e?.text || ''
+  const e = schedule.find(x => x.id === id); slotId = e ? id : ''; again = null; drawNotes(e, chosen); drawSets(e); $('#slot-text').value = e?.text || ''
   $('#slot-title').textContent = e ? 'Change the slot' : 'New slot'; $('#slot-add').textContent = e ? 'Save' : 'Add to the programme'
   $('#slot-what').hidden = !!e; $('#slot-q').value = ''; drawSlots(); $('#slot-set').value = EMPTY; $('#slot-cancel').hidden = $('#slot-more').hidden = !e; $('#slot-reply').textContent = ''
   $('#slot-more').innerHTML = e ? btn('event', id, `Tracks of ${e.name}`, 'Tracks') + btn('unschedule', id, `Delete ${e.name}`, 'Delete') : ''
@@ -755,14 +773,14 @@ $('#slot-cancel').onclick = () => editSlot('')
 $('#rename-slot').onclick = () => { const id = eventOf(editing).id, w = weekOf(editing); show('schedule'); editSlot(id, w) }
 $('#schedule form').onsubmit = async e => {
   e.preventDefault(); const what = $('#slot-set').value; if (!slotId && !what) return $('#slot-q').focus()
-  const name = $('#slot-name').value.trim(), id = slotId, known = new Set(schedule.map(x => x.id))
-  const d = { name, date: $('#slot-date').value, from: $('#slot-from').value, to: $('#slot-to').value, weekly: $('#slot-weekly').checked, text: $('#slot-text').value, ...id && { notes }, ...(id || what === PICK) && { sets: pickedSets() } }
+  const name = $('#slot-name').value.trim(), id = slotId, known = new Set(schedule.map(x => x.id)), tracks = again ? againTracks() : slotTracks(what)
+  const d = { name, date: $('#slot-date').value, from: $('#slot-from').value, to: $('#slot-to').value, weekly: $('#slot-weekly').checked, text: $('#slot-text').value, ...id && { notes }, ...(id || again || what === PICK) && { sets: pickedSets() } }
   if (what === PICK && !id && !d.sets.length) { $('#slot-reply').textContent = 'Tick at least one set.'; return $('#slot-sets summary').focus() }
   $('#slot-add').disabled = true; $('#slot-reply').textContent = 'One moment…'; const moved = schedule.find(x => x.id === id)?.date !== d.date
   try {
-    schedule = await (await api('/api/schedule', id ? { ...d, id } : { ...d, tracks: slotTracks(what) })).json(); if (moved) week = Math.max(0, Math.round((monday(new Date(d.date + 'T12:00')) - monday()) / 6048e5)); editSlot(''); drawSlots(); drawPicker()
+    schedule = await (await api('/api/schedule', id ? { ...d, id } : { ...d, tracks })).json(); if (moved) week = Math.max(0, weekFrom(d.date)); if (again && localStorage.programme === 'past') localStorage.programme = 'list'; editSlot(''); drawSlots(); drawPicker()
     const added = schedule.find(x => !known.has(x.id))
-    if (added && what === EMPTY) { show('program'); openSet(codeOf(added)); say(`“${name}” is created. Add its tracks, then send them to the radio.`) }
+    if (added && what === EMPTY && !tracks.length && !d.sets?.length) { show('program'); openSet(codeOf(added)); say(`“${name}” is created. Add its tracks, then send them to the radio.`) }
     else $('#slot-reply').textContent = `“${name}” is on the programme.`
   } catch (x) { $('#slot-reply').textContent = x.message }
   $('#slot-add').disabled = false
@@ -770,8 +788,8 @@ $('#schedule form').onsubmit = async e => {
 async function sendEvent(c, tracks) { schedule = await (await api('/api/schedule', { id: eventOf(c).id, week: weekOf(c), tracks })).json() }
 function dropGone() { if (editing.startsWith('event:') && !eventOf(editing)) { delete edits[editing]; openSet('file'); say('This slot is no longer on the programme.') } }
 async function unschedule(id) {
-  const e = schedule.find(x => x.id === id); if (!e || !confirm(`Remove “${e.name}” from the programme${e.weekly ? ', for every week' : ''}?`)) return
-  try { schedule = await (await api('/api/unschedule', { id })).json(); for (const c in edits) if (c.startsWith('event:' + id)) delete edits[c]; localStorage.edits = JSON.stringify(edits); if (slotId === id) editSlot(''); dropGone(); drawPicker(); $('#slot-reply').textContent = `“${e.name}” is no longer on the programme.`; drawSlots() } catch (x) { $('#slot-reply').textContent = x.message }
+  const old = past.find(x => x.id === id), e = old || schedule.find(x => x.id === id); if (!e || !confirm(old ? `Delete “${e.name}” from the past slots?` : `Remove “${e.name}” from the programme${e.weekly ? ', for every week' : ''}?`)) return
+  try { schedule = await (await api('/api/unschedule', { id })).json(); past = past.filter(x => x !== old); for (const c in edits) if (c.startsWith('event:' + id)) delete edits[c]; localStorage.edits = JSON.stringify(edits); if (id === (again?.id || slotId)) editSlot(''); dropGone(); drawPicker(); $('#slot-reply').textContent = old ? `“${e.name}” is deleted.` : `“${e.name}” is no longer on the programme.`; drawSlots() } catch (x) { $('#slot-reply').textContent = x.message }
 }
 { const d = new Date(); d.setDate(d.getDate() + ((6 - d.getDay() + 7) % 7 || 7)); $('#slot-date').value = d.toLocaleDateString('sv'); $('#slot-date').min = new Date().toLocaleDateString('sv') }
 
@@ -875,7 +893,7 @@ async function refresh() {
   playedAt = {}; for (const f of lib.values()) if (f.last) playedAt[f.p] = f.last
   for (const x of onAir?.played || []) { const p = byKey.get(x.track_id); if (p) playedAt[p] = Math.max(playedAt[p] || 0, x.start) }
   announcement = e.announcement; $('#announce').setAttribute('aria-pressed', !!announcement.text); $('#announce').title = announcement.text ? until(announcement) : ''
-  schedule = e.schedule; dropGone(); labels = e.labels; if (lib.size) setGenres(e.synonyms)
+  schedule = e.schedule; past = e.past; dropGone(); labels = e.labels; if (lib.size) setGenres(e.synonyms)
   for (const r of e.reserve) djSets.set(r.name, r.set.filter(p => usable(p) || !lib.size))
   if (!busy && !sending || !personalSets.size) setPeople(e.people)
   drawSlots()
