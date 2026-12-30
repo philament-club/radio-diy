@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Studio · Radio DIY</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%23ff2d4d'/><circle cx='7' cy='8' r='5' fill='%23111'/><circle cx='7' cy='8' r='1.600' fill='%23ff2d4d'/><g fill='none'><path d='M13 2v7l-2.500 3' stroke='%23ff2d4d' stroke-width='3.400'/><path d='M13.200 2v7l-2.700 3.200' stroke='%23111' stroke-width='1.600'/></g></svg>">
+<style>
+@font-face{font-family:Pictos;src:url(data:font/woff2;base64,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) format("woff2");font-weight:1 1000;font-style:oblique 0deg 20deg;unicode-range:U+1F5A4,U+1F916,U+1F3A7,U+1F50A,U+1FA97,U+1F918,U+1F57A,U+1F303,U+1F698,U+1F399,U+1F3BB,U+1F39B,U+1F4BF,U+1F3B8,U+1F3B9,U+1FAA9,U+1F4FB,U+1F3A4,U+1F3BA,U+1F30D,U+1F3AC,U+2615,U+1F3A8,U+1F39A,U+23F3,U+1F6A7,U+1F5FC,U+1F4BB,U+1F334,U+270A,U+200D,U+FE0F,U+1F3FB-1F3FF} @font-face{font-family:PictosText;src:url(data:font/woff2;base64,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) format("woff2");font-weight:1 1000;font-style:oblique 0deg 20deg;unicode-range:U+1F5A4,U+1F916,U+1F3A7,U+1F50A,U+1FA97,U+1F918,U+1F57A,U+1F303,U+1F698,U+1F399,U+1F3BB,U+1F39B,U+1F4BF,U+1F3B8,U+1F3B9,U+1FAA9,U+1F4FB,U+1F3A4,U+1F3BA,U+1F30D,U+1F3AC,U+2615,U+1F3A8,U+1F39A,U+23F3,U+1F6A7,U+1F5FC,U+1F4BB,U+1F334,U+270A,U+200D,U+FE0F,U+1F3FB-1F3FF} /* pictos.py */
+/* Smaller emoji: size-adjust only touches this range, the rest of the text falls through */
+@font-face{font-family:EmojiTitle;size-adjust:70%;src:local("Segoe UI Emoji"),local("Apple Color Emoji"),local("Noto Color Emoji"),local("NotoColorEmoji");unicode-range:U+200D,U+FE0F,U+2600-27BF,U+1F000-1FAFF}
+@font-face{font-family:EmojiText;size-adjust:85%;src:local("Segoe UI Emoji"),local("Apple Color Emoji"),local("Noto Color Emoji"),local("NotoColorEmoji");unicode-range:U+200D,U+FE0F,U+2600-27BF,U+1F000-1FAFF}
+@font-face{font-family:Anton;src:url(/anton.woff2) format("woff2")}
+@font-face{font-family:Anton;src:url(/anton-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1EFF,U+20A0-20C0}
+:root{--green:#37c6b0;--black:#111;--white:#fff}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--green);color:var(--black);font:15px/1.35 PictosText,EmojiText,"Helvetica Neue",Arial,sans-serif;font-variant-numeric:tabular-nums;height:100vh;height:100dvh;display:flex;flex-direction:column}
+button,input,select{font:inherit;color:inherit}
+button,select,input[type=search]{background:var(--green);border:3px solid var(--black);border-radius:0;padding:6px 12px;white-space:nowrap}
+button{cursor:pointer;font-weight:700}button:hover:not(:disabled),button[aria-pressed=true]{background:var(--black);color:var(--green)}button:disabled{opacity:.45;cursor:default}
+input[type=search]{background:var(--white)}#search{position:relative;display:flex}#q{padding-right:44px}#q::-webkit-search-cancel-button,#q::-webkit-calendar-picker-indicator{display:none!important}#q-clear{position:absolute;right:3px;top:3px;bottom:3px;width:38px;min-height:0;padding:0;border:0;background:none;font-size:24px;line-height:1}#q:placeholder-shown+#q-clear{display:none}select{font-weight:700;max-width:100%}
+input[type=checkbox]{accent-color:var(--black);width:18px;height:18px}
+:focus-visible{outline:3px solid var(--black);outline-offset:3px}
+label{display:flex;gap:8px;align-items:center}
+.ic{width:14px;height:14px;display:block;margin:auto}
+#onair{display:flex;align-items:center;gap:8px 22px;padding:12px 22px;border-bottom:4px solid var(--black);flex:none}
+h1 a{color:inherit;text-decoration:none}h1 a:hover{text-decoration:underline}h1,#now-title{font:400 27px/1.15 Pictos,EmojiTitle,Anton,Impact,sans-serif;margin:0}
+#now{display:flex;gap:8px 18px;align-items:center;flex:1;min-width:0;justify-content:end}#now-text{min-width:0;text-align:right}#now-text p{margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#now-title{text-transform:uppercase;margin-right:10px}#now-do{display:flex;gap:8px;align-items:center;flex:none}
+#toolbar{display:flex;align-items:center;gap:10px 16px;padding:12px 22px;flex-wrap:wrap;flex:none}.grp{display:flex}.grp button+button{border-left:0}
+#picker{display:flex;gap:8px;align-items:center}#target{width:290px;display:flex;justify-content:space-between;gap:10px;text-align:left}#target span{overflow:hidden;text-overflow:ellipsis}#target::after{content:"";flex:none;align-self:center;border:6px solid transparent;border-top:8px solid;border-bottom:0}.sending{display:flex;align-items:center;gap:16px;margin-left:auto}#send-state{font-weight:700}@media(hover:none),(max-width:900px){.sending{display:contents}#send-state{margin-left:auto}}
+#send{background:var(--black);color:var(--green);font-size:17px;padding:8px 22px}#send:hover:not(:disabled){background:var(--white);color:var(--black)}
+.band{background:var(--black);overflow-x:auto;padding:24px 22px 14px;scrollbar-color:var(--green) var(--black);flex:none}
+#set{list-style:none;display:flex;margin:0;padding:0;height:152px;width:max-content;min-width:100%}
+.track{width:calc(var(--d)*.52px);min-width:132px;max-width:420px;background:var(--bg,var(--green));color:var(--ink,var(--black));padding:7px 11px;cursor:grab;position:relative;display:flex;flex-direction:column;overflow:hidden}
+.track.sel{box-shadow:inset 0 0 0 4px var(--white)}.track:focus-visible{outline:4px solid var(--white);outline-offset:-4px}
+.track time{font:400 22px/1.2 Pictos,EmojiTitle,Anton,Impact,sans-serif}.track b,.track span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.track span{font-size:13px}
+.track img{position:absolute;right:0;top:0;width:33px;height:33px;object-fit:cover}.track time{padding-right:36px}
+.track .wave{flex:1;min-height:0;width:100%}.wave path{stroke:currentColor;fill:none}.track .wave path{opacity:.65}
+.warn{font-weight:700;background:var(--white);color:var(--black);padding:0 4px;align-self:flex-start}
+.tools{position:absolute;right:6px;bottom:5px;display:flex;gap:3px;opacity:0}.track:hover .tools,.track:focus-within .tools,.track.sel .tools{opacity:1}
+.tools button{padding:0;width:28px;height:28px;background:var(--white);color:var(--black);border-width:2px}
+.join{width:4px;position:relative;z-index:2}
+.join button{position:absolute;z-index:1;left:-13px;top:-15px;width:30px;height:30px;padding:0;background:var(--white);color:var(--black)}.join .ic{width:11px;height:11px}
+.join.on button{background:var(--black);color:var(--white);border-color:var(--white)}
+.overview #set,#set:has(.empty){width:100%}#da p:only-child{white-space:normal}.overview .track{width:0;min-width:0;max-width:none;flex:var(--d) 1 0;padding:7px 4px;container-type:inline-size}.overview .tools,.overview .track img{display:none}.overview .track time{padding:0}
+.overview .join button{width:20px;height:20px;left:-8px;top:-20px;border-width:2px}.overview .join .ic{width:8px;height:8px}
+@container (max-width:84px){.track time{font-size:14px}.track b,.track span{font-size:11px}.track .d{display:none}}
+@container (max-width:34px){.track time,.track b,.track span:not(.wave){visibility:hidden}}
+.drop{box-shadow:inset 7px 0 var(--white)!important}.drop-end{box-shadow:inset -7px 0 var(--white)}.empty{color:var(--green);align-self:center;flex:1;font:400 26px/1.3 Pictos,EmojiTitle,Anton,Impact,sans-serif}
+#deck{padding:10px 22px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;border-bottom:4px solid var(--black);align-items:center;flex:none}
+#play{width:52px;height:52px;padding:0;background:var(--black);color:var(--green)}#play .ic{width:20px;height:20px}
+#scene{display:grid;grid-template-columns:1fr 1fr;position:relative;min-height:76px}#scene.single{grid-template-columns:1fr;cursor:pointer}
+#scene>div{min-width:0}#scene .wave{width:100%;height:52px;display:block}
+#scene p{margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#scene:not(.single) #da{padding-right:10px}#scene:not(.single) #db{border-left:4px solid var(--black);padding-left:10px}
+.head{position:absolute;top:22px;height:56px;width:4px;background:var(--white);outline:1px solid var(--black);display:none;pointer-events:none}
+#library{flex:1;min-height:0;display:flex;flex-direction:column}
+.bar{display:flex;gap:8px 20px;align-items:center;padding:12px 22px;flex-wrap:wrap}#search{width:min(340px,100%)}#q{width:100%}#count{margin-left:auto;font-weight:700}
+#scroller{overflow:auto;flex:1;min-height:0;scrollbar-color:var(--black) transparent}
+table{border-collapse:collapse;width:100%;table-layout:fixed}
+th{position:sticky;top:0;background:var(--green);text-align:left;padding:0;box-shadow:inset 0 -3px var(--black);z-index:1}
+th button{border:0;background:none;padding:6px 10px 9px;width:100%;text-align:left}
+th[aria-sort] button::after{content:"";display:inline-block;margin-left:7px;border:5px solid transparent;border-bottom:7px solid;border-top:0;vertical-align:2px}th[aria-sort=descending] button::after{border-top:7px solid;border-bottom:0}
+td{padding:0 10px;height:38px;border-bottom:1px solid var(--black);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}td:nth-child(2){font-weight:700}
+th:first-child,td:first-child{width:66px;padding-left:22px}.num,th.num button{text-align:right}
+.c-d{width:76px}.c-n{width:170px}.c-a{width:158px}.c-a .tag{margin-right:6px}
+tbody tr{cursor:grab}tbody tr:hover{background:#5fd6c4}
+td button{padding:2px 10px;border-width:2px}td .play{padding:0;width:28px;height:28px;border-color:transparent;background:none}
+.named{display:flex;align-items:baseline;gap:8px}.named>*{overflow:hidden;text-overflow:ellipsis}.named span{flex:none;max-width:100%}.named small{font-size:13px;font-weight:700}#tags-list{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.c-al div{display:flex;align-items:center;gap:10px}.c-al span{overflow:hidden;text-overflow:ellipsis}.c-al div button{flex:none}tr.taken,tr.out{cursor:default;background:#2aa793}tr.taken td:nth-child(2),tr.out td:nth-child(2){text-decoration:line-through;text-decoration-thickness:2px;font-weight:400}tr.taken:hover,tr.out:hover{background:#2aa793}
+tr.playing{background:var(--white)!important}
+.nothing{padding:26px 22px;margin:0}
+footer{display:flex;gap:6px 24px;padding:9px 22px;background:var(--black);color:var(--green);flex-wrap:wrap;flex:none}
+#status{margin:0;flex:1;min-width:220px;font-weight:700}#status.bad{color:var(--white)}kbd{font:inherit;border:1px solid;padding:0 5px}
+dialog{width:min(420px,calc(100vw - 28px));padding:20px;background:var(--green);color:var(--black);border:4px solid var(--black)}dialog::backdrop{background:#000a}dialog h2{font:400 27px/1.15 Pictos,EmojiTitle,Anton,Impact,sans-serif;margin:0 0 12px}dialog label{display:block;font-weight:700}dialog p+label,dialog label+label{margin-top:12px}dialog textarea{resize:vertical;font:inherit}#announcement-reply,#remove-reply{margin:12px 0 0;font-weight:700}#announcement-reply:empty,#remove-reply:empty{display:none}#people{width:min(620px,calc(100vw - 28px))}#sets[open]{width:min(1080px,calc(100vw - 28px));height:min(820px,calc(100dvh - 28px));max-height:none;display:flex;flex-direction:column;gap:12px;overflow:hidden}#sets .top{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between}#sets h2{margin:0}#sets .do{display:flex;flex-wrap:wrap;gap:8px}#set-q{width:100%;background:var(--white)}#set-labels{display:flex;flex-wrap:wrap;gap:6px}#set-labels button{padding:3px 9px;font-size:15px;border-width:2px}#set-labels small{font-weight:400}@media(hover:none),(max-width:700px){#sets[open]{padding:14px;gap:10px}#set-labels{flex-wrap:nowrap;overflow-x:auto;flex:none;scrollbar-width:none}#set-labels button{flex:none}#sets h2{display:none}#sets .do{width:100%}#sets .do button{flex:1 1 auto;padding-left:8px;padding-right:8px}}#set-list{flex:1;min-height:0;overflow-y:auto;border-top:4px solid var(--black)}#set-list h3{font:400 22px/1.15 Pictos,EmojiTitle,Anton,Impact,sans-serif;margin:16px 0 8px}#set-list ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:0 18px}#set-list li button{width:100%;text-align:left;border:0;border-bottom:2px solid var(--black);padding:8px 6px;display:grid;white-space:normal}#set-list li span{font-weight:400;font-size:15px}#set-list [aria-current]{background:var(--black);color:var(--green)}#people-list h3{font:400 24px/1.15 Pictos,EmojiTitle,Anton,Impact,sans-serif;margin:0}#people-list .who{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0 8px;border-top:4px solid var(--black)}#people-list ul{list-style:none;margin:0 0 14px;padding:0}#people-list li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 14px;padding:8px 0;border-top:2px solid var(--black)}#people-list .do{display:flex;gap:8px;flex-wrap:wrap}#people-reply{font-weight:700}#people-reply:empty{display:none}.stacked{flex-direction:column}.stacked button{padding:10px 12px;white-space:normal}dialog input,dialog textarea,dialog select{display:block;width:100%;margin-top:4px;padding:9px 11px;background:var(--white);border:3px solid var(--black);border-radius:0;font-weight:400}.buttons{display:flex;gap:10px;margin-top:16px}.buttons button{flex:1}#confirm,.strong{background:var(--black);color:var(--green)}#confirm:hover,.strong:hover{background:var(--white)!important;color:var(--black)!important}
+#dashboard{flex:1;min-height:0;overflow:auto;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-content:start}
+#dashboard section{grid-column:span 2;padding:18px 22px 22px;border-bottom:4px solid var(--black);border-right:4px solid var(--black);min-width:0}#dashboard section.wide{grid-column:span 4}
+#dashboard section:nth-of-type(2),#dashboard section:nth-of-type(3),#dashboard section:nth-of-type(6),#dashboard section:nth-of-type(8),#dashboard section:nth-of-type(9){border-right:0}#dashboard section:nth-of-type(3),#dashboard section:nth-of-type(9){grid-column:1/-1}#dashboard a{color:inherit}#dashboard li button{margin-left:12px}#dashboard li:has(button){align-items:center}#dashboard h2{font:700 15px/1.3 PictosText,EmojiText,"Helvetica Neue",Arial,sans-serif;margin:0 0 10px}
+#dashboard .giant{font:400 clamp(44px,6vw,92px)/1.04 Pictos,EmojiTitle,Anton,Impact,sans-serif;margin:0;text-transform:uppercase;overflow-wrap:anywhere}#dashboard p{margin:6px 0 0}
+#dashboard .current{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center}#dashboard .current img{width:clamp(96px,13vw,190px);aspect-ratio:1;object-fit:cover;border:4px solid var(--black)}
+#dashboard ol{list-style:none;margin:0;padding:0}#dashboard li{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-top:2px solid var(--black)}#dashboard li span:last-child{white-space:nowrap;font-weight:700}#dashboard li>span:first-child{min-width:0;overflow-wrap:anywhere}
+#audience{grid-column:1/-1;padding:18px 22px 22px;border-bottom:4px solid var(--black);min-width:0}#audience header{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;padding:0;border:0;background:none}#audience header h2{margin:0}.periods{display:flex}.periods button+button{border-left:0}.periods [aria-pressed=true]{background:var(--black);color:var(--green)}
+#audience .figures{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 24px;margin:16px 0 26px}#audience .figures b{display:block;font:400 clamp(34px,4vw,60px)/1.1 Pictos,EmojiTitle,Anton,Impact,sans-serif}#audience .charts{display:grid;grid-template-columns:1fr 1fr;gap:26px 40px}#audience .picks{margin-top:26px}#audience h3{font:700 15px/1.3 PictosText,EmojiText,"Helvetica Neue",Arial,sans-serif;margin:0 0 10px}
+.bars{display:flex;align-items:flex-end;gap:2px;height:120px;border-bottom:2px solid var(--black)}.bars span{flex:1;height:100%;display:flex;align-items:flex-end}.bars i{display:block;width:100%;max-width:26px;margin:0 auto;background:var(--black)}.bars span:hover{background:rgba(0,0,0,.14)}.axis{display:flex;justify-content:space-between;font-size:14px;margin-top:6px}
+@media(max-width:900px){#audience{padding:16px 14px 18px}#audience .figures{grid-template-columns:1fr 1fr}#audience .charts{grid-template-columns:minmax(0,1fr)}.periods{width:100%}.periods button{flex:1;padding-left:4px;padding-right:4px}}
+#dashboard dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:baseline}#dashboard dt{font:400 34px/1.15 Pictos,EmojiTitle,Anton,Impact,sans-serif;text-align:right}#dashboard dd{margin:0}
+@media(max-width:900px){#dashboard{grid-template-columns:minmax(0,1fr);overflow:visible}#dashboard section,#dashboard section.wide,#dashboard section:nth-of-type(3),#dashboard section:nth-of-type(9){grid-column:auto;border-right:0;padding:16px 14px 18px}}
+@media(max-width:900px){
+ body{height:auto;min-height:100dvh}#onair,#toolbar,.bar,footer,#deck{padding-left:14px;padding-right:14px}#onair{flex-wrap:wrap}#now-title{font-size:22px}
+ .band{padding-left:18px;padding-right:14px}#scroller{height:66vh;flex:none}.c-n{display:none}.c-d{width:58px}.c-a{width:98px}th:first-child,td:first-child{width:48px;padding-left:10px}td{height:46px}td button{min-height:34px}
+ .help{display:none}footer{position:sticky;bottom:0;z-index:3}#count{margin-left:0}#send-state{margin-left:0}#send{flex:1}
+}
+@media(min-width:561px) and (max-width:900px){#dashboard{grid-template-columns:1fr 1fr}#dashboard section.wide:first-child{grid-column:1/-1}#dashboard section:nth-of-type(2n):not(:last-child){border-right:4px solid var(--black)}}
+@media(max-width:560px){
+ #onair{padding-top:10px;padding-bottom:10px;gap:8px;justify-content:space-between}h1{font-size:22px}#views{flex:0 0 100%}#views button{flex:1;padding-left:6px;padding-right:6px;font-size:14px}h1{order:-2}#announce{order:-1}#now{flex-wrap:wrap}#now-text{flex:1 0 100%}#now-do{flex:1}#now-do button{flex:1 1 auto;padding-left:6px;padding-right:6px}#now-do{gap:6px;font-size:14px}#now-do button{font-size:14px}
+ .track{min-width:150px}#picker{width:100%}#target{flex:1;min-width:0}#total{width:100%}#toolbar .grp,#toolbar .grp button,#overview,#take,#mix{flex:1 1 auto}#search{width:100%}.bar{gap:0 20px}#search+label{margin-top:6px}
+ table,tbody{display:block}thead{display:block;position:sticky;top:0;z-index:1;background:var(--green);box-shadow:inset 0 -3px var(--black)}th{position:static;box-shadow:none;background:none}
+ thead tr{display:flex;padding-left:48px}th:first-child,.c-a{width:auto}thead th:first-child,thead .c-a{display:none}
+ tbody tr{display:grid;grid-template-columns:48px minmax(0,1fr) 52px auto;align-items:center;padding:7px 14px 7px 0;border-bottom:1px solid var(--black)}
+ td{height:auto;border:0;padding:0}.named{display:block}.named>*{display:block}td:first-child{grid-row:span 2;width:auto;padding:0}td .play{margin:auto}td:nth-child(3){grid-area:2/2}.c-d{width:auto;grid-area:1/3/3/4}td.c-a{grid-area:1/4/3/5;padding-left:10px;min-width:96px}
+ .c-al{display:none}td.c-al:has(button){display:block;grid-area:3/2/4/5;padding-top:7px}
+}
+@media(hover:none){
+ .help{display:none}td button{min-height:40px}
+ button,select,input[type=search]{min-height:44px;touch-action:manipulation}input,select{font-size:16px}label{min-height:44px}
+ #target{max-width:200px}#toolbar{gap:10px}#send{flex:1 0 auto}
+ .band{padding-top:42px}.join button{width:44px;height:44px;left:-20px;top:-37px}.join .ic{width:15px;height:15px}.overview .join button{width:20px;min-height:20px}
+ .track:not(.sel) .tools{display:none}.track.sel{min-width:204px}.tools button{width:44px;height:44px}td .play{width:44px;height:44px}.tools .ic{width:18px;height:18px}
+ tbody tr:hover{background:none}tr.taken:hover,tr.out:hover{background:#2aa793}button:hover:not(:disabled):not([aria-pressed=true]):not(#send):not(#play){background:var(--green);color:var(--black)}.tools button:hover:not(:disabled),.join:not(.on) button:hover:not(:disabled){background:var(--white)!important}
+}
+@media(hover:none) and (max-width:560px){#target{max-width:none}}
+table:has([data-act=remove]) .c-a{width:138px}
+#schedule{flex:1;min-height:0;overflow:auto;display:grid;grid-template-columns:minmax(320px,420px) minmax(0,1fr)}#schedule>*{padding:22px}#schedule form{border-right:4px solid var(--black)}#schedule h2{font:400 27px/1.15 Pictos,EmojiTitle,Anton,Impact,sans-serif;text-transform:uppercase;margin:0 0 14px}#schedule p{max-width:62ch}#schedule a{color:inherit;font-weight:700}
+#schedule label:not(.check){display:block;font-weight:700;margin-bottom:12px}#schedule label:not(.check) :is(input,select,textarea){font:inherit;display:block;width:100%;margin-top:4px;padding:9px 11px;min-height:44px;background:var(--white);border:3px solid var(--black);border-radius:0;font-weight:400}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}#schedule .check{font-weight:700;margin-bottom:12px}#slot-reply{font-weight:700}#slot-reply:empty,#slot-hint:empty{display:none}#slot-cancel{width:100%;padding:12px;margin-top:8px}#slots .do{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}#slot-add{width:100%;padding:12px;margin-top:8px}
+#slots{list-style:none;margin:0 0 16px;padding:0}#slots li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 0;border-top:2px solid var(--black)}#slots b{font-size:18px;overflow-wrap:anywhere}@media(max-width:560px){#slots li{grid-template-columns:minmax(0,1fr)}#slots .do{justify-content:flex-start}}
+#schedule section{container-type:inline-size}#slots-head{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between;margin-bottom:14px}#schedule #slots-head h2{margin:0}#slots-head button,#week-nav button,#slot-more button{padding:8px 14px;min-height:44px}#schedule textarea{resize:none;overflow:hidden;line-height:1.4}#slot-sets{border:3px solid var(--black);margin-bottom:12px}#slot-sets summary{padding:10px 11px;font-weight:700;cursor:pointer}#slot-sets div{max-height:236px;overflow:auto;border-top:3px solid var(--black);padding:6px 11px}#schedule #slot-sets .check{display:flex;align-items:center;gap:8px;margin:0;padding:7px 0}#slot-sets input{margin:0;flex:none}#days .slot .word{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden}#slot-more{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+#week-nav{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-bottom:14px}#week-nav b{font-size:18px}#days{list-style:none;margin:0 0 16px;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border:4px solid var(--black)}#days>li{display:flex;flex-direction:column;min-height:380px;min-width:0}#days>li+li{border-left:4px solid var(--black)}
+#days h3{font:400 20px/1.15 Pictos,EmojiTitle,Anton,Impact,sans-serif;text-transform:uppercase;margin:0;padding:10px;border-bottom:4px solid var(--black)}#days .today h3{background:var(--black);color:var(--green)}#days .past h3{color:#1119}#days button{border:0;width:100%;text-align:left;padding:12px 10px;white-space:normal;overflow-wrap:anywhere}#days .slot{display:block;background:var(--c);color:var(--black);border-bottom:4px solid var(--black);font-weight:400}#days .slot :is(b,span,strong){display:block}#schedule .word{display:block;font-style:italic;margin-top:4px;overflow-wrap:anywhere}#days .slot span:first-child{font:400 30px/1.1 Pictos,EmojiTitle,Anton,Impact,sans-serif}#days .slot strong{margin:4px 0;font-size:17px;line-height:1.2}#days .slot:is(:hover,[aria-pressed=true]){background:var(--black)!important;color:var(--c)!important}#days .add{flex:1;display:flex;align-items:flex-start;min-height:44px}
+@container(max-width:820px){#days{grid-template-columns:minmax(0,1fr)}#days>li{display:grid;grid-template-columns:132px minmax(0,1fr);min-height:0}#days>li+li{border-left:0;border-top:4px solid var(--black)}#days h3{border-bottom:0;grid-row:1/span 9}#days :is(.slot,.add){grid-column:2}#days .add{align-items:center}}
+@media(max-width:900px){#schedule{grid-template-columns:minmax(0,1fr);overflow:visible}#schedule>*{padding:16px 14px}#schedule form{border-right:0;border-bottom:4px solid var(--black)}}
+@media(max-width:1300px) and (min-height:501px),(max-width:560px){#onair{flex-wrap:wrap}#now{flex:1 0 100%;justify-content:space-between}#now-text{text-align:left}}
+@media(max-height:500px) and (min-width:561px) and (max-width:1000px){
+ #onair,#toolbar{padding-top:6px;padding-bottom:6px;gap:8px}h1,#overview,#total,#now-text p+p,#now-title+span{display:none}#onair .grp button,#announce,#toolbar button,#now button{padding-left:10px;padding-right:10px}
+ #now{flex:1 1 360px;flex-wrap:nowrap;justify-content:end}#now-text{flex:1 1 56px;text-align:right}#now-do{flex:none}#now-title{font-size:18px;margin:0}
+ #picker{font-size:0;padding:0;gap:0}#target{font-size:16px;width:130px;margin:0;padding-left:8px}#toolbar #send{flex:1 0 auto;padding-left:14px;padding-right:14px}footer{padding-top:3px;padding-bottom:3px;font-size:14px}#scroller{height:78vh}
+}
+@media(max-height:500px) and (min-width:561px) and (max-width:700px){#send-state{display:none}}
+@media(max-height:500px){#announcement{padding:10px 16px}#announcement h2+p{display:none}#announcement textarea{height:60px}#announcement .buttons{margin-top:10px}}
+</style></head><body>
+<header id="onair"><h1><a href="http://localhost:8080/#owner" target="_blank" rel="noopener" title="Open the radio’s page">Radio DIY</a></h1><nav class="grp" id="views" aria-label="Choose the screen"><button type="button" data-view="program" aria-pressed="true">My queue</button><button type="button" data-view="schedule" aria-pressed="false">Slots</button><button type="button" data-view="dashboard" aria-pressed="false">Dashboard</button></nav><button type="button" id="announce" aria-haspopup="dialog" aria-pressed="false">Banner</button><div id="now"></div></header>
+<div id="toolbar">
+ <div id="picker">Working on <button type="button" id="target" aria-haspopup="dialog"><span></span></button></div><span id="total"></span>
+ <div class="grp"><button type="button" id="undo" title="Undo (Ctrl+Z)">Undo</button><button type="button" id="redo" title="Redo (Ctrl+Shift+Z)">Redo</button></div>
+ <button type="button" id="overview" aria-pressed="false">Overview</button>
+ <button type="button" id="people-open" aria-haspopup="dialog" hidden>People and links</button><button type="button" id="rename-slot" hidden>Name and time</button><button type="button" id="mix" title="Add 1 h 30 picked from the 🤖 DJ’s sets that go well together">Mix</button><button type="button" id="take" hidden>Add to my queue</button>
+ <div class="sending"><span id="send-state"></span><button type="button" id="send">Send to the radio</button></div>
+</div>
+<section class="band" aria-label="The set"><ol id="set"></ol></section>
+<section id="deck" aria-label="Listen"><button type="button" id="play" aria-label="Play" title="Play (Space)"></button><div id="scene"><div id="da"></div><div id="db"></div><i class="head"></i></div></section>
+<main id="library" aria-label="Library">
+ <div class="bar"><span id="search"><input id="q" type="search" aria-label="Search the library" placeholder="Artist, title, genre…" list="genres" autocomplete="off"><button type="button" id="q-clear" aria-label="Clear the search" title="Clear the search">×</button></span><datalist id="genres"></datalist><label><input type="checkbox" id="hide-taken"> Hide tracks already picked</label><label><input type="checkbox" id="played-only"> Only tracks already played</label><label><input type="checkbox" id="tidy"> Tidy up</label><span id="count"></span></div>
+ <div id="scroller"><table><thead><tr><th><span hidden>Listen</span></th><th data-sort="t"><button type="button">Title</button></th><th data-sort="a"><button type="button">Artist</button></th><th data-sort="al" class="c-al"><button type="button">Album</button></th><th data-sort="n" class="c-n"><button type="button">Last on air</button></th><th data-sort="d" class="c-d num"><button type="button">Length</button></th><th class="c-a"></th></tr></thead><tbody id="lib"></tbody></table><p class="nothing" id="nothing" hidden>Nothing here. Try just the artist, or a single word of the title.</p></div>
+</main>
+<div id="dashboard" hidden></div>
+<div id="schedule" hidden><form><h2 id="slot-title">New slot</h2><div id="slot-what"><label>Search for a set or a playlist<input type="search" id="slot-q" placeholder="Name, artist or title" autocomplete="off" enterkeyhint="done"></label><label>What plays<select id="slot-set"></select></label></div><details id="slot-sets" hidden><summary></summary><div></div></details><label>Its name on the page<input id="slot-name" required maxlength="40" placeholder="Funk night" autocomplete="off"></label><label>On<input type="date" id="slot-date" required></label><div class="two"><label>From<input type="time" id="slot-from" value="20:00" required></label><label><span id="slot-to-label">To (optional)</span><input type="time" id="slot-to"></label></div><label class="check"><input type="checkbox" id="slot-weekly"> Every week</label><label>A few words on the page (optional)<textarea id="slot-text" rows="3" maxlength="300"></textarea></label><div id="slot-note-box" hidden><label>Extra words for a single week<select id="slot-week"></select></label><label>These words<textarea id="slot-note" rows="3" maxlength="300"></textarea></label></div><p id="slot-hint"></p><p id="slot-reply" role="status"></p><button class="strong" id="slot-add">Add to the programme</button><div id="slot-more" hidden></div><button type="button" id="slot-cancel" hidden>Cancel</button></form>
+<section><div id="slots-head"><h2>Coming up</h2><div class="grp" id="slot-views" role="group" aria-label="Programme layout"><button type="button" data-as="list">List</button><button type="button" data-as="week">Week</button></div></div><ol id="slots"></ol><div id="week" hidden><div id="week-nav"><button type="button" data-week="-1">Previous</button><button type="button" data-week="1">Next</button><b role="status"></b></div><ol id="days"></ol></div><p>A slot starts when the current track ends. If your queue is not empty, it plays first. Without an end time, it lasts as long as its tracks. Then the 🤖 DJ picks up where it left off. <a href="http://localhost:8080/programme" target="_blank" rel="noopener">See the programme page</a></p></section></div>
+<footer><p id="status" role="status">Reading the library…</p><span class="help"><kbd>/</kbd> search <kbd>Space</kbd> play <kbd>Del</kbd> remove <kbd>Alt</kbd> and arrows move</span></footer>
+<dialog id="create" aria-labelledby="create-title"><form><h2 id="create-title">New set</h2><label>For<select id="for"></select></label><label id="who-label" hidden>Their first name<input id="who" maxlength="30" autocomplete="off" autocapitalize="words"></label><label>Name of the set<input id="name" required maxlength="60" autocomplete="off" enterkeyhint="done"></label><div class="buttons"><button type="button" id="cancel">Cancel</button><button id="confirm">Create the set</button></div></form></dialog>
+<dialog id="people" aria-labelledby="people-title"><h2 id="people-title">People and links</h2><p>Each person has their own playlist on the radio’s page, with a link just for them. It never goes on air.</p><p id="people-reply" role="status"></p><div id="people-list"></div><div class="buttons"><button type="button" id="people-close">Close</button><button type="button" class="strong" id="people-new">New person</button></div></dialog>
+<dialog id="remove" aria-labelledby="remove-title"><h2 id="remove-title"></h2><p id="remove-text"></p><p id="remove-reply" role="status"></p><div class="buttons stacked"><button type="button" class="strong" id="remove-track">This track</button><button type="button" class="strong" id="remove-album"></button><button type="button" id="remove-close">Close</button></div></dialog>
+<dialog id="sets" aria-labelledby="sets-title"><div class="top"><h2 id="sets-title">What do you want to work on?</h2><div class="do"><button type="button" data-act="pick" data-n="file">My queue</button><button type="button" id="set-new">New set</button><button type="button" id="set-people">People and links</button><button type="button" id="sets-close">Close</button></div></div><input type="search" id="set-q" aria-label="Search for a set" placeholder="Set name, artist, title or #hashtag" autocomplete="off" enterkeyhint="go" autofocus><div id="set-labels" role="group" aria-label="Filter by label"></div><div id="set-list"></div></dialog>
+<dialog id="tags" aria-labelledby="tags-title"><form><h2 id="tags-title">Hashtags</h2><p id="tags-text"></p><div id="tags-list"></div><label>Add some<input id="tag" maxlength="60" list="known-tags" autocomplete="off" autocapitalize="none" placeholder="#old-school, then Enter"></label><datalist id="known-tags"></datalist><p>Everyone sees them on the radio’s page.</p><p id="tags-reply" role="status"></p><div class="buttons stacked"><button type="button" class="strong" id="tags-track">Save for this track</button><button type="button" class="strong" id="tags-album"></button><button type="button" id="tags-close">Cancel</button></div></form></dialog>
+<dialog id="announcement" aria-labelledby="announcement-title"><form><h2 id="announcement-title">Banner</h2><p>It shows at the top of the radio’s page, for everyone.</p><label>Your message<textarea id="announcement-text" required maxlength="200" rows="3"></textarea></label><label>For<select id="announcement-minutes"><option value="60">1 hour</option><option value="180">3 hours</option><option value="1440">24 hours</option><option value="0">Until I remove it</option></select></label>
+<p id="announcement-reply" role="status"></p><div class="buttons"><button type="button" id="announcement-close">Close</button><button type="button" id="announcement-remove">Remove</button><button class="strong">Show</button></div></form></dialog>
+<audio id="audio"></audio>
+<script>
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], audio = $('#audio'), EXCERPT = 12, TOUCH = matchMedia('(hover:none)').matches
+const svg = d => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`, stroke = d => svg(`<path d="${d}" fill="none" stroke="currentColor" stroke-width="4"/>`)
+const PLAY = svg('<path d="M5 2v20l16-10z" fill="currentColor"/>'), PAUSE = svg('<path d="M4 3h6v18H4zM14 3h6v18h-6z" fill="currentColor"/>'), LEFT = stroke('M22 12H4M12 3l-9 9 9 9'), RIGHT = stroke('M2 12h18M12 3l9 9-9 9'), CROSS = stroke('M4 4l16 16M20 4L4 20')
+let lib = new Map(), byKey = new Map(), set = [], analyses = new Map(), covers = new Map(), onAir = null, playedAt = {}, drag = null, saveTimer, rows = [], shown = 0
+let announcement = {}, schedule = [], editing = 'file', queue = [], base = [], sentAt = 0, djSets = new Map(), personalSets = new Map(), people = [], edits = JSON.parse(localStorage.edits || '{}'), created = JSON.parse(localStorage.created || '[]')
+let sort = { c: 'a', s: 1 }, undoStack = [], redoStack = [], sel = -1
+let scene = { mode: 'join', i: 0 }
+const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`)
+const fold = s => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
+const mmss = s => { s = Math.round(s); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}` }
+const clock = s => { const m = Math.floor(s / 60) % 1440; return `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}` }
+const db = g => `${g < 0 ? '−' : '+'}${Math.abs(g).toFixed(1)} dB`
+const analysed = p => { const a = analyses.get(p); return a?.end ? a : null }
+const origin = by => ({ owner: 'from your queue', programme: 'from the programme' })[by] || 'from the 🤖 DJ'
+const usable = p => lib.has(p) && !lib.get(p).out
+const duration = p => { const a = analysed(p); return a ? a.end - a.start : lib.get(p).d }
+const say = (m, bad) => { $('#status').textContent = m; $('#status').classList.toggle('bad', !!bad) }
+const btn = (act, n, label, txt, cls = '') => `<button type="button" class="${cls}" data-act="${act}" data-n="${esc(n)}" aria-label="${esc(label)}" title="${esc(label)}">${txt}</button>`
+const shrink = (v, n) => v.length <= n ? v : Array.from({ length: n }, (_, i) => Math.max(...v.slice(Math.floor(i * v.length / n), Math.floor((i + 1) * v.length / n))))
+// Loud tracks draw a wall: spread the loud part out, relative to the track itself. .15 keeps a truly even track even.
+const contrast = v => {
+  const s = v.filter(x => x > .12).sort((a, b) => a - b); if (!s.length) return v
+  const low = s[Math.floor(s.length * .15)], high = s[Math.floor(s.length * .98)], room = Math.max(high - low, .15)
+  return v.map(x => x >= high ? 1 : x >= low ? 1 - .7 * (high - x) / room : x / low * (1 - .7 * (high - low) / room))
+}
+const waveform = v => v?.length ? `<svg class="wave" viewBox="0 0 ${v.length} 40" preserveAspectRatio="none" aria-hidden="true"><path stroke-width=".6" d="${v.map((h, i) => `M${i + .5} ${20 - Math.max(.5, h * 19)}V${20 + Math.max(.5, h * 19)}`).join('')}"/></svg>` : '<span class="wave"></span>'
+const isScene = (mode, x) => scene.mode === mode && (mode === 'join' ? scene.i === x : scene.p === x)
+const isPlaying = (mode, x) => isScene(mode, x) && !audio.paused
+
+async function api(url, body) {
+  let r
+  try { r = await fetch(url, body && { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }) }
+  catch { throw Error(`The studio no longer answers. ${location.protocol === 'https:' ? 'Check your connection' : 'Start it again'}, your set is kept.`) }
+  if (!r.ok) throw Error((await r.json().catch(() => ({}))).error || 'Something went wrong in the studio. Try again.')
+  return r
+}
+
+// Redrawing destroys the focused element: find it again by its action and target.
+function keepFocus(f) {
+  const a = document.activeElement, k = a?.dataset?.act ? `[data-act="${a.dataset.act}"][data-n="${CSS.escape(a.dataset.n)}"]` : a?.dataset?.i ? `[data-i="${a.dataset.i}"]` : null
+  f(); if (k && !a.isConnected) document.querySelector(k)?.focus({ preventScroll: true })
+}
+
+// The first row of each album offers the whole of it, unless there is nothing left to add
+let heads = new Set()
+const folder = p => p.slice(0, p.lastIndexOf('/')), albumOf = f => [...lib.values()].filter(x => folder(x.p) === folder(f.p) && !x.out === !f.out).sort((x, y) => x.rank - y.rank)
+function findHeads(taken) {
+  const left = {}; for (const f of lib.values()) if (!f.out && !taken.has(f.p)) left[folder(f.p)] = (left[folder(f.p)] || 0) + 1
+  heads = new Set(); const seen = new Set()
+  for (const f of rows) { const d = folder(f.p); if (seen.has(d)) continue; seen.add(d); if (f.al && left[d] > 1) heads.add(f.p) }
+}
+const dates = new Intl.DateTimeFormat('en-GB', { weekday: 'short', hour: '2-digit', minute: '2-digit' })
+function row(f) {
+  const n = set.indexOf(f.p), j = playedAt[f.p], playing = isPlaying('single', f.p)
+  return `<tr data-p="${esc(f.p)}" draggable="${n < 0 && !f.out}" class="${f.out ? 'out' : n >= 0 ? 'taken' : ''}${isScene('single', f.p) ? ' playing' : ''}"><td>${btn('listen', f.p, `${playing ? 'Pause' : 'Listen to'} ${f.t}`, playing ? PAUSE : PLAY, 'play')}</td><td title="${esc(f.t)}"><div class="named"><span>${esc(f.t)}</span>${f.tags.length ? `<small>${f.tags.map(t => `#${esc(t)}`).join(' ')}</small>` : ''}</div></td><td title="${esc(f.a)}">${esc(f.a)}</td><td class="c-al" title="${esc(f.al)}"><div><span>${esc(f.al)}</span>${heads.has(f.p) ? btn('album', f.p, `Add the whole album ${f.al}, in the order of the record`, 'Whole album') : ''}</div></td><td class="c-n played">${j ? dates.format(new Date(j * 1000)) : ''}</td><td class="c-d num">${mmss(f.d)}</td><td class="c-a num">${$('#tidy').checked ? '' : btn('tags', f.p, `Hashtags of ${f.t}`, '#', 'tag')}${$('#tidy').checked ? btn('remove', f.p, `${f.out ? 'Restore' : 'Remove'} ${f.t}`, f.out ? 'Restore' : 'Remove') : n >= 0 ? btn('show', n, `Show ${f.t} in the set`, `no. ${n + 1}`) : btn('add', f.p, `Add ${f.t}`, 'Add')}</td></tr>`
+}
+// "some live french rap": known genres and moods first, the longest ones before the others, then plain words.
+let vocabulary = [], synonymsKnown = {}
+const FILLERS = new Set('the a an of and for with some music song songs track tracks tune tunes'.split(' '))
+function setGenres(synonyms) {
+  synonymsKnown = synonyms; const known = [...new Set([...lib.values()].flatMap(f => [...f.g, ...f.auto, ...f.tags]))].sort(compare)
+  const terms = new Map(known.map(g => [fold(g), fold(g)])); for (const [k, g] of Object.entries(synonyms)) if (!terms.has(fold(k))) terms.set(fold(k), fold(g))
+  vocabulary = [...terms].sort((x, y) => y[0].length - x[0].length)
+  const html = known.map(g => `<option value="${esc(g)}">`).join(''); if ($('#genres').dataset.html !== html) $('#genres').innerHTML = $('#genres').dataset.html = html
+}
+function understand(q) {
+  let rest = ` ${fold(q.replace(/(^|\s)#/g, '$1')).replace(/[’]/g, "'").replace(/\s+/g, ' ').trim()} `; const tests = []
+  for (const [term, genre] of vocabulary) {
+    if (!rest.includes(` ${term} `)) continue
+    rest = rest.replace(` ${term} `, '  ')
+    // "rap" also finds "rap us", and a title or an artist that has the word
+    tests.push(f => f.genres.some(g => ` ${g} `.includes(` ${genre} `)) || f.text.includes(` ${term}`))
+  }
+  const words = rest.split(/\s+/).filter(w => w && !(tests.length && FILLERS.has(w)))
+  return f => tests.every(t => t(f)) && words.every(w => f.words.includes(w))
+}
+function drawLib(keep) {
+  const found = understand($('#q').value), hideTaken = $('#hide-taken').checked, playedOnly = $('#played-only').checked, taken = new Set(set), tidy = $('#tidy').checked
+  const v = f => sort.c === 'n' ? playedAt[f.p] || 0 : f[sort.c]
+  rows = [...lib.values()].filter(f => found(f) && (tidy || !f.out) && !(hideTaken && taken.has(f.p)) && !(playedOnly && !playedAt[f.p]))
+  rows.sort((x, y) => (typeof v(x) === 'number' ? v(x) - v(y) : compare(v(x), v(y))) * sort.s || x.rank - y.rank)
+  if (tidy) heads = new Set(); else findHeads(taken)
+  const n = keep ? Math.max(shown, 100) : 100
+  keepFocus(() => { $('#lib').innerHTML = rows.slice(0, n).map(row).join('') })
+  shown = Math.min(n, rows.length); if (!keep) $('#scroller').scrollTop = 0
+  $('#count').textContent = `${rows.length.toLocaleString('en-GB')} ${rows.length > 1 ? 'tracks' : 'track'}`
+  $('#nothing').hidden = rows.length > 0
+  $$('th[data-sort]').forEach(th => { const on = th.dataset.sort === sort.c; on ? th.setAttribute('aria-sort', sort.s > 0 ? 'ascending' : 'descending') : th.removeAttribute('aria-sort') })
+}
+const compare = new Intl.Collator('en', { numeric: true, sensitivity: 'base' }).compare
+
+function drawSet() {
+  // My queue starts after the current track; a DJ set counts from zero.
+  const m = onAir?.now, d = new Date(m?.seconds && !m.live ? Math.max(Date.now(), (m.start + m.seconds) * 1000) : Date.now())
+  let t = editing === 'file' ? d.getHours() * 3600 + d.getMinutes() * 60 + d.getSeconds() : 0; const start = t
+  keepFocus(() => { $('#set').innerHTML = set.map((p, i) => {
+    const f = lib.get(p), a = analyses.get(p), nx = lib.get(set[i + 1]), on = isPlaying('join', i)
+    const info = a?.error ? '<span class="warn">unreadable</span>' : a?.cut_short ? '<span class="warn">file cut short</span>' : `<span class="d">${mmss(duration(p))}${a?.end ? `, ${db(a.gain)}` : ''}</span>`
+    const html = `<li class="track${i % 2 ? ' alt' : ''}${i === sel ? ' sel' : ''}" tabindex="0" draggable="true" data-i="${i}" style="--d:${Math.round(duration(p))}${covers.get(p) ? `;--bg:${covers.get(p).background};--ink:${covers.get(p).ink}` : ''}" title="${esc(`${i + 1}. ${f.t}, ${f.a}`)}">${covers.get(p)?.image ? `<img src="/covers/${covers.get(p).image}" alt="" draggable="false">` : ''}<time>${clock(t)}</time><b>${esc(f.t)}</b><span>${esc(f.a)}</span>${waveform(a?.wave && contrast(shrink(a.wave, 80)))}${info}<div class="tools">${btn('listen', p, `${isPlaying('single', p) ? 'Pause' : 'Listen in full to'} ${f.t}`, isPlaying('single', p) ? PAUSE : PLAY)}${btn('up', i, `Move ${f.t} earlier`, LEFT)}${btn('down', i, `Move ${f.t} later`, RIGHT)}${btn('del', i, `Remove ${f.t}`, CROSS)}</div></li>`
+      + (nx ? `<li class="join${on ? ' on' : ''}">${btn('join', i, on ? 'Pause' : `Listen to the transition from ${f.t} to ${nx.t}`, on ? PAUSE : PLAY)}</li>` : '')
+    t += duration(p); return html
+  }).join('') || `<li class="empty">${editing === 'file' ? `Your queue is empty: the 🤖 DJ is playing the records. ${TOUCH ? 'Add a track' : 'Drag a track here'} to take over.` : `This set is empty. ${TOUCH ? 'Add a first track.' : 'Drag a first track here.'}`}</li>` })
+  const s = t - start
+  $('#total').textContent = set.length ? `${set.length} ${set.length > 1 ? 'tracks' : 'track'}, ${Math.floor(s / 3600)} h ${String(Math.floor(s % 3600 / 60)).padStart(2, '0')}${editing === 'file' ? `, ends around ${clock(t)}` : ''}` : 'no tracks'
+  $('#undo').disabled = !undoStack.length; $('#redo').disabled = !redoStack.length
+  $('#send-state').textContent = sending ? 'Sending…' : changed() ? 'Not sent yet' : ''
+  $('#send').disabled = sending || !changed()
+  $('#send').textContent = isPersonal(editing) ? `Update ${of(firstName(whoOf(editing)))} playlist` : 'Send to the radio'; $('#people-open').hidden = !isPersonal(editing); $('#rename-slot').hidden = !eventOf(editing)
+  $('#take').hidden = editing === 'file' || !set.length; $('#mix').hidden = editing !== 'file'
+}
+function drawScene() {
+  const el = $('#scene'), single = scene.mode === 'single'
+  el.classList.toggle('single', single); $('#db').hidden = single
+  if (single) {
+    const f = lib.get(scene.p)
+    $('#da').innerHTML = `<p><b>${esc(f.t)}</b>, ${esc(f.a)} <span id="time"></span></p>${waveform(contrast(analysed(scene.p)?.wave || []))}`
+  } else {
+    scene.i = Math.max(0, Math.min(scene.i, set.length - 2))
+    const a = set[scene.i], b = set[scene.i + 1]
+    $('#da').innerHTML = b ? `<p>End of <b>${esc(lib.get(a).t)}</b></p>${waveform(analysed(a)?.tail)}` : '<p>With two tracks or more, you will see here how they run into each other.</p>'
+    $('#db').innerHTML = b ? `<p>Start of <b>${esc(lib.get(b).t)}</b></p>${waveform(analysed(b)?.head)}` : ''
+  }
+  $('#play').disabled = !single && set.length < 2
+  moveHead()
+}
+// A weekly slot has one list per week: event:<id>@<Monday>
+const weekOf = c => c.split('@')[1], nextWeek = e => isoDay(monday(new Date(e.next * 1000)))
+const codeOf = (e, w) => `event:${e.id}${e.weekly ? `@${w || nextWeek(e)}` : ''}`
+const eventOf = c => { const e = c.startsWith('event:') && schedule.find(e => e.id === c.slice(6).split('@')[0]); return e && (e.weekly ? weekOf(c) >= nextWeek(e) : !weekOf(c)) ? e : undefined }
+const dateIn = (e, w) => { const d = new Date(w + 'T12:00'); d.setDate(d.getDate() + (new Date(e.date + 'T12:00').getDay() + 6) % 7); return d }
+const dated = d => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long' })
+// A personal set is known as "personal:tom/01 The counter"
+const isPersonal = c => c.startsWith('personal:'), whoOf = c => c.slice(c.indexOf(':') + 1, c.indexOf('/')), fileOf = c => c.slice(c.indexOf('/') + 1)
+const firstName = who => people.find(x => x.name === who)?.first_name || who.split('-').map(s => s.charAt(0).toUpperCase() + s.slice(1)).join('-')
+const of = name => `${name}’s`
+const tracksOf = c => c.startsWith('event:') ? eventOf(c) && (weekOf(c) ? eventOf(c).lists[weekOf(c)] || [] : eventOf(c).tracks) : (isPersonal(c) ? personalSets : djSets).get(c)
+const setTracks = (c, s) => (isPersonal(c) ? personalSets : djSets).set(c, s)
+const labelOf = c => (eventOf(c) && eventOf(c).name + (weekOf(c) ? `, ${dated(dateIn(eventOf(c), weekOf(c)))}` : '')) || unnumbered(isPersonal(c) ? fileOf(c) : c)
+const same = (a, b) => a.join('\n') === b.join('\n')
+const changed = () => editing === 'file' ? !same(set, base) : !!edits[editing]
+let sending = false, skipping = 0
+function drawOnAir() {
+  const m = onAir?.now, x = onAir?.upcoming[0], f = x && lib.get(byKey.get(x.track_id)), next = f && `${f.t}, ${origin(x.by)}`
+  keepFocus(() => { $('#now').innerHTML = !onAir ? '<span>No news from the radio. You can get the next tracks ready in the meantime.</span>'
+    : `<div id="now-text"><p title="${esc([m?.title, m?.artist].filter(Boolean).join(', '))}"><span id="now-title">${esc(m?.title || 'Silence')}</span><span>${esc(m?.artist || '')}</span></p>${next ? `<p title="${esc(next)}">Next: ${esc(next)}</p>` : ''}</div><div id="now-do">${m?.track_id && !m.live ? btn('skip', m.track_id, `Skip “${m.title}” and play the next one`, skipping === m.start ? 'Skipping…' : 'Skip this track') : ''}${base.length ? btn('release', '', 'Hand over to the 🤖 DJ', 'Hand over') : ''}</div>` })
+}
+function drawPicker() {
+  $('#target span').textContent = `${editing === 'file' ? 'My queue' : labelOf(editing)}${stateOf(editing)}`; if ($('#sets').open) drawSetList()
+}
+const drawAll = () => { drawSet(); drawLib(true); drawScene(); drawOnAir() }
+
+async function analyse(p) {
+  try { analyses.set(p, await (await api('/api/analysis?p=' + encodeURIComponent(p))).json()) }
+  catch (e) { analyses.set(p, { error: e.message }) }
+}
+let analysing = false, notice = ''
+async function analyseAll() {
+  if (analysing) return
+  analysing = true
+  for (let p; p = set.find(x => !analyses.has(x));) {
+    say(`Levelling “${lib.get(p).t}”…`)
+    await analyse(p)
+    if (!drag) { drawSet(); if (audio.paused) drawScene() }
+    if (!set.some(x => !analyses.has(x))) {
+      const failed = set.find(x => analyses.get(x).error)
+      failed ? say(`${analyses.get(failed).error}. Remove it to be able to send.`, true) : say(notice || `Volumes levelled, silences trimmed. ${TOUCH ? 'Tap a track to move or remove it.' : 'The buttons between tracks let you hear the transitions.'}`); notice = ''
+    }
+  }
+  analysing = false
+  for (let p; p = set.find(x => !covers.has(x));) {
+    covers.set(p, null)
+    const j = await api('/api/cover?p=' + encodeURIComponent(p)).then(r => r.json()).catch(() => null)
+    if (j) { covers.set(p, j); if (!drag) drawSet() }
+  }
+}
+let draft = '', touchedAt = 0
+const draftText = b => JSON.stringify([b.set, b.base])
+const save = () => { touchedAt = Date.now(); draft = draftText({ set: queue, base }); return api('/api/draft', { set: queue, base }).catch(e => say(e.message, true)) }
+const saveSoon = () => { touchedAt = Date.now(); clearTimeout(saveTimer); saveTimer = setTimeout(save, 300) }
+function commit(next, message) {
+  undoStack.push(set); if (undoStack.length > 100) undoStack.shift()
+  redoStack = []; applySet(next, message)
+}
+function applySet(next, message) {
+  if (scene.mode === 'join' && !audio.paused) audio.pause()
+  if (scene.mode === 'join') { audio.removeAttribute('src'); scene = { mode: 'join', i: scene.i } }
+  set = next; sel = Math.min(sel, set.length - 1)
+  if (editing === 'file') queue = set
+  else { same(set, tracksOf(editing) || []) ? delete edits[editing] : edits[editing] = set; localStorage.edits = JSON.stringify(edits); drawPicker() }
+  drawAll(); if (message) say(message); analyseAll(); saveSoon()
+}
+const undo = () => undoStack.length && (redoStack.push(set), applySet(undoStack.pop(), 'Undone.'))
+const redo = () => redoStack.length && (undoStack.push(set), applySet(redoStack.pop(), 'Redone.'))
+function move(from, to) {
+  if (to < 0 || to >= set.length || from === to) return
+  const s = [...set]; s.splice(to, 0, s.splice(from, 1)[0]); if (sel === from) sel = to
+  commit(s)
+}
+
+// --- Playback
+function load(next) {
+  audio.pause(); scene = next
+  audio.src = scene.mode === 'single' ? `/api/listen?p=${encodeURIComponent(scene.p)}` : `/api/transition?a=${encodeURIComponent(set[scene.i])}&b=${encodeURIComponent(set[scene.i + 1])}`
+}
+async function play() {
+  if (!audio.getAttribute('src')) { if (scene.mode === 'join' && set.length < 2) return; load(scene) }
+  if (audio.ended) audio.currentTime = 0
+  say(scene.mode === 'join' ? 'Preparing the transition…' : `Starting “${lib.get(scene.p).t}”…`)
+  const s = scene
+  try { await audio.play() } catch (e) { if (e.name !== 'AbortError' && s === scene) say('I cannot play this sound. The file may be damaged.', true); return }
+  if (s !== scene) return
+  say(s.mode === 'join' ? `End of “${lib.get(set[s.i]).t}”, then start of “${lib.get(set[s.i + 1]).t}”.` : `Playing “${lib.get(s.p).t}”. ${TOUCH ? 'Tap' : 'Click'} the waveform to move forward.`)
+  if (s.mode === 'single' && !analyses.has(s.p)) { await analyse(s.p); if (s === scene) drawScene() }
+}
+function toggle(next) {
+  const unchanged = next && isScene(next.mode, next.mode === 'join' ? next.i : next.p) && audio.getAttribute('src')
+  if (next && !unchanged) { load(next); drawAll(); return play() }
+  audio.paused ? play() : audio.pause()
+}
+const bounds = () => { const a = analysed(scene.p); return a ? [a.start, a.end] : [0, audio.duration || lib.get(scene.p).d] }
+function moveHead() {
+  const t = audio.currentTime, h = $('.head'); let w, x
+  if (!audio.getAttribute('src') || !t) { h.style.display = 'none'; return }
+  if (scene.mode === 'single') {
+    const [d, f] = bounds(); w = $('#da .wave'); x = (t - d) / (f - d)
+    $('#time').textContent = `${mmss(Math.max(0, t - d))} of ${mmss(f - d)}`
+  } else {
+    const a = analysed(set[scene.i]), first = a ? Math.min(EXCERPT, a.end - a.start) : EXCERPT
+    w = $(t < first ? '#da .wave' : '#db .wave'); x = (t < first ? t / first : (t - first) / EXCERPT)
+  }
+  if (!w) return
+  const r = w.getBoundingClientRect()
+  h.style.display = 'block'; h.style.left = `${r.left + r.width * Math.max(0, Math.min(1, x)) - $('#scene').getBoundingClientRect().left}px`
+}
+const follow = () => { moveHead(); if (!audio.paused) requestAnimationFrame(follow) }
+for (const ev of ['play', 'pause', 'ended']) audio.addEventListener(ev, () => {
+  const l = !audio.paused; $('#play').innerHTML = l ? PAUSE : PLAY; $('#play').setAttribute('aria-label', l ? 'Pause' : 'Play')
+  drawSet(); drawLib(true); if (l) follow()
+})
+audio.addEventListener('timeupdate', () => { if (scene.mode === 'single' && analysed(scene.p) && audio.currentTime > bounds()[1] + .3) audio.pause() })
+$('#scene').onclick = e => {
+  if (scene.mode !== 'single') return
+  const fresh = !audio.getAttribute('src'); if (fresh) load(scene)
+  const r = $('#da .wave').getBoundingClientRect(), [d, f] = bounds()
+  audio.currentTime = d + Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * (f - d); fresh ? play() : moveHead()
+}
+$('#play').onclick = () => toggle()
+
+// --- Mix: which sets go well together, by set name (lowercase, no accents, no number).
+// 'set name': ['neighbour|other neighbour', 'never with|nor with, even with a hop']
+// Left empty, all sets go together; once filled, a set missing here is never mixed.
+const CHORDS = {}
+// without any neighbours, all sets go together
+const matches = (k, a, b) => !Object.keys(CHORDS).length ? !k : [[a, b], [b, a]].some(([x, y]) => (CHORDS[x]?.[k] || '').split('|').includes(y))
+// sets: [{ name, tracks: [{ p, a, d }] }], already: the queue being extended. Returns { tracks, names }.
+function mix(sets, already = [], target = 5400, random = Math.random) {
+  const pick = l => l[Math.floor(random() * l.length)]
+  const last = already.at(-1), following = last && sets.find(s => s.tracks.some(x => x.p === last.p)), taken = new Set(already.map(x => x.p)), seen = {}
+  let t = 0; for (const x of already) { seen[fold(x.a)] = t; t += x.d }
+  const began = t, usable = sets.filter(s => s.tracks.some(x => !taken.has(x.p))), known = usable.filter(s => usable.some(v => matches(0, s.name, v.name)))
+  let cur = known.includes(following) ? following : pick(known); if (!cur) return { tracks: [], names: [] }
+  const palette = [cur], tracks = [], names = [], turns = new Map()
+  for (let v; palette.length < 4 && (v = pick(known.filter(s => !palette.includes(s) && palette.some(x => matches(0, x.name, s.name)) && !palette.some(x => matches(1, x.name, s.name)))));) palette.push(v)
+  for (let empty = 0; t - began < target && empty < 12;) {
+    let n = 2 + Math.floor(random() * 3), added = 0
+    for (; n && t - began < target; n--) {
+      const x = pick(cur.tracks.filter(x => !taken.has(x.p) && !(t - seen[fold(x.a)] < 3600))); if (!x) break
+      tracks.push(x.p); taken.add(x.p); seen[fold(x.a)] = t; t += x.d; added++
+    }
+    if (added && !names.includes(cur.name)) names.push(cur.name)
+    empty = added ? 0 : empty + 1; turns.set(cur, (turns.get(cur) || 0) + 1)
+    const v = palette.filter(s => matches(0, cur.name, s.name)), least = Math.min(...v.map(s => turns.get(s) || 0))
+    cur = pick(v.filter(s => (turns.get(s) || 0) === least)) || cur
+  }
+  return { tracks, names }
+}
+
+// --- Commands
+function openSet(c) {
+  if (scene.mode === 'join') { audio.pause(); audio.removeAttribute('src'); scene = { mode: 'join', i: 0 } }
+  editing = c; set = c === 'file' ? queue : edits[c] || tracksOf(c); undoStack = []; redoStack = []; sel = -1
+  $('.band').scrollLeft = 0; drawPicker(); drawAll(); analyseAll()
+}
+function pick(c) {
+  $('#sets').close(); openSet(c)
+  say(editing === 'file' ? 'Your queue plays before the 🤖 DJ, once.' : eventOf(editing) ? eventHint(editing) : isPersonal(editing) ? `${of(firstName(whoOf(editing)))} playlist does not go on air: it is on their page, with their link.` : 'The 🤖 DJ plays its sets in order when your queue is empty.')
+}
+// --- Choosing a set. Its shelf and its labels come from its tracks: nothing to keep up to date
+const stateOf = c => created.includes(c) ? ' (new)' : edits[c] ? ' (changed)' : ''
+let label = '', labels = {} // the DJ's labels: name, drawing
+const personShelf = c => `${of(firstName(whoOf(c)))} playlist`
+const SHELVES = ['Mixes', 'Artists', 'Albums and concerts', 'Slots']
+function shelfOf(s) {
+  const most = key => { const n = {}; for (const p of s) if (lib.has(p)) n[key(lib.get(p))] = (n[key(lib.get(p))] || 0) + 1; return Math.max(0, ...Object.values(n)) / s.length }
+  return most(f => f.p.slice(0, f.p.lastIndexOf('/'))) >= .9 ? 'Albums and concerts' : most(f => fold(f.a).split(/ feat| ft\.|,| & | \+ /)[0]) >= .8 ? 'Artists' : 'Mixes'
+}
+const labelsOf = s => { const n = {}; for (const p of s) for (const t of new Set([...lib.get(p)?.auto || [], ...lib.get(p)?.tags || []])) n[t] = (n[t] || 0) + 1; return Object.keys(n).filter(t => n[t] >= s.length / 2) }
+function drawSetList() {
+  const eventDay = c => new Date(weekOf(c) ? dateIn(eventOf(c), weekOf(c)) : eventOf(c).next * 1000).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' })
+  const all = [
+    ...[...djSets.keys()].map(c => ({ c, shelf: shelfOf(slotTracks(c)) })),
+    ...schedule.flatMap(eventCodes).map(c => ({ c, shelf: 'Slots', name: `${eventOf(c).name}, ${eventDay(c)}` })),
+    ...[...personalSets.keys()].map(c => ({ c, shelf: personShelf(c) }))
+  ].map(x => { const s = edits[x.c] || tracksOf(x.c) || []; return { name: labelOf(x.c), ...x, s, labels: labelsOf(s) } })
+  const known = Object.keys(labels).map(t => [t, all.filter(x => x.labels.includes(t)).length]).filter(([t, n]) => n > 1 || t === label)
+  const plain = t => ` ${fold(t).replace(/[^\p{L}\p{N}]+/gu, ' ')}`, words = plain($('#set-q').value).split(' ').filter(Boolean), has = t => { t = plain(t); return words.every(w => t.includes(` ${w}`)) }
+  const byName = x => has(`${x.name} ${x.labels.join(' ')}`), inside = x => x.s.some(p => lib.has(p) && has(`${lib.get(p).a} ${lib.get(p).t}`))
+  const kept = all.filter(x => !label || x.labels.includes(label)), named = kept.filter(byName), others = words.length ? kept.filter(x => !named.includes(x) && inside(x)) : []
+  const item = x => `<li><button type="button" data-act="pick" data-n="${esc(x.c)}"${x.c === editing ? ' aria-current="true"' : ''}><b>${esc(x.name)}</b><span>${x.s.length ? `${plural(x.s.length, 'track', 'tracks')}, ${long(minutesOf(x.s))}` : 'To prepare'}${stateOf(x.c)}</span></button></li>`
+  const section = (title, l) => l.length ? `<h3>${esc(title)}</h3><ul>${l.map(item).join('')}</ul>` : ''
+  $('#set-labels').innerHTML = known.map(([t, n]) => `<button type="button" data-act="label" data-n="${esc(t)}" aria-pressed="${t === label}">${labels[t]} ${esc(t.replaceAll('-', ' '))} <small>${n}</small></button>`).join('')
+  $('#sets [data-n=file]').setAttribute('aria-pressed', editing === 'file')
+  $('#set-list').innerHTML = [...new Set([...SHELVES, ...all.map(x => x.shelf)])].map(k => section(k, named.filter(x => x.shelf === k))).join('') + section('Sets that contain it', others) || '<p>No set found. Try just the artist, or remove the label.</p>'
+}
+$('#target').onclick = () => { label = ''; $('#set-q').value = ''; drawSetList(); $('#sets').showModal(); $('#set-list').scrollTop = 0; if (matchMedia('(hover:none)').matches) $('#sets-close').focus() }
+$('#set-q').oninput = drawSetList
+$('#set-q').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); const first = $('#set-list button'); if (first && $('#set-q').value.trim()) pick(first.dataset.n) } }
+$('#sets-close').onclick = () => $('#sets').close()
+$('#set-new').onclick = () => { $('#sets').close(); createFor(isPersonal(editing) ? whoOf(editing) : '') }
+$('#set-people').onclick = () => { $('#sets').close(); openPeople() }
+const unnumbered = n => n.replace(/^\d+ /, '')
+$('#cancel').onclick = () => $('#create').close()
+$('#name').oninput = $('#who').oninput = e => e.target.setCustomValidity('')
+const NEW = ':new'
+function createFor(who) {
+  $('#for').innerHTML = `<option value="">The 🤖 DJ, on air</option>${[...new Set([...personalSets.keys()].map(whoOf))].map(w => `<option value="${esc(w)}">${esc(of(firstName(w)))} playlist</option>`).join('')}<option value="${NEW}">A new person</option>`
+  $('#for').value = who; $('#name').value = $('#who').value = ''; $('#who').setCustomValidity(''); $('#name').setCustomValidity(''); $('#for').onchange(); $('#create').showModal(); $(who === NEW ? '#who' : '#name').focus()
+}
+$('#for').onchange = () => { $('#who-label').hidden = $('#for').value !== NEW; $('#who').required = $('#for').value === NEW }
+$('#create form').onsubmit = e => {
+  e.preventDefault()
+  const name = $('#name').value.replace(/[\/\\\p{Cc}]/gu, ' ').replace(/\s+/g, ' ').trim()
+  let who = $('#for').value
+  if (who === NEW) {
+    who = $('#who').value.normalize('NFC').trim().toLowerCase().replace(/[\s-]+/g, '-'); const known = [...personalSets.keys()].some(c => whoOf(c) === who)
+    if (known || !/^\p{L}+(-\p{L}+)*$/u.test(who)) { $('#who').setCustomValidity(known ? 'This person already has a playlist: pick them in the list.' : 'Write a first name, letters only.'); return $('#who').reportValidity() }
+  }
+  const siblings = who ? [...personalSets.keys()].filter(c => whoOf(c) === who).map(fileOf) : [...djSets.keys()]
+  if (!name || siblings.some(n => fold(unnumbered(n)) === fold(name))) { $('#name').setCustomValidity(name ? 'A set already has this name.' : 'Give it a name.'); return $('#name').reportValidity() }
+  const c = `${who && `personal:${who}/`}${String(Math.max(0, ...siblings.map(n => parseInt(n) || 0)) + 1).padStart(2, '0')} ${name}`
+  setTracks(c, []); created.push(c); localStorage.created = JSON.stringify(created)
+  $('#create').close(); openSet(c); say(who ? `“${name}” is created for ${firstName(who)}. Add tracks, then update their playlist.` : `“${name}” is created. Add tracks, then send it: it will play after the 🤖 DJ’s other sets.`)
+}
+const mixable = played => [...djSets].map(([n, s]) => ({ name: fold(unnumbered(n)), tracks: s.map(p => lib.get(p)).filter(f => f && f.d <= 540 && !(played && playedAt[f.p] > Date.now() / 1000 - 5 * 3600) && !/\b(intro|outro|interlude|skit)\b/i.test(f.t)) }))
+$('#mix').onclick = () => {
+  const names = new Map([...djSets.keys()].map(n => [fold(unnumbered(n)), unnumbered(n)])), sets = mixable(true)
+  const m = mix(sets, set.map(p => lib.get(p))), s = m.tracks.reduce((t, p) => t + duration(p), 0)
+  if (!m.tracks.length) return say('Not enough left for a mix: these tracks are already in your queue or have just played.', true)
+  notice = `A ${Math.round(s / 60)} min mix at the end of your queue: ${m.names.map(n => `“${names.get(n)}”`).join(', ')}. “Undo” removes it.`
+  commit([...set, ...m.tracks], notice); if (!analysing) notice = ''
+  choose(set.length - m.tracks.length, true)
+}
+async function skipTrack(key) {
+  const m = onAir?.now; if (skipping || m?.track_id !== key) return
+  skipping = m.start; drawOnAir()
+  try {
+    await api('/api/skip', { track_id: key })
+    for (let i = 0; i < 8 && onAir?.now?.start === m.start; i++) { await new Promise(r => setTimeout(r, 1500)); await refresh() }
+    const next = onAir?.now
+    next && next.start !== m.start ? say(`“${m.title}” was cut, “${next.title}” has started. On the radio’s page, it is heard about 30 seconds later.`)
+      : say(`The radio did not skip “${m.title}”. Try again in a moment.`, true)
+  } catch (e) { say(e.message, true) }
+  skipping = 0; drawAll()
+}
+function release() {
+  if (sending || !confirm('Hand over to the 🤖 DJ? The current track ends, then it takes over. Your queue will be emptied; “Undo” gives you your tracks back.')) return
+  if (editing !== 'file') openSet('file')
+  if (set.length) commit([])
+  $('#send').click()
+}
+$('#take').onclick = () => {
+  const name = labelOf(editing), extra = set.filter(p => !queue.includes(p)); openSet('file')
+  if (!extra.length) return say(`“${name}” is already in your queue.`)
+  commit([...set, ...extra], `“${name}” is at the end of your queue, ${extra.length} ${extra.length > 1 ? 'tracks' : 'track'}. Now send it to the radio.`)
+}
+$('#send').onclick = async () => {
+  if (!set.length && editing !== 'file') return say('Keep at least one track in this set.', true)
+  const c = editing
+  sending = true; drawSet(); say(isPersonal(c) ? 'Updating the playlist. If tracks are missing over there, it takes a few minutes…' : 'Sending to the radio. If tracks are missing over there, it takes a few minutes…')
+  try {
+    await refresh()
+    const s = c === 'file' ? queue : set
+    if (c.startsWith('event:')) await sendEvent(c, s)
+    else if (isPersonal(c)) await changePersonal(c, created.includes(c) ? 'create' : 'save', { set: s })
+    else await api(c === 'file' ? '/api/queue' : '/api/sets', { name: c, set: s, is_new: created.includes(c) })
+    if (c === 'file') { base = s; sentAt = Date.now(); save() }
+    else { if (!c.startsWith('event:')) setTracks(c, s); created = created.filter(n => n !== c); localStorage.created = JSON.stringify(created); if (edits[c] && same(edits[c], s)) delete edits[c]; localStorage.edits = JSON.stringify(edits); drawPicker() }
+    say(eventOf(c) ? s.length ? `Sent: “${labelOf(c)}” will play these tracks.` : `Sent. ${eventHint(c)}` : isPersonal(c) ? `Done: ${of(firstName(whoOf(c)))} playlist is up to date. The link is in “People and links”.` : c !== 'file' ? 'Sent: the 🤖 DJ will follow your version.' : s.length ? 'Sent: your queue plays after the current track.' : 'Sent: the 🤖 DJ takes over again.')
+  } catch (e) { say(e.message, true) }
+  sending = false; drawSet(); drawOnAir()
+}
+$('#undo').onclick = undo; $('#redo').onclick = redo
+$('#overview').onclick = e => { const on = $('.band').classList.toggle('overview'); e.currentTarget.setAttribute('aria-pressed', on) }
+$('thead').onclick = e => { const c = e.target.closest('[data-sort]')?.dataset.sort; if (!c) return; sort = { c, s: sort.c === c ? -sort.s : c === 'n' ? -1 : 1 }; drawLib() }
+$('#scroller').onscroll = e => {
+  const r = e.currentTarget
+  if (shown < rows.length && r.scrollTop + r.clientHeight > r.scrollHeight - 800) { $('#lib').insertAdjacentHTML('beforeend', rows.slice(shown, shown + 100).map(row).join('')); shown = Math.min(shown + 100, rows.length) }
+}
+function choose(i, scroll) {
+  sel = i
+  if (audio.paused && !isScene('single', set[i])) { audio.removeAttribute('src'); scene = { mode: 'single', p: set[i] }; drawScene(); drawLib(true) }
+  drawSet(); const el = $(`[data-i="${i}"]`); el?.focus({ preventScroll: true }); if (scroll) el?.scrollIntoView({ inline: 'center', block: 'nearest' }) }
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]')
+  if (!b) { const t = e.target.closest('.track'); if (t) choose(+t.dataset.i); return }
+  const act = b.dataset.act, n = +b.dataset.n
+  if (act === 'join') toggle({ mode: 'join', i: n })
+  if (act === 'listen') toggle({ mode: 'single', p: b.dataset.n })
+  if (act === 'show') choose(n, true)
+  if (act === 'add') commit([...set, b.dataset.n], `“${lib.get(b.dataset.n).t}” added at the end.`)
+  if (act === 'album') { const f = lib.get(b.dataset.n), l = albumOf(f).map(x => x.p).filter(p => !set.includes(p)); commit([...set, ...l], `“${f.al}”: ${l.length} tracks added at the end, in the order of the record.`) }
+  if (act === 'del') removeTrack(n)
+  if (act === 'event') { show('program'); const e = schedule.find(x => x.id === b.dataset.n), c = codeOf(e, b.closest('form') && $('#slot-week').value); openSet(c); say(eventHint(c)) }
+  if (act === 'reschedule') editSlot(b.dataset.n, b.closest('li').dataset.week)
+  if (act === 'unschedule') unschedule(b.dataset.n)
+  if (act === 'slot-on') slotOn(b.dataset.n)
+  if (act === 'remove') askRemove(lib.get(b.dataset.n))
+  if (act === 'pick') pick(b.dataset.n)
+  if (act === 'label') { label = label === b.dataset.n ? '' : b.dataset.n; drawSetList(); $$('#set-labels button').find(x => x.dataset.n === b.dataset.n)?.focus() }
+  if (act === 'tags') askTags(lib.get(b.dataset.n))
+  if (act === 'untag') { tagging.l = tagging.l.filter(t => t !== b.dataset.n); drawTags() }
+  if (act === 'release') release()
+  if (act === 'copy-link') copyLink(b.dataset.n)
+  if (act === 'open-set') { $('#people').close(); openSet(b.dataset.n) }
+  if (act === 'rename-set') renamePersonal(b.dataset.n)
+  if (act === 'delete-set') deletePersonal(b.dataset.n)
+  if (act === 'skip') skipTrack(b.dataset.n)
+  if (act === 'up') move(n, n - 1)
+  if (act === 'down') move(n, n + 1)
+})
+document.addEventListener('dblclick', e => {
+  const t = e.target.closest('.track'), l = e.target.closest('#lib tr'); if (e.target.closest('button')) return
+  if (t || l) toggle({ mode: 'single', p: t ? set[+t.dataset.i] : l.dataset.p })
+})
+function removeTrack(i) { const f = lib.get(set[i]); commit(set.filter((_, k) => k !== i), `“${f.t}” removed. “Undo” puts it back.`); if (set.length) choose(Math.min(i, set.length - 1)) }
+document.addEventListener('keydown', e => {
+  if (e.target.closest?.('dialog')) return
+  const field = e.target.matches('input:not([type=checkbox]),textarea,select'), t = e.target.closest?.('.track'), i = t ? +t.dataset.i : -1
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !field) { e.preventDefault(); return e.shiftKey ? redo() : undo() }
+  if (e.key === 'Escape' && e.target.id === 'q') { e.target.value = ''; return drawLib() }
+  if (field || e.ctrlKey || e.metaKey) return
+  if (e.key === '/') { e.preventDefault(); return $('#q').focus() }
+  if (e.key === ' ' && !e.target.matches('button,input')) { e.preventDefault(); return toggle(t && !(scene.mode === 'single' && scene.p === set[i]) ? { mode: 'single', p: set[i] } : undefined) }
+  if (e.target !== t) return
+  if (e.key === 'Enter') return toggle({ mode: 'single', p: set[i] })
+  if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); return removeTrack(i) }
+  const step = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (!step || !set[i + step]) return
+  e.preventDefault(); if (e.altKey) move(i, i + step); choose(i + step, true)
+})
+
+// --- Removed tracks: the radio never plays them, the files stay
+let removing = {}
+function askRemove(f) {
+  const album = albumOf(f)
+  removing = { f, album: album.map(x => x.p) }
+  $('#remove-title').textContent = f.out ? 'Restore' : 'Remove'; $('#remove-reply').textContent = ''
+  $('#remove-text').textContent = `“${f.t}”, ${f.a}. ${f.out ? 'The radio will be able to play it again.' : 'The radio will no longer play it. The file stays in your library, and you can change your mind.'}`
+  $('#remove-album').hidden = album.length < 2; $('#remove-album').textContent = `The whole album “${f.al}”, ${album.length} tracks`; $('#remove').showModal()
+}
+async function remove(paths) {
+  const out = !removing.f.out, buttons = $$('#remove button'); buttons.forEach(b => b.disabled = true); $('#remove-reply').textContent = 'One moment…'
+  try {
+    await api('/api/remove', { paths, out }); for (const p of paths) lib.get(p).out = out
+    $('#remove').close(); clearTimeout(saveTimer)
+    const queued = out && queue.some(p => !usable(p))
+    if (out) { queue = queue.filter(usable); for (const n in edits) edits[n] = edits[n].filter(usable); localStorage.edits = JSON.stringify(edits); for (const [n, s] of djSets) djSets.set(n, s.filter(usable)); await save() }
+    await refresh(); openSet(editing)
+    say(`${paths.length > 1 ? `${paths.length} tracks ${out ? 'removed' : 'restored'}` : `“${removing.f.t}” ${out ? 'removed' : 'restored'}`}.${queued ? 'Your queue has changed: send it to the radio.' : ''}`)
+  } catch (e) { $('#remove-reply').textContent = e.message; if (!$('#remove').open) say(e.message, true) }
+  buttons.forEach(b => b.disabled = false)
+}
+$('#remove-track').onclick = () => remove([removing.f.p]); $('#remove-album').onclick = () => remove(removing.album); $('#remove-close').onclick = () => $('#remove').close()
+
+// --- Hashtags, shown under the artist on the radio's page
+let tagging = {}
+const tagOf = s => s.toLowerCase().replaceAll('’', "'").replace(/^[#\s]+/, '').trim().replace(/[\s-]+/g, '-')
+function drawTags() { $('#tags-list').innerHTML = tagging.l.map(t => btn('untag', t, `Remove #${t}`, `#${esc(t)} ×`)).join('') || 'None yet.' }
+function askTags(f) {
+  const album = f.al.startsWith('_') ? [f] : albumOf(f); tagging = { f, album: album.map(x => x.p), l: [...f.tags] }; drawTags()
+  $('#tags-text').textContent = `“${f.t}”, ${f.a}.${f.auto.length ? ` Already set by the 🤖 DJ: ${f.auto.map(t => '#' + t).join(', ')}.` : ''}`; $('#tags-reply').textContent = $('#tag').value = ''
+  $('#known-tags').innerHTML = [...new Set([...Object.keys(labels), ...[...lib.values()].flatMap(x => x.tags)])].sort(compare).map(t => `<option value="#${esc(t)}">`).join('')
+  $('#tags-album').hidden = album.length < 2; $('#tags-album').textContent = `Save for the whole album “${f.al}”, ${album.length} tracks`; $('#tags').showModal()
+}
+function addTag() { for (const t of $('#tag').value.split(/[,;]|\s(?=#)/).map(tagOf)) if (t && !tagging.l.includes(t)) tagging.l.push(t); $('#tag').value = ''; drawTags() }
+async function saveTags(paths) {
+  addTag(); const { f, l } = tagging, buttons = $$('#tags button'); buttons.forEach(b => b.disabled = true); $('#tags-reply').textContent = 'One moment…'
+  try {
+    // for an album, its other tracks keep the hashtags they already had; the whole list goes out, for those that lack one
+    const r = await (await api('/api/tags', { paths, add: l, drop: f.tags.filter(t => !l.includes(t)) })).json()
+    for (const p in r) { const x = lib.get(p); x.tags = r[p]; describe(x) }
+    $('#tags').close(); setGenres(synonymsKnown); drawLib(true); say(paths.length > 1 ? `Hashtags saved for ${paths.length} tracks.` : `Hashtags of “${f.t}” saved.`)
+  } catch (x) { $('#tags-reply').textContent = x.message }
+  buttons.forEach(b => b.disabled = false)
+}
+$('#tags form').onsubmit = e => { e.preventDefault(); addTag() }
+$('#tags-track').onclick = () => saveTags([tagging.f.p]); $('#tags-album').onclick = () => saveTags(tagging.album); $('#tags-close').onclick = () => $('#tags').close()
+
+// --- Schedule: slots the radio plays by itself
+const slotTime = t => t
+const slotDay = e => { const d = new Date(e.next * 1000); return e.weekly ? `every ${d.toLocaleDateString('en-GB', { weekday: 'long' })}` : d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }) }
+const long = m => m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')}`
+const minutesOf = s => Math.round(s.reduce((t, p) => t + (lib.get(p)?.d || 0), 0) / 60)
+const FREE = ':free', EMPTY = ':empty', PICK = ':pick'
+let slotId = '' // the slot being changed, '' for a new one
+function drawSlots() {
+  if ($('#schedule').hidden) return
+  const s = $('#slot-set'), words = fold($('#slot-q').value).split(/\s+/).filter(Boolean), has = t => words.every(w => fold(t).includes(w))
+  // Sets named after the search come first, then those that only contain it
+  const names = [...djSets.keys(), ...personalSets.keys()], shelf = n => isPersonal(n) ? personShelf(n) : shelfOf(slotTracks(n)), byName = names.filter(n => has(isPersonal(n) ? `${labelOf(n)} ${shelf(n)}` : n)), inside = words.length ? names.filter(n => !byName.includes(n) && slotTracks(n).some(p => lib.has(p) && has(`${lib.get(p).a} ${lib.get(p).t}`))) : []
+  const option = n => `<option value="${esc(n)}"${slotTracks(n).length ? '' : ' disabled'}>${esc(isPersonal(n) ? labelOf(n) : n)}${!slotTracks(n).length ? ' (empty)' : created.includes(n) ? ' (new)' : edits[n] ? ' (changed)' : ''}</option>`
+  const group = (label, l) => l.length ? `<optgroup label="${esc(label)}">${l.map(option).join('')}</optgroup>` : ''
+  const html = words.length ? group('Found', byName) + group('Sets that contain it', inside) || '<option value="" disabled>Nothing found</option>'
+    : `<option value="${FREE}">The 🤖 DJ chooses</option><option value="${PICK}">The 🤖 DJ picks from sets</option><option value="${EMPTY}">I choose the tracks afterwards</option>${[...new Set([...SHELVES, ...names.map(shelf)])].map(k => group(k, names.filter(n => shelf(n) === k))).join('')}`
+  if (s.dataset.html !== html) {
+    const v = s.value; s.innerHTML = s.dataset.html = html; s.value = v || EMPTY
+    if (s.selectedIndex < 0) s.value = words.length ? s.querySelector('option:not(:disabled)')?.value ?? '' : EMPTY
+    if (v === FREE && s.value !== v) $('#slot-weekly').checked = false
+    hintSlot()
+  }
+  const list = schedule.map(e => {
+    const n = e.tracks.length, m = minutesOf(e.tracks), what = `${slotWhat(e)}${n && e.to && m < e.minutes - 5 ? ': they will start again before the end' : ''}`
+    return `<li><span><b>${esc(named(e))}</b><br>${esc(capitalise(slotDay(e)))}, ${e.to ? `from ${slotTime(e.from)} to ${slotTime(e.to)}` : `at ${slotTime(e.from)}`}<br>${what}${slotWords(e, new Date(e.next * 1000))}</span><span class="do">${btn('event', e.id, `Tracks of ${e.name}`, 'Tracks')}${btn('reschedule', e.id, `Name and time of ${e.name}`, 'Name and time')}${btn('unschedule', e.id, `Delete ${e.name}`, 'Delete')}</span></li>`
+  }).join('') || '<li>Nothing planned yet.</li>'
+  if ($('#slots').dataset.html !== list) keepFocus(() => { $('#slots').innerHTML = $('#slots').dataset.html = list })
+  drawWeek()
+}
+// The list of a week: its own, else the latest one before it
+const listOf = (e, w) => { if (!e.weekly) return { l: e.tracks }; const k = Object.keys(e.lists).filter(x => x <= w).sort().at(-1); return k && (k === w || !e.sets?.length) ? { l: e.lists[k], k } : { l: [] } }
+// The DJ's own slots: the weekly ones, and those where it picks in sets
+const named = e => `${(e.weekly || e.sets?.length) && !e.name.includes('🤖') ? '🤖\u00a0' : ''}${e.name}`
+const slotWhat = (e, w = nextWeek(e)) => { const { l, k } = listOf(e, w); return l.length ? `${k ? `Playlist of ${dated(dateIn(e, k))}:  ` : ''}${plural(l.length, 'track', 'tracks')}, ${long(minutesOf(l))}` : e.sets?.length ? `The 🤖 DJ picks from ${esc(e.sets.join(' and '))}` : e.weekly ? 'The 🤖 DJ chooses' : '<b>No tracks yet, nothing will play</b>' }
+function eventCodes(e) {
+  if (!e.weekly) return [codeOf(e)]
+  const m = new Date(nextWeek(e) + 'T12:00'), weeks = Array.from({ length: 4 }, (_, i) => isoDay(new Date(m.getFullYear(), m.getMonth(), m.getDate() + 7 * i)))
+  return [...new Set([...weeks, ...Object.keys(e.lists).filter(w => w > weeks[0]), ...[editing, ...Object.keys(edits)].filter(c => eventOf(c) === e).map(weekOf)])].sort().map(w => codeOf(e, w))
+}
+function eventHint(c) {
+  const e = eventOf(c), w = weekOf(c); if (set.length || !e) return 'These tracks play in this slot, in this order.'
+  const { l, k } = w ? listOf(e, w) : { l: [] }
+  return e.sets?.length ? `The 🤖 DJ will pick from ${e.sets.join(' and ')}, a week ahead. You can also add your own tracks.` : l.length ? `Nothing ready for ${dated(dateIn(e, w))}: without a new playlist, the one of ${dated(dateIn(e, k))} will play again.` : e.weekly ? 'The 🤖 DJ will choose, unless you add tracks here.' : 'No tracks yet: add them, then send them to the radio.'
+}
+const slotWords = (e, d) => [e.text, e.weekly && e.notes?.[isoDay(monday(d))]].filter(Boolean).map(x => `<span class="word">${esc(x)}</span>`).join('')
+let week = 0 // 0 is the current week
+const isoDay = d => d.toLocaleDateString('sv'), monday = (d = new Date()) => new Date(d.getFullYear(), d.getMonth(), d.getDate() - (d.getDay() + 6) % 7)
+const slotsOn = (d, l = schedule) => l.filter(e => e.date === isoDay(d) || e.weekly && e.date < isoDay(d) && new Date(e.date + 'T12:00').getDay() === d.getDay()).sort((a, b) => a.from < b.from ? -1 : 1)
+function drawWeek() {
+  const on = localStorage.programme === 'week'; $('#slots').hidden = on; $('#week').hidden = !on
+  $$('#slot-views button').forEach(b => b.setAttribute('aria-pressed', (b.dataset.as === 'week') === on)); if (!on) return
+  const m = monday(), days = Array.from({ length: 7 }, (_, i) => new Date(m.getFullYear(), m.getMonth(), m.getDate() + week * 7 + i)), today = isoDay(new Date())
+  const full = d => d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }), short = d => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long' })
+  $('#week-nav b').textContent = `${week ? 'From' : 'This week, from'} ${short(days[0])} to ${short(days[6])}`; $('[data-week="-1"]').disabled = !week
+  const html = days.map(d => {
+    const iso = isoDay(d), past = iso < today
+    return `<li data-week="${isoDay(days[0])}" class="${past ? 'past' : iso === today ? 'today' : ''}"><h3>${iso === today ? 'Today' : d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric' })}</h3>${slotsOn(d).map(e => `<button type="button" class="slot" style="--c:${['#ff4f3f', '#ffc928', '#f07fb4', '#8fd14f'][parseInt(e.id, 16) % 4]}" data-act="reschedule" data-n="${e.id}" aria-pressed="${e.id === slotId}"><span>${slotTime(e.from)}</span><strong>${esc(named(e))}</strong>${e.to ? `until ${slotTime(e.to)}<br>` : ''}${slotWhat(e, isoDay(days[0]))}${e.weekly ? '<br>Every week' : ''}${slotWords(e, d)}</button>`).join('')}${past ? '' : `<button type="button" class="add" data-act="slot-on" data-n="${iso}" aria-label="Add a slot on ${esc(full(d))}">Add</button>`}</li>`
+  }).join('')
+  if ($('#days').dataset.html !== html) keepFocus(() => { $('#days').innerHTML = $('#days').dataset.html = html })
+}
+$('#slot-views').onclick = e => { if (e.target.dataset.as) { localStorage.programme = e.target.dataset.as; drawWeek() } }
+$('#week-nav').onclick = e => { if (e.target.dataset.week) { week = Math.max(0, week + +e.target.dataset.week); drawWeek() } }
+function slotOn(date) {
+  if (slotId) editSlot('')
+  $('#slot-date').value = date; $('#slot-reply').textContent = ''; $('#schedule form').scrollIntoView(); $('#slot-set').focus({ preventScroll: true })
+}
+// A set created or changed here and not sent yet lives in edits
+const slotTracks = n => edits[n] || tracksOf(n) || []
+function hintSlot() {
+  $('#slot-to-label').textContent = $('#slot-to').value && $('#slot-to').value < $('#slot-from').value ? 'To (the next day)' : 'To (optional)'
+  const v = $('#slot-set').value, set = (djSets.has(v) || isPersonal(v)) && slotTracks(v); $('#slot-sets').hidden = !slotId && v !== PICK; $('#slot-sets').open ||= v === PICK && !slotId
+  $('#slot-hint').textContent = slotId ? '' : !v ? 'No set or playlist matches. Try another word.' : v === PICK ? 'Tick the sets. The DJ picks from them and arranges enough to last until the end time, or about 2 h if you give none. Its list arrives a week ahead, and you can still change it.' : v === FREE ? 'Every week, the 🤖 DJ plays what it likes. Without an end time, its tracks play once.' : set ? `${isPersonal(v) ? 'This playlist' : 'This set'} lasts ${long(minutesOf(set))}. You can change the slot’s tracks afterwards, ${isPersonal(v) ? 'the playlist stays as it is' : 'the set stays as it is'}.` : ''
+}
+$('#slot-set').onchange = e => { $('#slot-weekly').checked = e.target.value === FREE; if (e.target.value === PICK) drawSets(); hintSlot() }
+$('#slot-q').oninput = drawSlots
+$('#slot-from').oninput = $('#slot-to').oninput = hintSlot
+$('#slot-q').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); $('#slot-set').focus() } }
+$('#slot-weekly').onchange = () => { if (!$('#slot-weekly').checked && $('#slot-set').value === FREE) $('#slot-set').value = EMPTY; $('#slot-note-box').hidden = !$('#slot-week').options.length || !$('#slot-weekly').checked; hintSlot() }
+let notes = {} // the words for single weeks of the slot being changed, by Monday
+function drawNotes(e, chosen) {
+  const next = e && new Date(e.next * 1000), l = []
+  for (let k = 0; e?.weekly && (k < 12 || chosen > l.at(-1).w); k++) { const d = new Date(next.getFullYear(), next.getMonth(), next.getDate() + 7 * k); l.push({ d, w: isoDay(monday(d)) }) }
+  notes = { ...e?.notes }; $('#slot-note-box').hidden = !l.length
+  $('#slot-week').innerHTML = l.map(({ d, w }) => `<option value="${w}">${esc(capitalise(d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })))}${notes[w] ? ' (written)' : ''}</option>`).join('')
+  if (l.length) { $('#slot-week').value = l.some(x => x.w === chosen) ? chosen : l[0].w; $('#slot-note').value = notes[$('#slot-week').value] || '' }
+}
+const grow = () => $$('#schedule textarea').forEach(x => { x.style.height = ''; if (x.scrollHeight > x.clientHeight) x.style.height = `${x.scrollHeight + x.offsetHeight - x.clientHeight}px` })
+$('#slot-week').onchange = e => { $('#slot-note').value = notes[e.target.value] || ''; grow() }
+$('#slot-note').oninput = e => { notes[$('#slot-week').value] = e.target.value; grow() }
+$('#slot-text').oninput = grow
+const pickedSets = () => $$('#slot-sets input:checked').map(x => x.value)
+const countSets = () => { const n = pickedSets().length; $('#slot-sets summary').textContent = `Sets the 🤖 DJ picks from${n ? ` (${n})` : ''}` }
+function drawSets(e) {
+  $('#slot-sets').open = !!e?.sets?.length
+  $('#slot-sets div').innerHTML = [...djSets.keys()].filter(n => !created.includes(n)).map(unnumbered).map(n => `<label class="check"><input type="checkbox" value="${esc(n)}"${e?.sets?.includes(n) ? ' checked' : ''}> ${esc(n)}</label>`).join(''); countSets()
+}
+$('#slot-sets').onchange = countSets
+function editSlot(id, chosen) {
+  const e = schedule.find(x => x.id === id); slotId = e ? id : ''; drawNotes(e, chosen); drawSets(e); $('#slot-text').value = e?.text || ''
+  $('#slot-title').textContent = e ? 'Change the slot' : 'New slot'; $('#slot-add').textContent = e ? 'Save' : 'Add to the programme'
+  $('#slot-what').hidden = !!e; $('#slot-q').value = ''; drawSlots(); $('#slot-set').value = EMPTY; $('#slot-cancel').hidden = $('#slot-more').hidden = !e; $('#slot-reply').textContent = ''
+  $('#slot-more').innerHTML = e ? btn('event', id, `Tracks of ${e.name}`, 'Tracks') + btn('unschedule', id, `Delete ${e.name}`, 'Delete') : ''
+  $('#slot-name').value = e?.name || ''; const today = isoDay(new Date()); $('#slot-date').min = e?.date < today ? e.date : today; if (e) { $('#slot-date').value = e.date; $('#slot-from').value = e.from }
+  $('#slot-to').value = e?.to || ''; $('#slot-weekly').checked = e?.weekly || false; hintSlot()
+  grow(); if (e) { $('#schedule form').scrollIntoView(); $('#slot-name').focus() }
+}
+$('#slot-cancel').onclick = () => editSlot('')
+$('#rename-slot').onclick = () => { const id = eventOf(editing).id, w = weekOf(editing); show('schedule'); editSlot(id, w) }
+$('#schedule form').onsubmit = async e => {
+  e.preventDefault(); const what = $('#slot-set').value; if (!slotId && !what) return $('#slot-q').focus()
+  const name = $('#slot-name').value.trim(), id = slotId, known = new Set(schedule.map(x => x.id))
+  const d = { name, date: $('#slot-date').value, from: $('#slot-from').value, to: $('#slot-to').value, weekly: $('#slot-weekly').checked, text: $('#slot-text').value, ...id && { notes }, ...(id || what === PICK) && { sets: pickedSets() } }
+  if (what === PICK && !id && !d.sets.length) { $('#slot-reply').textContent = 'Tick at least one set.'; return $('#slot-sets summary').focus() }
+  $('#slot-add').disabled = true; $('#slot-reply').textContent = 'One moment…'; const moved = schedule.find(x => x.id === id)?.date !== d.date
+  try {
+    schedule = await (await api('/api/schedule', id ? { ...d, id } : { ...d, tracks: slotTracks(what) })).json(); if (moved) week = Math.max(0, Math.round((monday(new Date(d.date + 'T12:00')) - monday()) / 6048e5)); editSlot(''); drawSlots(); drawPicker()
+    const added = schedule.find(x => !known.has(x.id))
+    if (added && what === EMPTY) { show('program'); openSet(codeOf(added)); say(`“${name}” is created. Add its tracks, then send them to the radio.`) }
+    else $('#slot-reply').textContent = `“${name}” is on the programme.`
+  } catch (x) { $('#slot-reply').textContent = x.message }
+  $('#slot-add').disabled = false
+}
+async function sendEvent(c, tracks) { schedule = await (await api('/api/schedule', { id: eventOf(c).id, week: weekOf(c), tracks })).json() }
+function dropGone() { if (editing.startsWith('event:') && !eventOf(editing)) { delete edits[editing]; openSet('file'); say('This slot is no longer on the programme.') } }
+async function unschedule(id) {
+  const e = schedule.find(x => x.id === id); if (!e || !confirm(`Remove “${e.name}” from the programme${e.weekly ? ', for every week' : ''}?`)) return
+  try { schedule = await (await api('/api/unschedule', { id })).json(); for (const c in edits) if (c.startsWith('event:' + id)) delete edits[c]; localStorage.edits = JSON.stringify(edits); if (slotId === id) editSlot(''); dropGone(); drawPicker(); $('#slot-reply').textContent = `“${e.name}” is no longer on the programme.`; drawSlots() } catch (x) { $('#slot-reply').textContent = x.message }
+}
+{ const d = new Date(); d.setDate(d.getDate() + ((6 - d.getDay() + 7) % 7 || 7)); $('#slot-date').value = d.toLocaleDateString('sv'); $('#slot-date').min = new Date().toLocaleDateString('sv') }
+
+// --- People: each one has a playlist and a secret link
+const saveCreated = () => { localStorage.created = JSON.stringify(created); localStorage.edits = JSON.stringify(edits) }
+function setPeople(l) {
+  const next = new Map(l.flatMap(x => x.sets.map(s => [`personal:${x.name}/${s.name}`, s.set.filter(p => !lib.size || lib.has(p))])))
+  // Gone from the studio while being changed here: the work is kept, as a new set.
+  for (const c of personalSets.keys()) if (!next.has(c) && (created.includes(c) || edits[c])) { if (!created.includes(c)) { created.push(c); saveCreated() } next.set(c, []) }
+  const moved = [...next.keys()].join() !== [...personalSets.keys()].join(); people = l; personalSets = next
+  if (isPersonal(editing) && !next.has(editing)) { openSet('file'); say('This set was renamed or deleted.') }
+  else if (isPersonal(editing) && !edits[editing] && !drag && !same(set, next.get(editing))) { set = next.get(editing); undoStack = []; redoStack = []; sel = -1; drawAll(); analyseAll() }
+  if (moved) drawPicker()
+}
+const changePersonal = async (c, action, more) => { const l = await (await api('/api/personal', { action, who: whoOf(c), name: fileOf(c), ...more })).json(); if (action !== 'create' && action !== 'save') setPeople(l); else people = l }
+function drawPeople(message = '') {
+  $('#people-reply').textContent = message
+  keepFocus(() => { $('#people-list').innerHTML = people.map(x => `<div class="who"><h3>${esc(x.first_name)}</h3>${x.link ? btn('copy-link', x.name, `Copy ${of(x.first_name)} link`, 'Copy their link') : ''}</div><ul>${x.sets.map(s => { const c = `personal:${x.name}/${s.name}`, n = s.set.length; return `<li><span><b>${esc(labelOf(c))}</b><br>${n} ${n > 1 ? 'tracks' : 'track'}, ${long(minutesOf(s.set))}</span><span class="do">${btn('open-set', c, `Open ${labelOf(c)}`, 'Open')}${btn('rename-set', c, `Rename ${labelOf(c)}`, 'Rename')}${x.sets.length > 1 ? btn('delete-set', c, `Delete ${labelOf(c)}`, 'Delete') : ''}</span></li>` }).join('')}</ul>`).join('') || '<p>Nobody yet.</p>' })
+}
+function openPeople() { drawPeople(); $('#people').showModal() }
+$('#people-open').onclick = openPeople
+$('#people-close').onclick = () => $('#people').close()
+$('#people-new').onclick = () => { $('#people').close(); createFor(NEW) }
+async function copyLink(who) {
+  const x = people.find(p => p.name === who); if (!x?.link) return
+  try { await navigator.clipboard.writeText(x.link); drawPeople(`${of(x.first_name)} link is copied. Send it only to that person.`) } catch { prompt(`${of(x.first_name)} link, to copy:`, x.link) }
+}
+async function onPersonal(c, action, more, done) {
+  $$('#people button').forEach(b => b.disabled = true); $('#people-reply').textContent = 'One moment…'
+  let message = done; try { await changePersonal(c, action, more) } catch (e) { message = e.message }
+  $$('#people button').forEach(b => b.disabled = false); drawPeople(message)
+}
+function renamePersonal(c) {
+  const name = prompt(`New name for “${labelOf(c)}”:`, labelOf(c))?.replace(/[\/\\\p{Cc}]/gu, ' ').replace(/\s+/g, ' ').trim().slice(0, 60); if (!name || name === labelOf(c)) return
+  const to = `personal:${whoOf(c)}/${fileOf(c).split(' ')[0]} ${name}`, open = editing === c, kept = edits[c]
+  return onPersonal(c, 'rename', { new: name }, `“${name}”: that is its new name.`).then(() => { if (!personalSets.has(to)) return; if (kept) edits[to] = kept; delete edits[c]; created = created.filter(n => n !== c); if (kept) personalSets.delete(c); saveCreated(); if (open) { openSet(to); say(`“${name}”: that is its new name.`) } else drawPicker() })
+}
+function deletePersonal(c) {
+  if (!confirm(`Delete “${labelOf(c)}” from ${of(firstName(whoOf(c)))} playlist? The tracks stay in the library.`)) return
+  const kept = edits[c]; delete edits[c]
+  return onPersonal(c, 'delete', {}, `“${labelOf(c)}” is deleted.`).then(() => { if (kept && personalSets.has(c)) edits[c] = kept; saveCreated(); drawPicker() })
+}
+
+// --- Announcement, a banner on the public page
+const until = a => a.until ? `Online until ${new Date(a.until * 1000).toLocaleString('en-GB', { weekday: 'long', hour: '2-digit', minute: '2-digit' })}.` : 'Online until you remove it.'
+$('#announce').onclick = () => {
+  $('#announcement-text').value = announcement.text || ''; $('#announcement-reply').textContent = announcement.text ? until(announcement) : ''
+  $('#announcement-remove').hidden = !announcement.text; $('#announcement').showModal()
+}
+async function announce(text) {
+  const buttons = $$('#announcement button'); buttons.forEach(b => b.disabled = true)
+  try { await api('/api/announcement', { text, minutes: +$('#announcement-minutes').value }); await refresh(); $('#announcement').close() }
+  catch (e) { $('#announcement-reply').textContent = e.message }
+  buttons.forEach(b => b.disabled = false)
+}
+$('#announcement-close').onclick = () => $('#announcement').close()
+$('#announcement-remove').onclick = () => announce('')
+$('#announcement form').onsubmit = e => { e.preventDefault(); announce($('#announcement-text').value) }
+
+// --- Drag and drop
+document.addEventListener('dragstart', e => {
+  const x = e.target.closest?.('tr[data-p],.track'); if (!x) return
+  drag = x.dataset.p ? { p: x.dataset.p } : { i: +x.dataset.i }
+  e.dataTransfer.setData('text/plain', ''); e.dataTransfer.effectAllowed = 'copyMove'
+})
+const dropIndex = e => { const els = $$('.track'), k = els.findIndex(el => { const r = el.getBoundingClientRect(); return e.clientX < r.left + r.width / 2 }); return k < 0 ? els.length : k }
+const clearDrop = () => $$('.drop,.drop-end').forEach(x => x.classList.remove('drop', 'drop-end'))
+$('.band').addEventListener('dragover', e => {
+  if (!drag) return
+  e.preventDefault(); clearDrop()
+  const b = $('.band'), r = b.getBoundingClientRect()
+  if (e.clientX > r.right - 60) b.scrollLeft += 14
+  if (e.clientX < r.left + 60) b.scrollLeft -= 14
+  const els = $$('.track'), k = dropIndex(e)
+  els[k] ? els[k].classList.add('drop') : els.at(-1)?.classList.add('drop-end')
+})
+$('.band').addEventListener('drop', e => {
+  if (!drag) return
+  e.preventDefault(); const k = dropIndex(e), d = drag; drag = null; clearDrop()
+  if (d.p) commit(set.toSpliced(k, 0, d.p), `“${lib.get(d.p).t}” placed at no. ${k + 1}.`)
+  else move(d.i, k > d.i ? k - 1 : k)
+})
+document.addEventListener('dragend', () => { drag = null; clearDrop() })
+$('#q').oninput = () => drawLib(); $('#q-clear').onclick = () => { $('#q').value = ''; drawLib(); $('#q').focus() }; $('#hide-taken').onchange = () => drawLib()
+$('#tidy').onchange = e => { drawLib(); say(e.target.checked ? '“Remove” takes a track or an album off the radio. Crossed-out tracks are already removed.' : 'Done tidying up.') }
+$('#played-only').onchange = e => { sort = e.target.checked ? { c: 'n', s: -1 } : { c: 'a', s: 1 }; drawLib() }
+addEventListener('resize', moveHead)
+
+// The queue may have changed on another device: take it, unless it was just touched here.
+async function adopt(b) {
+  if (draftText(b) === draft || sending || drag || Date.now() - touchedAt < 15000) return
+  if (b.set.some(p => !lib.has(p))) { await loadIndex(); drawLib() } // tracks indexed since this page was opened
+  if (!same(base, b.base ?? [])) sentAt = Date.now() // the radio still reports the old queue
+  draft = draftText(b); queue = b.set.filter(p => lib.has(p)); base = b.base ?? []
+  if (editing !== 'file') return
+  set = queue; undoStack = []; redoStack = []; sel = -1; drawAll(); analyseAll(); say('Your queue changed on another device. Here is the latest.')
+}
+async function refresh() {
+  const busy = sending
+  const e = await (await api('/api/state')).json(), before = Object.keys(playedAt).length; onAir = e.on_air
+  playedAt = {}; for (const f of lib.values()) if (f.last) playedAt[f.p] = f.last
+  for (const x of onAir?.played || []) { const p = byKey.get(x.track_id); if (p) playedAt[p] = Math.max(playedAt[p] || 0, x.start) }
+  announcement = e.announcement; $('#announce').setAttribute('aria-pressed', !!announcement.text); $('#announce').title = announcement.text ? until(announcement) : ''
+  schedule = e.schedule; dropGone(); labels = e.labels; if (lib.size) setGenres(e.synonyms)
+  for (const r of e.reserve) djSets.set(r.name, r.set.filter(p => usable(p) || !lib.size))
+  if (!busy && !sending || !personalSets.size) setPeople(e.people)
+  drawSlots()
+  if (draft) await adopt(e.draft)
+  // Right after a send, the radio still reports the old queue for a few seconds.
+  if (onAir && !sending && !drag && base.length && Date.now() - sentAt > 30000) {
+    const rest = onAir.queued ? base.slice(-onAir.queued) : [], gone = base.slice(0, base.length - rest.length)
+    if (gone.length) {
+      queue = queue.filter(p => !gone.includes(p)); base = rest; save()
+      if (editing === 'file') { set = queue; undoStack = []; redoStack = []; sel = -1; if (scene.mode === 'join' && audio.paused) { audio.removeAttribute('src'); scene.i = 0 } drawAll() }
+    }
+  }
+  return { ...e, fresh: Object.keys(playedAt).length !== before }
+}
+
+// --- Dashboard
+const plural = (n, one, many) => `${n.toLocaleString('en-GB')} ${n > 1 ? many : one}`
+const list = (l, empty, right) => l.length ? `<ol>${l.map(x => `<li><span><b>${esc(x.title)}</b>, ${esc(x.artist)}</span><span>${right(x)}</span></li>`).join('')}</ol>` : `<p>${empty}</p>`
+const day = d => { const t = new Date(d.replace(' ', 'T')); return isNaN(t) ? '' : t.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) }
+const capitalise = s => s.replace(/^./, c => c.toUpperCase())
+const countryNames = new Intl.DisplayNames(['en'], { type: 'region' })
+const country = c => /^[A-Z]{2}$/.test(c) ? countryNames.of(c) : 'Unknown country'
+let period = '7'
+const spent = s => s < 60 ? `${s} s` : s < 3600 ? `${Math.round(s / 60)} min` : `${Math.floor(s / 3600)} h ${String(Math.floor(s % 3600 / 60)).padStart(2, '0')}`
+const noon = d => new Date(d + 'T12:00')
+function bars(l, label, axis) {
+  const top = Math.max(1, ...l.map(x => x.s))
+  return `<div class="bars" role="img" aria-label="${esc(label)}">${l.map(x => `<span title="${esc(x.name)}"><i style="height:${x.s ? Math.max(2, x.s / top * 100) : 0}%"></i></span>`).join('')}</div><div class="axis" aria-hidden="true">${axis.map(x => `<span>${esc(x)}</span>`).join('')}</div>`
+}
+function audienceHtml(a, picks) {
+  if (!a) return '<article id="audience"><h2>Audience</h2><p>No figures yet. The README explains how to count listeners.</p></article>'
+  const total = k => a.days.reduce((s, d) => s + d[k], 0), all = { seconds: total('seconds'), sessions: total('sessions'), listeners: null, median: null }
+  all.average = all.sessions ? Math.round(all.seconds / all.sessions) : null
+  const p = a.periods[period] || all, best = a.hours.indexOf(Math.max(...a.hours)), short = d => noon(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })
+  // at least a week wide, so that the first days do not look like a wall
+  const last = noon(a.days.at(-1)?.day || a.since), count = Math.min(30, Math.max(7, a.days.length)), known = new Map(a.days.map(d => [d.day, d]))
+  const days = Array.from({ length: count }, (_, k) => { const t = new Date(last); t.setDate(t.getDate() - count + 1 + k); const day = t.toLocaleDateString('sv'), d = known.get(day); return { day, s: d?.seconds || 0, name: `${short(day)}: ${d ? `${spent(d.seconds)}, ${plural(d.sessions, 'listen', 'listens')}` : 'not measured yet'}` } })
+  const top = days.reduce((x, y) => y.s > x.s ? y : x), hours = a.hours.map((s, h) => ({ s, name: `${h}:00: ${spent(s)}` })), r = a.record
+  return `<article id="audience"><header><h2>Audience, without you</h2><div class="periods" role="group" aria-label="Period">${[['1', '24 h'], ['7', '7 days'], ['30', '30 days'], ['all', 'All']].map(([k, t]) => `<button type="button" data-period="${k}" aria-pressed="${k === period}">${t}</button>`).join('')}</div></header>
+  <div class="figures"><p><b>${spent(p.seconds)}</b>of listening in total</p><p><b>${p.average === null ? '–' : spent(p.average)}</b>per listen on average${p.median === null ? '' : `, one in two lasts more than ${spent(p.median)}`}</p><p><b>${p.sessions.toLocaleString('en-GB')}</b>${p.sessions > 1 ? 'listens' : 'listen'}${p.listeners === null ? '' : `, ${plural(p.listeners, 'listener', 'listeners')}`}</p><p><b>${r.n}</b>${r.n > 1 ? 'listeners' : 'listener'} at the same time, the record${r.at ? `, ${new Date(r.at * 1000).toLocaleDateString('en-GB', { day: 'numeric', month: 'long' })}` : ''}</p></div>
+  <div class="charts"><div><h3>${top.s ? `By day: the best, ${short(top.day)} with ${spent(top.s)}` : 'By day'}</h3>${bars(days, days.filter(d => d.s).map(d => d.name).join(' ; ') || 'No listens', [short(days[0].day), short(days.at(-1).day)])}</div>
+  <div><h3>${a.hours[best] ? `By hour, over 30 days: mostly around ${best}:00` : 'By hour, over 30 days'}</h3>${bars(hours, hours.filter(h => h.s).map(h => h.name).join(' ; ') || 'No listens', ['0:00', '6:00', '12:00', '18:00', '23:00'])}</div></div>
+  ${picks ? `<div class="charts picks"><div><h3>Most replayed, over 30 days</h3>${list(picks.again, 'Nothing yet. A track counts when someone goes back to it and listens for at least 30 seconds.', x => `${x.n} times`)}</div>
+  <div><h3>Most played from a shared link</h3>${list(picks.shared, 'Nothing yet. A share counts when someone opens the link and listens for at least 30 seconds.', x => `${x.n} times`)}</div></div>` : ''}
+  <p>Since ${noon(a.since).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}. A listen counts once it is over. Someone going from Wi-Fi to mobile data counts as two listeners.</p></article>`
+}
+async function dashboard() {
+  if ($('#dashboard').hidden || document.hidden) return
+  let t; try { t = await (await api('/api/dashboard')).json() } catch (e) { $('footer').hidden = false; return say(e.message, true) }
+  $('footer').hidden = true
+  const m = t.now, a = t.listeners, known = [a.page, a.players].filter(x => x !== null), total = known.reduce((s, x) => s + x, a.personal), rest = m?.seconds ? m.start + m.seconds - t.when : 0
+  const held = document.activeElement?.dataset?.period
+  $('#dashboard').innerHTML = `<section class="wide"><h2>${{ ok: 'On air', live: 'Live', silence: 'The radio is silent', down: 'The radio does not answer' }[t.state]}</h2>
+    <div class="current"><div><p class="giant">${esc(t.state === 'down' ? 'Off' : m?.title || 'Silence')}</p><p><b>${esc(m?.artist || '')}</b>${m?.by ? `, ${origin(m.by)}` : ''}${rest > 0 ? `, ${mmss(rest)} left` : ''}</p></div>${m?.cover ? `<img src="http://localhost:8080/covers/${esc(m.cover)}" alt="">` : ''}</div></section>
+  <section><h2>Listening</h2><p class="giant">${known.length ? total : '?'}</p><p>${known.length ? [a.page === null ? 'page: unknown' : `${a.page} on the page`, a.players === null ? 'VLC: unknown' : `${a.players} in VLC`, `${a.personal} in their own playlist`].join(', ') : 'I cannot count for now.'}</p></section>
+  <section><h2>Listeners' requests</h2>${t.requests.length ? `<ol>${t.requests.map(d => `<li><span><b>${esc(d.text)}</b>, ${esc(capitalise(d.person))}</span><span>${dates.format(new Date(d.when * 1000))}<button type="button" data-search="${esc(d.text)}" aria-label="${esc(`Search ${d.text}`)}">Search</button></span></li>`).join('')}</ol>` : '<p>Nothing yet. They stay here for 14 days.</p>'}</section>
+  ${audienceHtml(t.audience, t.picks)}
+  <section><h2>Next</h2>${list(t.upcoming, 'Nothing planned.', x => ({ owner: 'you', programme: 'slot' })[x.by] || '🤖 DJ')}</section>
+  <section><h2>Most liked</h2>${list(t.liked, 'No hearts yet. The button is on the radio’s page, open to everyone.', x => plural(x.n, 'heart', 'hearts'))}</section>
+  <section><h2>Latest hearts</h2>${list(t.hearts, 'Nothing yet.', x => `${esc(capitalise(x.person))}, ${day(x.date)}`)}</section>
+  <section class="wide"><h2>In stock</h2><dl><dt>${t.file}</dt><dd>${t.file > 1 ? 'tracks' : 'track'} in your queue</dd><dt>${t.reserve.tracks.toLocaleString('en-GB')}</dt><dd>tracks from the 🤖 DJ, that is ${Math.round(t.reserve.seconds / 3600)} h without repeating</dd><dt>${t.library.toLocaleString('en-GB')}</dt><dd>tracks in the library</dd></dl></section>
+  <section><h2>Server</h2><p class="giant" style="text-transform:none">${t.free_gb} GB</p><p>${t.free_gb < 2 ? 'free: that is getting short.' : 'free'}</p></section>
+  <section><h2>Where people listen from, over 7 days</h2>${!t.places ? '<p>No information yet.</p>' : t.places.length ? `<ol>${t.places.map(l => `<li><span><b>${esc(l.city || country(l.country))}</b>${l.city ? `, ${esc(country(l.country))}` : ''}</span><span>${plural(l.n, 'listener', 'listeners')}${l.here ? `, ${l.here} right now` : ''}</span></li>`).join('')}</ol><p>Approximate cities: on mobile, often that of the operator. <a href="https://db-ip.com" target="_blank" rel="noopener">IP Geolocation by DB-IP</a></p>` : '<p>Nobody yet.</p>'}</section>`
+  if (held) $(`[data-period='${held}']`)?.focus()
+}
+function show(v) {
+  const dash = v === 'dashboard', away = v !== 'program'
+  for (const s of ['#toolbar', '.band', '#deck', '#library', 'footer .help', '#now']) $(s).hidden = s === '#now' ? dash : away
+  $('#dashboard').hidden = !dash; $('#schedule').hidden = v !== 'schedule'; $('footer').hidden = away; $$('#views button').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === v))
+  history.replaceState(null, '', dash ? '#overview' : v === 'schedule' ? '#programme' : location.pathname); dashboard(); drawSlots()
+}
+$('#dashboard').onclick = e => {
+  if (e.target.dataset.period) { period = e.target.dataset.period; return dashboard() }
+  const q = e.target.dataset.search; if (!q) return
+  show('program'); $('#q').value = q.replace(/[^\p{L}\p{N}'’.&-]+/gu, ' ').replace(/ [-.&](?= )/g, '').trim(); $('#hide-taken').checked = $('#played-only').checked = $('#tidy').checked = false; drawLib()
+  $('#library').scrollIntoView({ block: 'start' }); say(rows.length ? 'Here is what the library has for this request.' : 'The library has nothing for these words. Try just the artist.')
+}
+const viewOf = () => ({ '#overview': 'dashboard', '#programme': 'schedule' })[location.hash] || 'program'
+$('#views').onclick = e => e.target.dataset.view && show(e.target.dataset.view)
+setInterval(dashboard, 10000); document.addEventListener('visibilitychange', dashboard)
+addEventListener('hashchange', () => show(viewOf()))
+if (location.hash) show(viewOf())
+
+function describe(f) {
+  f.genres = [...f.g, ...f.auto, ...f.tags].map(fold); const own = fold(`${f.a} ${f.t} ${f.al} ${f.p}`).replace(/’/g, "'")
+  f.words = `${own} ${f.genres.join(' ')}`; f.text = ` ${own.replace(/[^\p{L}\p{N}']+/gu, ' ')}`
+}
+async function loadIndex() {
+  const ix = await (await api('/api/index')).json()
+  ix.sort((x, y) => compare(x.a, y.a) || compare(x.p, y.p)).forEach((f, i) => { describe(f); f.rank = i; lib.set(f.p, f); byKey.set(f.track_id, f.p) })
+}
+;(async () => {
+  $('#play').innerHTML = PLAY
+  try {
+    await loadIndex()
+    const b = (await (await api('/api/state')).json()).draft
+    queue = b.set.filter(p => lib.has(p)); base = b.base ?? []; draft = draftText(b); await refresh()
+    // a never-sent set only exists on this device; left empty, it is forgotten
+    created = created.filter(n => edits[n] && !tracksOf(n)); localStorage.created = JSON.stringify(created); for (const n of created) setTracks(n, []); drawSlots()
+    for (const e of schedule) if (e.weekly && edits['event:' + e.id]) { edits[codeOf(e)] = edits['event:' + e.id]; delete edits['event:' + e.id] } // changed before lists had a date
+    for (const n in edits) tracksOf(n) ? edits[n] = edits[n].filter(usable) : delete edits[n]
+    openSet('file'); say(TOUCH ? 'Tap a track in the strip to listen to it, move it or remove it.' : 'Find a track, listen to it, then drag it to its place in the strip.')
+  } catch (e) { say(e.message, true) }
+  setInterval(async () => { try { const { fresh } = await refresh(); drawOnAir(); if (!drag) drawSet(); if (fresh) drawLib(true) } catch {} }, 10000)
+})()
+</script></body></html>

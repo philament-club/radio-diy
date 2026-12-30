@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>Radio DIY</title>
+<meta name="description" content="A small radio among friends."><meta name="theme-color" content="#37c6b0"><link rel="canonical" href="http://localhost:8080/">
+<!--# if expr="$title" --><!--# include virtual="/tracks/$title.og" --><!--# else -->
+<meta property="og:site_name" content="Radio DIY"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:title" content="Radio DIY"><meta property="og:description" content="A small radio among friends."><meta property="og:url" content="http://localhost:8080/">
+<meta property="og:image" content="http://localhost:8080/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:alt" content="Radio DIY in giant black letters on green"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Radio DIY"><meta name="twitter:description" content="A small radio among friends."><meta name="twitter:image" content="http://localhost:8080/share.jpg">
+<!--# endif -->
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%23111'/><path fill='%2337c6b0' d='M2 10h3v3H2zM6 10h4v3H6zM11 10h3v3h-3z'/></svg>">
+<style>
+@font-face{font-family:Pictos;src:url(data:font/woff2;base64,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) format("woff2");font-weight:1 1000;font-style:oblique 0deg 20deg;unicode-range:U+1F5A4,U+1F916,U+1F3A7,U+1F50A,U+1FA97,U+1F918,U+1F57A,U+1F303,U+1F698,U+1F399,U+1F3BB,U+1F39B,U+1F4BF,U+1F3B8,U+1F3B9,U+1FAA9,U+1F4FB,U+1F3A4,U+1F3BA,U+1F30D,U+1F3AC,U+2615,U+1F3A8,U+1F39A,U+23F3,U+1F6A7,U+1F5FC,U+1F4BB,U+1F334,U+270A,U+200D,U+FE0F,U+1F3FB-1F3FF} @font-face{font-family:PictosText;src:url(data:font/woff2;base64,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) format("woff2");font-weight:1 1000;font-style:oblique 0deg 20deg;unicode-range:U+1F5A4,U+1F916,U+1F3A7,U+1F50A,U+1FA97,U+1F918,U+1F57A,U+1F303,U+1F698,U+1F399,U+1F3BB,U+1F39B,U+1F4BF,U+1F3B8,U+1F3B9,U+1FAA9,U+1F4FB,U+1F3A4,U+1F3BA,U+1F30D,U+1F3AC,U+2615,U+1F3A8,U+1F39A,U+23F3,U+1F6A7,U+1F5FC,U+1F4BB,U+1F334,U+270A,U+200D,U+FE0F,U+1F3FB-1F3FF} /* pictos.py */
+/* Smaller emoji: size-adjust only touches this range, the rest of the text falls through */
+@font-face{font-family:EmojiTitle;size-adjust:70%;src:local("Segoe UI Emoji"),local("Apple Color Emoji"),local("Noto Color Emoji"),local("NotoColorEmoji");unicode-range:U+200D,U+FE0F,U+2600-27BF,U+1F000-1FAFF}
+@font-face{font-family:EmojiText;size-adjust:85%;src:local("Segoe UI Emoji"),local("Apple Color Emoji"),local("Noto Color Emoji"),local("NotoColorEmoji");unicode-range:U+200D,U+FE0F,U+2600-27BF,U+1F000-1FAFF}
+@font-face{font-family:Anton;src:url(/anton.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Anton;src:url(/anton-ext.woff2) format("woff2");font-display:swap;unicode-range:U+0100-02BA,U+1E00-1EFF,U+20A0-20C0}
+:root{--bg:#37c6b0;--ink:#111;--p:0}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:18px/1.35 PictosText,EmojiText,"Helvetica Neue",Arial,sans-serif;transition:background .8s,color .8s;font-variant-numeric:tabular-nums}
+h1,h2,p,ol{margin:0;padding:0}ol{list-style:none}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:4px solid var(--ink);outline-offset:4px}
+.ic{width:1.1em;height:1.1em;flex:none}
+#here{margin:0 0 0 auto;font-weight:800}#here,#vlc{font-size:23px;line-height:1;text-decoration:none}header{position:sticky;top:0;z-index:3;background:var(--bg);transition:background .8s;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 30px;border-bottom:4px solid var(--ink)}
+h1{font:400 27px/1 Pictos,EmojiTitle,Anton,Impact,sans-serif}header a{color:inherit;font-weight:700}
+#announcement:empty{display:none}#announcement{display:flex;gap:16px;align-items:center;padding:14px 30px;background:var(--ink);color:var(--bg);font-weight:800;font-size:21px;line-height:1.25}#announcement p{flex:1;min-width:0;overflow-wrap:anywhere}#announcement button{flex:none;min-height:44px;padding:8px 16px;border:3px solid var(--bg);background:none;font-size:17px;font-weight:800}#announcement button:focus-visible{outline-color:var(--bg)}
+#soon{display:flex;justify-content:space-between;align-items:center;gap:4px 24px;flex-wrap:wrap;padding:12px 30px;background:var(--ink);color:var(--bg);font-weight:800}#soon a{color:inherit;padding:6px 0}#soon a:focus-visible{outline-color:var(--bg)}#announcement:not(:empty)+#soon{border-top:2px solid var(--bg)}
+#schedule{flex:1;min-height:0;overflow:auto}#schedule:focus{outline:0}#schedule .heading{display:flex;justify-content:space-between;align-items:center;gap:4px 24px;flex-wrap:wrap;padding:18px 30px;border-bottom:4px solid var(--ink)}#schedule h2{padding:0}#schedule .heading a{color:inherit;font-weight:700;padding:10px 0}
+#schedule li{display:grid;grid-template-columns:minmax(170px,24%) minmax(0,1fr);gap:8px 30px;align-items:center;padding:26px 30px;border-bottom:4px solid #111;background:var(--c);color:#111}#schedule b{font:400 27px/1.1 Pictos,EmojiTitle,Anton,Impact,sans-serif;text-transform:uppercase}#schedule b+b{display:block;font-size:clamp(52px,7vw,112px);line-height:1.08;white-space:nowrap}#schedule li b{overflow-wrap:normal}#schedule h3{margin:0;font:400 clamp(38px,6.4vw,100px)/1.1 Pictos,EmojiTitle,Anton,Impact,sans-serif;text-transform:uppercase;overflow-wrap:break-word}#schedule li p{font-weight:700;margin-top:6px}#schedule li .word{font-weight:400;font-size:21px;line-height:1.35;max-width:60ch;overflow-wrap:anywhere}.rest{padding:24px 30px;font-size:21px;font-weight:700}
+.views{display:flex;border:4px solid var(--ink)}.views button,#cal-nav button{min-height:44px;padding:6px 16px;border:0;background:none;color:inherit;font:inherit;font-weight:800;cursor:pointer}.views [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#cal-nav{display:flex;justify-content:space-between;align-items:center;gap:8px 20px;padding:12px 30px;border-bottom:4px solid var(--ink)}#cal-nav b{font-size:23px;text-align:center}#cal-nav button{border:4px solid var(--ink)}#cal-nav button:disabled{visibility:hidden}
+#cal .days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-bottom:4px solid var(--ink)}#cal .day{min-height:max(320px,46svh);min-width:0}#cal .day+.day{border-left:4px solid var(--ink)}#cal h3{padding:12px;font-size:23px;line-height:1.15;border-bottom:4px solid var(--ink)}#cal .today h3{background:var(--ink);color:var(--bg)}
+#cal .slot{display:block;width:100%;padding:12px;border:0;border-bottom:4px solid #111;background:var(--c);color:#111;font:inherit;text-align:left;cursor:pointer;overflow-wrap:anywhere}#cal .slot b{font-size:32px}#cal .slot strong{display:block;margin:4px 0;font-size:18px;line-height:1.2}#cal .gist{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden;margin-top:8px;font-size:16px;line-height:1.3}#cal .slot:hover{background:#111;color:var(--c)}#cal .slot:focus-visible{outline-color:#111;outline-offset:-8px}#slot-card p{margin-top:12px;overflow-wrap:anywhere}#slot-card h2{font-size:34px;line-height:1.1;overflow-wrap:break-word}
+@media(max-width:1000px){#cal .days{grid-template-columns:minmax(0,1fr)}#cal .day{display:grid;grid-template-columns:minmax(104px,24%) minmax(0,1fr);min-height:0}#cal .day+.day{border-left:0;border-top:4px solid var(--ink)}#cal h3{border-bottom:0;grid-row:1/span 9;padding-left:16px}#cal .slot{grid-column:2}#cal .slot:last-child{border-bottom:0}#cal-nav{padding:10px 16px}#cal-nav b{font-size:18px}#cal-nav button{padding:6px 12px}}
+@media(max-width:560px){.views button{padding:6px 10px}#cal .day{grid-template-columns:112px minmax(0,1fr)}#cal h3{font-size:19px;padding-right:4px}}
+main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) clamp(360px,29vw,460px)}
+.scene{min-width:0;display:grid;grid-template-rows:minmax(min-content,1fr) auto auto;gap:24px;padding:30px}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:34px;align-items:center}
+li .liked{width:16px;height:16px}
+.title{font:400 var(--size,120px)/1.02 Pictos,EmojiTitle,Anton,Impact,sans-serif;text-transform:uppercase;overflow-wrap:break-word}
+#cover{width:min(27vw,480px,var(--room,300px));aspect-ratio:1;object-fit:cover;border:4px solid var(--ink);display:block}
+.bottom{display:flex;justify-content:space-between;align-items:end;gap:20px 30px;flex-wrap:wrap}
+#artist{font-size:clamp(25px,3.4vw,46px);font-weight:800;line-height:1.05}#album{margin-top:10px;font-weight:700}#album:empty{display:none}#byline{margin-top:10px}#byline:empty{display:none}#tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}#tags:empty{display:none}#tags span{border:3px solid var(--ink);padding:2px 9px;font-size:16px;font-weight:700;white-space:nowrap}#album:not(:empty)+#byline{margin-top:3px}@media(min-width:561px){.bottom>div:first-child{flex:1;min-width:0}}
+.big{display:flex;gap:12px;align-items:center;font-size:19px;font-weight:800;padding:12px 22px;background:var(--ink);color:var(--bg);border:4px solid var(--ink)}.big.hollow{background:none;color:var(--ink)}
+.big:disabled{opacity:.35;cursor:default}.big:active:not(:disabled){transform:translate(3px,3px)}
+#wave{position:relative;height:clamp(64px,13vh,120px);width:100%;border:0;background:none;padding:0;display:block}button,a{touch-action:manipulation}
+#wave svg{position:absolute;inset:0;width:100%;height:100%;opacity:.25}#wave .available{opacity:.5;clip-path:inset(0 calc(100% - var(--live,0)*100%) 0 0)}#wave .done{opacity:1;clip-path:inset(0 calc(100% - var(--p)*100%) 0 0)}
+#wave path{stroke:currentColor;stroke-width:.68}.times{display:flex;justify-content:space-between;margin-top:8px;font-weight:700}
+.playlist{position:relative;overflow:auto;border-left:4px solid var(--ink);scrollbar-color:var(--ink) transparent;overscroll-behavior:contain}
+.raised{position:relative;top:-.19em;margin:0 -.05em}h2{font:400 27px/1.1 Pictos,EmojiTitle,Anton,Impact,sans-serif;text-transform:uppercase;padding:18px 18px 10px}
+:where(#list,#older) li>*{width:100%;display:grid;grid-template-columns:50px 48px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 18px;text-align:left;border:0;border-top:2px solid var(--ink);background:none;font-size:16px;line-height:1.25}main,.playlist,#list,#list section,#list h2,#older,#older section,#older h2{background:inherit}#list h2,#older h2{position:sticky;top:0;z-index:1}#more{display:block;width:calc(100% - 36px);margin:14px 18px;padding:12px;border:3px solid var(--ink);background:none;color:inherit;font-weight:800}@media(hover:hover){#more:hover{background:var(--ink);color:var(--bg)}}
+li img,li i{width:48px;height:48px;display:block;object-fit:cover}li b{display:block;overflow-wrap:anywhere}.end{display:flex;gap:8px;align-items:center}
+li.current>*{background:var(--ink);color:var(--bg)}@media(hover:hover){li button:hover{background:var(--ink);color:var(--bg)}}li button:focus-visible{outline-offset:-6px}li.current button:focus-visible{outline-color:var(--bg)}
+@media(min-width:1001px){.bottom{flex-wrap:nowrap}.bottom>div:first-child{min-width:0}#links{flex:none}body{height:100vh;height:100svh}.scene{overflow:auto}}
+#links{position:relative;margin-left:auto;display:flex;gap:12px}#heart .ic{width:1.35em;height:1.35em}#heart[aria-pressed=true] path,.liked path{fill:currentColor}#modes{display:flex;margin-right:auto}#modes button{padding:7px 14px;border:3px solid var(--ink);background:none;font-weight:800}#modes button+button{border-left:0}#modes [aria-pressed=true]{background:var(--ink);color:var(--bg)}#link-menu{position:absolute;right:0;bottom:calc(100% + 8px);z-index:2;background:var(--ink);display:grid;min-width:190px}#link-menu button{padding:14px 18px;border:0;background:none;color:var(--bg);font-weight:800;text-align:left}#link-menu button+button{border-top:2px solid var(--bg)}#link-menu button:hover{text-decoration:underline;text-decoration-thickness:3px}#link-menu button:focus-visible{outline-color:var(--bg);outline-offset:-7px}
+footer{position:sticky;bottom:0;z-index:3;background:var(--bg);transition:background .8s;border-top:4px solid var(--ink);padding:12px 30px;padding-bottom:max(12px,env(safe-area-inset-bottom));display:flex;gap:12px}#live{margin-left:auto}.short{display:none}#play{min-width:170px;justify-content:center}
+#request-button{width:100%;display:flex;gap:10px;align-items:center;padding:14px 18px;border:0;border-bottom:4px solid var(--ink);background:none;font-weight:800;text-align:left}#request-button:focus-visible{outline-offset:-6px}@media(hover:hover){#request-button:hover{background:var(--ink);color:var(--bg)}}
+dialog{width:min(480px,calc(100vw - 32px));padding:22px;background:var(--bg);color:var(--ink);border:4px solid var(--ink)}dialog::backdrop{background:#000a}dialog h2{padding:0 0 8px}dialog label{display:block;margin-top:16px;font-weight:800}dialog input{display:block;width:100%;margin-top:4px;padding:11px 12px;border:4px solid var(--ink);border-radius:0;background:#fff;color:#111;font:inherit;font-weight:400}#reply{margin-top:14px;font-weight:700}#reply:empty{display:none}dialog .big{flex:1;justify-content:center}.buttons{display:flex;gap:12px;margin-top:18px}
+.link{border-top:4px solid var(--ink);padding:18px}.link a{color:inherit;font-weight:700}
+@media(max-width:1000px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto}.scene{grid-template-rows:auto auto auto}.playlist{border-left:0;border-top:4px solid var(--ink);overflow:visible}#list h2,#older h2{position:static}body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}#vlc,.link a{display:inline-block;padding:10px 0;margin:-10px 0}}
+@media(max-width:820px){header{padding:14px 16px}#announcement{padding:10px 16px;font-size:18px}#soon{padding:8px 16px;font-size:17px}#schedule li,#schedule .heading,.rest{padding-left:16px;padding-right:16px}.scene{padding:16px;gap:14px}.top{gap:14px}#cover{width:35vw}.bottom{gap:12px}#wave{height:64px}.times{margin-top:4px}footer{padding:10px 16px;gap:8px}.big{padding:12px 14px;font-size:17px}#play{flex:1;min-width:0}.long{display:none}#modes:not([hidden])~#vlc{display:none}#modes{margin-right:0}#modes button{padding:6px 10px;font-size:16px}.short{display:inline}:where(#list,#older) li>*,h2{padding-left:16px;padding-right:16px}}
+@media(max-width:820px){#request-button{padding-left:16px;padding-right:16px}}
+@media(max-width:560px){#schedule li{grid-template-columns:minmax(0,1fr);padding-top:18px;padding-bottom:18px}dialog{margin-top:8svh;padding:16px}#links{width:100%}#link-button{flex:1;justify-content:center}#modes button{white-space:nowrap}}
+@media(max-width:560px){header{gap:12px}#modes:not([hidden])~#here{display:none}}
+@media(max-width:560px){#tags{gap:6px;margin-top:14px}#tags span{border-width:2px;padding:1px 7px;font-size:14px}}
+@media(max-width:374px){h1{font-size:22px}#modes button{padding:6px 8px;font-size:15px}}
+@media(max-height:500px) and (max-width:1000px){header{padding:6px 16px}h1{font-size:22px}#modes button{padding:4px 12px;font-size:16px}#announcement{padding:4px 16px;font-size:16px}#soon{padding:2px 16px;font-size:16px}.scene{padding:10px 16px;gap:8px 18px;grid-template-columns:auto minmax(0,1fr)}.top{display:contents}.title{align-self:center}#cover{order:-1;grid-row:span 2;width:128px}.bottom{flex-wrap:nowrap;align-items:center}.bottom>div:first-child{min-width:0}#artist{font-size:22px}#byline,#album{font-size:16px;margin-top:2px}#seek{grid-column:1/-1}#wave{height:48px}.times{margin-top:0}footer{padding:6px 16px;padding-bottom:max(6px,env(safe-area-inset-bottom))}.big{padding:7px 16px;font-size:17px}#cover[hidden]~*,.scene:has(#cover[hidden]) .bottom{grid-column:1/-1}dialog{margin-top:6px;padding:10px 16px}dialog label{margin-top:8px}dialog input{padding:6px 10px}dialog h2+p{display:none}.buttons{margin-top:12px}#reply{margin-top:8px}}
+@media(max-height:500px) and (max-width:1000px){#tags{display:none}header{position:static}#soon{flex-wrap:nowrap}#soon>:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#soon a{flex:none}#album,#byline{display:inline;margin-right:12px}}
+@media(max-height:360px) and (max-width:1000px){#cover{width:112px}#wave{height:32px}#soon a{padding:3px 0}.scene{padding-top:8px;padding-bottom:6px;row-gap:6px}}
+@media(prefers-reduced-motion:reduce){body{transition:none}}
+</style></head><body>
+<header><h1>Radio DIY</h1><nav id="modes" aria-label="Choose" hidden><button type="button" data-mode="radio">The radio</button><button type="button" data-mode="personal">My playlist</button></nav><p id="here" role="img" hidden></p><a href="/radio.m3u" download="radio-diy.m3u" id="vlc" aria-label="Open in VLC" title="Open in VLC">🚧</a></header>
+<dialog id="slot-card" aria-labelledby="slot-name"><h2 id="slot-name"></h2><div></div><form method="dialog" class="buttons"><button class="big">Close</button></form></dialog>
+<div id="announcement" role="status"></div>
+<div id="soon" hidden><span></span><a href="/programme">The full programme</a></div>
+<section id="schedule" aria-labelledby="schedule-title" tabindex="-1" hidden><div class="heading"><h2 id="schedule-title">The programme</h2><div class="views" role="group" aria-label="Programme layout"><button type="button" data-as="list">List</button><button type="button" data-as="calendar">Calendar</button></div><a href="/">Back to the radio</a></div><div id="cal"><div id="cal-nav"><button type="button" data-step="-1">Before</button><b aria-live="polite"></b><button type="button" data-step="1">After</button></div><div class="days"></div></div><ol></ol><p class="rest">The rest of the time, the 🤖 DJ picks the music, day and night.</p></section>
+<main><section class="scene" aria-label="On air">
+<div class="top"><p class="title" id="title">Radio DIY</p><img id="cover" alt="" hidden></div>
+<div class="bottom"><div role="status"><p id="artist">A small radio among friends.</p><p id="album"></p><p id="byline"></p><p id="tags"></p></div><div id="links"><button type="button" class="big hollow" id="heart" aria-label="I like this track" aria-pressed="false" hidden></button><button type="button" class="big hollow" id="link-button" aria-expanded="false" aria-controls="link-menu">Share</button><div id="link-menu" hidden><button type="button" data-from="0">From the start</button><button type="button" data-from="1" id="from-here"></button></div></div></div>
+<div id="seek"><button type="button" id="wave" aria-label="Go back in the track"></button><div class="times"><span id="t1"></span><span id="t2"></span></div></div>
+</section>
+<section class="playlist" aria-label="The playlist" tabindex="0"><button type="button" id="request-button" aria-haspopup="dialog" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18" fill="none" stroke="currentColor" stroke-width="4"/></svg>Request a track</button><div id="list"><h2>The playlist is coming…</h2></div><div id="older"></div><button type="button" id="more" hidden>Go further back</button><p class="link" id="note" hidden>This link is yours: whoever has it can listen to your playlist. The radio remembers where you stopped, and the owner sees your hearts.</p><p class="link" id="invite">A friend wants to listen? Send them <a href="http://localhost:8080/">this link</a></p></section></main>
+<footer><button type="button" class="big" id="prev" aria-label="Previous track" title="Previous track"></button><button type="button" class="big" id="play"></button><button type="button" class="big" id="next" aria-label="Next track" title="Next track"></button><button type="button" class="big hollow" id="live" aria-label="Back to live" hidden><span class="long">Back to live</span><span class="short">Live</span></button></footer>
+<dialog id="request" aria-labelledby="request-title"><form><h2 id="request-title">Request a track</h2><p>A track, an album or an artist. The studio reads the requests and plays what it can.</p>
+<label>What would you like to hear?<input id="request-text" required maxlength="120" autocomplete="off" enterkeyhint="send"></label><label id="request-name-label">Your first name, if you like<input id="request-name" maxlength="30" autocomplete="given-name" enterkeyhint="send"></label>
+<p id="reply" role="status"></p><div class="buttons"><button type="button" class="big hollow" id="close">Close</button><button class="big" id="send">Send</button></div></form></dialog>
+<audio id="audio"></audio>
+<script src="/hls.js"></script>
+<script>
+const $ = s => document.querySelector(s), audio = $('#audio'), LAG = 45
+const svg = d => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`
+const PLAY_ICON = svg('<path d="M6 3.5v17l15-8.500z" fill="currentColor"/>'), PAUSE_ICON = svg('<path d="M5 4h5v16H5zM14 4h5v16h-5z" fill="currentColor"/>')
+const PREV_ICON = svg('<path d="M21 3v18L7 12zM3 3h4v18H3z" fill="currentColor"/>'), NEXT_ICON = svg('<path d="M3 3v18l14-9zM17 3h4v18h-4z" fill="currentColor"/>')
+const HEART_ICON = svg('<path d="M12 20.500C5 15.500 2.500 12 2.500 8.300A4.800 4.800 0 0 1 12 6.500a4.800 4.800 0 0 1 9.500 1.800c0 3.700-2.500 7.200-9.500 12.200z" fill="none" stroke="currentColor" stroke-width="2.400"/>'), LIKED_ICON = HEART_ICON.replace('class="ic"', 'class="ic liked"')
+const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`)
+const DRAWN = '🖤🤖🎧🔊🪗🤘🕺🌃🚘🎙🎻🎛💿🎸🎹🪩📻🎤🎺🌍🎬☕🎨🎚⏳🚧🗼💻🌴✊' // pictos.py
+// Centres on the capitals each emoji we have not drawn; a sequence (skin tone, joined emoji) must stay in one span
+const raiseEmoji = s => s.replace(new RegExp(String.raw`\p{RI}{2}|(?![©®™${DRAWN}])\p{Extended_Pictographic}[\p{EMod}\uFE0F]*(?:\u200D\p{Extended_Pictographic}[\p{EMod}\uFE0F]*)*`, 'gu'), '<span class="raised">$&</span>')
+const mmss = s => { s = Math.max(0, Math.round(s)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}` }
+const hhmm = t => new Date(t * 1000).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })
+let past = [], upcoming = [], offset = 0, down = false, failures = 0, seen = '', message = '', attached = false, segments = [], pendingJump = null, lostAt = null, solo = null
+const now = () => Date.now() / 1000 + offset
+
+// --- The radio's state
+const field = (l, c) => (l.match(new RegExp(`[:,]${c}="((?:[^"\\\\]|\\\\.)*)"`))?.[1] || '').replace(/\\(.)/g, '$1')
+const parseLine = l => ({ artist: field(l, 'artist'), title: field(l, 'title'), track_id: field(l, 'track_id'), seconds: +field(l, 'seconds'), cover: field(l, 'cover'), background: field(l, 'background'), ink: field(l, 'ink'), by: field(l, 'by') })
+async function fetchState() {
+  try {
+    const r = await fetch('/state.json', { cache: 'no-store' }); if (!r.ok) throw 0
+    const e = await r.json(), d = Date.parse(r.headers.get('Date')) / 1000
+    if (d) offset = d - Date.now() / 1000
+    past = e.played.map(x => JSON.parse(x)).map(x => x.live ? { ...x, title: 'Live' } : x).reverse(); upcoming = e.upcoming.map(parseLine); failures = 0
+  } catch { failures++ }
+  down = failures > 2
+  renderLists(); render()
+}
+
+async function fetchHere() {
+  let n = 0
+  try { const r = await fetch('/listeners.json', { cache: 'no-store' }), d = r.status === 200 ? await r.json() : null; if (d && now() - d.at < 180) n = +d.n || 0 } catch {}
+  $('#here').hidden = !n; if (!n) return
+  $('#here').innerHTML = `${n} 🎧`; $('#here').title = `${n} ${n > 1 ? 'people' : 'person'} listening`; $('#here').setAttribute('aria-label', $('#here').title)
+}
+
+// --- Announcement from the studio
+let announcement = {}
+async function fetchAnnouncement() {
+  try { const r = await fetch('/announcement.json', { cache: 'no-store' }); if (r.ok) announcement = r.status === 204 ? {} : await r.json() } catch {}
+  renderAnnouncement()
+}
+function renderAnnouncement() {
+  const { text, at, until } = announcement, shown = text && !(until && until < now()) && store.get('announcement') !== String(at) ? String(at) : ''
+  const box = $('#announcement'); if ((box.dataset.at || '') === shown) return
+  box.dataset.at = shown; box.innerHTML = shown && `<p>${esc(text)}</p><button type="button">Close</button>`; fitTitle()
+}
+$('#announcement').onclick = e => { if (e.target.closest('button')) { store.set('announcement', String(announcement.at)); renderAnnouncement() } }
+
+// --- Programme: a view of this page, so that the sound goes on
+let slots = null, drawn = '' // null until the server has answered
+const hour = t => { const d = new Date(t * 1000), m = d.getMinutes(); return `${String(d.getHours()).padStart(2, '0')}:${String(m).padStart(2, '0')}` }
+function dayOf(t, aired) {
+  const d = new Date(t * 1000), days = Math.round((new Date(t * 1000).setHours(0, 0, 0, 0) - new Date(now() * 1000).setHours(0, 0, 0, 0)) / 864e5)
+  if (aired) return days === 0 ? 'today' : days === -1 ? 'yesterday' : d.toLocaleDateString('en-GB', { weekday: 'long' })
+  return days <= 0 ? 'today' : days === 1 ? 'tomorrow' : d.toLocaleDateString('en-GB', days < 7 ? { weekday: 'long' } : { weekday: 'long', day: 'numeric', month: 'long' })
+}
+async function fetchSchedule() {
+  try { const r = await fetch('/schedule.json', { cache: 'no-store' }); if (r.ok) slots = r.status === 204 ? [] : await r.json() } catch {}
+  renderSchedule()
+}
+// Without a set end, it lasts as long as its tracks, which change from one week to the next.
+const named = s => `${s.dj && !s.name.includes('🤖') ? '🤖\u00a0' : ''}${s.name}`
+const until = s => `${s.open ? 'until around' : 'until'} ${hour(s.to)}`, capital = s => s[0].toUpperCase() + s.slice(1)
+const spaced = x => esc(x), words = s => [s.text, s.note].filter(Boolean).map(x => `<p class="word">${spaced(x)}</p>`).join('')
+const lasts = s => s.open && s.weekly ? 'Every week' : `${capital(until(s))}${s.weekly ? ', every week' : ''}`
+// The calendar starts today, seven days at a time: the server only gives what is to come, 30 days ahead
+let page = 0
+const asList = () => store.get('programme') !== 'calendar', colours = ['#ff4f3f', '#ffc928', '#f07fb4', '#8fd14f']
+const dayFrom = n => { const d = new Date(now() * 1000); return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n) }
+const calendar = (coming, names = [...new Set(coming.map(s => s.name))]) => Array.from({ length: 7 }, (_, i) => {
+  const d = dayFrom(page * 7 + i), today = !page && !i, on = coming.filter(s => today ? s.from < dayFrom(1) / 1000 : new Date(s.from * 1000).toDateString() === d.toDateString())
+  return `<section class="day${today ? ' today' : ''}"><h3>${today ? 'Today' : capital(d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric' }))}</h3>${on.map(s => `<button type="button" class="slot" style="--c:${colours[names.indexOf(s.name) % 4]}" data-slot="${s.from}"><b>${s.from <= now() ? 'Right now' : hour(s.from)}</b><strong>${esc(named(s))}</strong>${lasts(s)}${s.note || s.text ? `<span class="gist">${spaced(s.note || s.text)}</span>` : ''}</button>`).join('')}</section>`
+}).join('')
+function renderSchedule() {
+  const t = now(), coming = (slots || []).filter(s => s.to > t), first = coming[0], live = first?.from <= t
+  const text = !first ? '' : live ? `Right now: ${named(first)}, ${until(first)}` : `Next slot: ${named(first)}, ${dayOf(first.from)} at ${hour(first.from)}`
+  const list = coming.filter(s => !s.weekly || s.from < t + 7 * 86400).map((s, i) => `<li style="--c:${colours[i % 4]}"><div><b>${s.from <= t ? 'Right now' : dayOf(s.from)}</b><b>${hour(s.from)}</b></div><div><h3>${raiseEmoji(esc(named(s)))}</h3>${words(s)}<p>${lasts(s)}</p></div></li>`).join('') || `<li style="--c:#ffc928"><h3>${slots ? 'Nothing planned' : 'The programme is coming…'}</h3></li>`
+  const open = !$('#schedule').hidden, flat = asList(), cal = calendar(coming), all = text + list + open + flat + cal; if (drawn === all) return
+  drawn = all
+  const held = document.activeElement?.dataset.slot, short = d => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })
+  $('#cal').hidden = flat; $('#schedule ol').hidden = !flat; $('#cal .days').innerHTML = cal
+  if (held) $(`#cal [data-slot="${held}"]`)?.focus({ preventScroll: true })
+  $('#cal-nav b').textContent = `${short(dayFrom(page * 7))} to ${short(dayFrom(page * 7 + 6))}`; $('[data-step="-1"]').disabled = !page; $('[data-step="1"]').disabled = page > 2
+  for (const b of document.querySelectorAll('.views button')) b.setAttribute('aria-pressed', (b.dataset.as === 'list') === flat)
+  $('#soon span').textContent = text; $('#soon').hidden = !text || open; $('#schedule ol').innerHTML = list; fitTitle()
+}
+function showSchedule(open) { $('#schedule').hidden = !open; $('main').hidden = open; renderSchedule(); if (open) { fetchSchedule(); $('#schedule').focus({ preventScroll: true }); scrollTo(0, 0) } else render() }
+$('#schedule').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return
+  if (b.dataset.as) store.set('programme', b.dataset.as)
+  if (b.dataset.step) page = Math.min(3, Math.max(0, page + +b.dataset.step))
+  const s = b.dataset.slot && slots.find(s => s.from === +b.dataset.slot)
+  if (s) { $('#slot-name').innerHTML = raiseEmoji(esc(named(s))); $('#slot-card div').innerHTML = `<p><strong>${capital(dayOf(s.from))} at ${hour(s.from)}, ${lasts(s).toLowerCase()}</strong></p>${words(s)}`; $('#slot-card').showModal() }
+  renderSchedule()
+})
+document.addEventListener('click', e => {
+  const a = e.target.closest('#soon a, #schedule a'); if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return
+  e.preventDefault(); const open = a.pathname === '/programme'; history.pushState(null, '', open ? '/programme' : mode === 'personal' ? '/#personal' : '/'); showSchedule(open)
+})
+addEventListener('popstate', () => showSchedule(location.pathname === '/programme'))
+addEventListener('visibilitychange', () => { if (!document.hidden) fetchSchedule() })
+
+// --- Time of what is heard: each segment's name carries its end time
+const timeOf = u => +(u.match(/_(\d{13})\./)?.[1] || 0) / 1000
+let hls
+function attach() {
+  attached = true; lostAt = null; audio.volume = 1
+  if (window.Hls?.isSupported()) {
+    hls = new Hls({ liveSyncDurationCount: 2, liveMaxLatencyDurationCount: Infinity, backBufferLength: 60, maxBufferLength: 30 })
+    hls.on(Hls.Events.LEVEL_UPDATED, (_, d) => { segments = d.details.fragments.map(f => ({ start: f.start, time: timeOf(f.relurl) - f.duration, length: f.duration })) })
+    hls.on(Hls.Events.ERROR, (_, d) => { if (!d.fatal) return; lostAt = isBehind() ? listeningTime() : null; hls.destroy(); hls = null; attached = false; segments = []; pendingJump = null; if (!audio.paused || wanted) { message = 'The radio does not answer. Trying again in a moment.'; render(); setTimeout(() => { if (wanted && !attached && !solo) lostAt === null ? play() : resumeAt(lostAt) }, 5000) } })
+    hls.loadSource('/hls/live.m3u8'); hls.attachMedia(audio)
+  } else if (audio.canPlayType('application/vnd.apple.mpegurl')) audio.src = '/hls/live.m3u8'
+  else audio.src = '/live.mp3'
+}
+function listeningTime() {
+  if (!attached) return lostAt
+  // Until the player has moved to its place, it sits at 0: the oldest segment, hours ago.
+  if (pendingJump !== null || !audio.currentTime) return pendingJump
+  const t = audio.currentTime, s = segments.findLast(s => s.start <= t + .01)
+  if (s?.time) return s.time + t - s.start
+  // Apple's native player: no access to segments, count from the end
+  return !hls && audio.seekable.length ? now() - 10 - (audio.seekable.end(audio.seekable.length - 1) - t) : null
+}
+function seekTo(h) {
+  if (hls) {
+    const s = segments.findLast(s => s.time <= h + .05) || segments[0]
+    if (!s) return false
+    audio.currentTime = s.start + Math.min(s.length, Math.max(0, h - s.time)) + .02
+  } else if (audio.seekable.length) audio.currentTime = audio.seekable.end(audio.seekable.length - 1) - (now() - 10 - h)
+  else return false
+  return true
+}
+const liveEnd = () => segments.length ? segments.at(-1).time + segments.at(-1).length : now() - 12
+// Two segments of headroom, otherwise playback hits the live edge.
+const liveEdge = () => liveEnd() - 2 * (segments.at(-1)?.length || 5)
+const isBehind = () => { if (solo) return true; const h = listeningTime(); return h !== null && liveEnd() - h > LAG }
+
+let wanted = false
+async function play() {
+  wanted = true; message = ''; if (!attached) attach()
+  render()
+  try { await audio.play() } catch (e) { if (e.name === 'NotAllowedError') { wanted = false; render() } }
+}
+function resumeAt(h) {
+  if (solo?.personal) remember()
+  if (solo) { solo = null; seen = ''; audio.pause(); audio.removeAttribute('src'); audio.load() }
+  if (!attached) attach()
+  if (seekTo(h)) pendingJump = null
+  else {
+    // Audio not loaded yet: jump only once, as soon as it is, to the latest choice.
+    if (pendingJump === null) { const go = () => { if (pendingJump !== null) { seekTo(pendingJump); pendingJump = null } }; hls ? hls.once(Hls.Events.LEVEL_UPDATED, () => setTimeout(go, 0)) : audio.addEventListener('loadedmetadata', go, { once: true }) }
+    pendingJump = h
+  }
+  play()
+}
+// Browsing what was aired: never before the kept start, never past live.
+function neighbor(dir) {
+  if (solo?.personal) return dir < 0 || solo.k < queue.length - 1
+  if (solo) return 1
+  const { i, h, x } = current(), limit = rewindLimit()
+  if (!x) return null
+  if (dir < 0 && h - x.start > 5 && x.start > limit) return x.start + .1
+  const y = dir < 0 ? past.slice(0, Math.max(0, i)).findLast(y => !y.resumed) : past.slice(i + 1).find(y => !y.resumed)
+  return y ? (y.start > limit ? y.start + .1 : null) : dir > 0 && isBehind() ? liveEdge() : null
+}
+function go(dir) {
+  picked = null
+  if (solo?.personal) return goPersonal(dir)
+  if (solo?.aired) { dir < 0 ? (current().h > 5 ? playSolo(0) : follow(-1)) : follow(1); if (dir < 0) pickTrack(solo); return }
+  if (solo) { if (dir > 0) return goLive(); pickTrack(solo); return playSolo(0) }
+  const h = neighbor(dir); if (!h) return
+  const k = past.findLastIndex(y => y.start <= h)
+  if (dir < 0) pickTrack(past[k])
+  isCut(k) ? playWhole(past[k]) : resumeAt(h)
+}
+$('#prev').innerHTML = PREV_ICON; $('#next').innerHTML = NEXT_ICON
+$('#prev').onclick = () => { take(); go(-1) }; $('#next').onclick = () => { take(); go(1) }
+$('#play').onclick = () => { if (away()) { picked = null; if (mode === 'radio') return goLive(); take(); playSolo(); remember() } else if (audio.paused) solo ? playSolo() : play(); else { wanted = false; audio.pause(); render() } }
+const goLive = () => { picked = null; resumeAt(solo && !segments.length ? now() - 25 : liveEdge()) }
+$('#live').onclick = goLive
+for (const e of ['playing', 'pause', 'waiting', 'seeked']) audio.addEventListener(e, () => render())
+// Old tracks, shared links and personal playlists do not use the stream: this is how they count as listening. It says nothing else.
+let heardAt = 0
+audio.addEventListener('timeupdate', () => { if (!audio.paused && Date.now() - heardAt >= 60000) { heardAt = Date.now(); fetch(`/heard.json${isOwner() ? '?own=1' : ''}`, { cache: 'no-store' }).catch(() => {}) } })
+
+// Tracks people like: one they chose to replay, or opened from a link, counts once after 30 s. Only the track is sent, never who.
+const isOwner = () => store.get('owner') === '1' // the owner's devices, marked by the studio's link /#owner
+let picked = null
+const pickTrack = (x, kind = 'again') => { picked = x?.track_id ? { key: x.track_id, kind, played: 0, last: Date.now() } : null }
+audio.addEventListener('timeupdate', () => {
+  if (!picked) return
+  const t = Date.now(), step = Math.min(2000, t - picked.last); picked.last = t
+  if (audio.paused || current().x?.track_id !== picked.key || (picked.played += step) < 30000) return
+  if (!isOwner()) fetch(`/heard.json?pick=${picked.kind}&track=${picked.key}`, { cache: 'no-store' }).catch(() => {})
+  picked = null
+})
+
+// --- A shared track, /midnight-train?t=1:32: it plays alone, off air, then the radio resumes.
+const seconds = t => (t || '').split(':').reduce((s, n) => s * 60 + (+n || 0), 0)
+async function arrive() {
+  if (location.hash === '#owner') { store.set('owner', '1'); history.replaceState(null, '', '/'); message = 'This device no longer counts in the audience.' }
+  const q = new URLSearchParams(location.search), slug = location.pathname.slice(1) || q.get('track'); if (!slug) return
+  if (slug === 'programme') return showSchedule(true)
+  history.replaceState(null, '', '/')
+  mode = 'radio'
+  try {
+    const r = await fetch(`/tracks/${encodeURIComponent(slug)}.json`); if (!r.ok) throw 0
+    const x = await r.json()
+    solo = { ...x, cue: x.start, start: 0, ready: false, at: Math.min(seconds(q.get('t') || q.get('at')), Math.max(0, x.seconds - 5)) }
+    pickTrack(solo, 'shared')
+    message = 'A friend sent you this track. Press “Listen”.'
+  } catch { message = 'I cannot find this track. Here is what is playing right now.' }
+  render()
+}
+async function playSolo(t) {
+  const x = solo
+  if (!x.ready) {
+    if (hls) hls.destroy(); hls = null; attached = false; segments = []; pendingJump = null
+    // The explicit position too: Chrome may carry the stream's one over to the new file, whose end it is.
+    audio.src = `/tracks/${x.sound}#t=${(x.cue + (t ?? x.at)).toFixed(1)}`; audio.currentTime = x.cue + (t ?? x.at); audio.volume = Math.min(1, 10 ** (x.gain / 20)); x.ready = true
+  } else if (t !== undefined) audio.currentTime = x.cue + t
+  wanted = true; message = ''; render()
+  try { await audio.play() } catch (e) { if (solo !== x || e.name === 'AbortError') return; wanted = false; if (e.name === 'NotSupportedError') message = 'I cannot play this track here. The radio is still there, though.'; render() }
+}
+audio.addEventListener('timeupdate', () => { if (solo?.ready && audio.readyState && audio.currentTime >= solo.cue + solo.seconds) soloEnded() })
+// This event may be late: from the stream just left, or from a track "timeupdate" has already closed.
+audio.addEventListener('ended', () => solo?.ready && audio.ended && soloEnded())
+const soloEnded = () => solo.personal ? goPersonal(1, true) : solo.aired ? follow(1) : goLive()
+
+// --- Further back than the live stream can rewind: tracks play one by one, in the order they aired, until they reach it.
+let aired = [], olderShown = 0, fetchedAt = 0, olderDrawn = ''
+const rewindLimit = () => (segments[0]?.time ?? now() - 12000) - 1 // the stream keeps about 12 280 s
+const olderOnes = () => { const l = rewindLimit(); return aired.filter(x => x.start <= l) }
+// A track skipped on air stays playable to its end: from its file, the stream only has the part that aired.
+const isCut = k => { const x = past[k], y = past[k + 1]; return !!(y && !y.resumed && x?.track_id && y.start - x.start < x.seconds - 8) }
+async function playWhole(x, at = 0) {
+  const e = entries[x.track_id] || await entryOf(x)
+  e?.sound ? playAired({ ...x, sound: e.sound, gain: e.gain, cue: e.start }, at) : resumeAt(x.start + .1)
+}
+function playAired(x, at = 0) {
+  if (solo?.personal) remember()
+  const mine = solo = { ...x, aired: x.start, start: 0, ready: false, at }
+  playSolo(); renderLists()
+  entryOf(x).then(e => { if (e && solo === mine) { for (const k of ['link', 'album', 'year', 'wave', 'tags']) mine[k] = e[k]; seen = ''; render() } })
+}
+function follow(dir) {
+  const t = solo.aired, old = olderOnes()
+  if (dir < 0) { const k = past.findLastIndex(y => !y.resumed && y.start < t - 1 && y.start > rewindLimit()); if (k >= 0) return isCut(k) ? playWhole(past[k]) : resumeAt(past[k].start + .1); const x = old.findLast(x => x.start < t - 1); return x ? playAired(x) : playSolo(0) }
+  const x = old.find(x => x.start > t + 1); if (x) return playAired(x)
+  const y = past.find(y => !y.resumed && y.start > Math.max(t + 1, rewindLimit())); y ? resumeAt(y.start + .1) : goLive()
+}
+function renderOlder() {
+  $('#older').hidden = mode === 'personal'; $('#more').hidden = mode === 'personal' || !past.length || (fetchedAt > 0 && olderShown >= olderOnes().length)
+  if (!olderShown) return
+  const days = new Map(); for (const x of olderOnes().slice(-olderShown).reverse()) { const d = new Date(x.start * 1000).toDateString(); days.set(d, [...(days.get(d) || []), x]) }
+  const today = new Date(now() * 1000).toDateString(), yesterday = new Date(now() * 1000 - 864e5).toDateString()
+  const html = [...days].map(([d, l]) => `<section><h2>${d === today ? 'Earlier today' : d === yesterday ? 'Yesterday' : new Date(d).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}</h2><ol>${l.map(x => `<li class="${solo?.aired === x.start ? 'current' : ''}"><button type="button" data-aired="${x.start}" ${solo?.aired === x.start ? 'aria-current="true"' : ''} title="Play again from the start"><span>${hhmm(x.start)}</span>${thumbnail(x)}<span><b>${esc(x.title)}</b>${esc(x.artist)}</span><span class="end">${isLiked(x.track_id) ? LIKED_ICON : ''}${mmss(x.seconds)}${PLAY_ICON}</span></button></li>`).join('')}</ol></section>`).join('')
+  if (html === olderDrawn) return
+  const focused = document.activeElement?.dataset?.aired; $('#older').innerHTML = olderDrawn = html
+  if (focused) $(`[data-aired="${focused}"]`)?.focus({ preventScroll: true })
+}
+$('#more').onclick = async () => {
+  $('#more').disabled = true; $('#more').textContent = 'Searching…'; let failed = false
+  try { if (Date.now() - fetchedAt > 3e5) { const r = await fetch('/history.json', { cache: 'no-cache' }); if (!r.ok) throw 0; aired = r.status === 204 ? [] : await r.json(); fetchedAt = Date.now() } olderShown += 60 } catch { failed = true }
+  $('#more').disabled = false; $('#more').textContent = failed ? 'That did not work. Try again' : 'Go further back'; renderOlder()
+}
+$('#older').onclick = e => { const b = e.target.closest('[data-aired]'); if (!b) return; playAired(aired.find(x => x.start === +b.dataset.aired)); pickTrack(solo); toTop() }
+const toTop = () => { if (innerWidth <= 1000) scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }) }
+
+// --- A person's playlist, /#me=token. Their memory (hearts, last point heard) follows across devices.
+let mode = 'radio', me = null, ready = false, personal = null, queue = [], memory = { hearts: {}, here: null, requests: [] }
+const store = { get: c => { try { return localStorage.getItem(c) } catch { return null } }, set: (c, v) => { try { v === null ? localStorage.removeItem(c) : localStorage.setItem(c, v) } catch {} } }
+const isLiked = key => !!memory.hearts[key]?.[0]
+// Latest wins, heart by heart: two devices don't erase each other.
+function merge(b) {
+  if (!b || typeof b !== 'object') return
+  for (const [c, v] of Object.entries(b.hearts || {})) if (/^[0-9a-f]{12}$/.test(c) && Array.isArray(v) && !(memory.hearts[c]?.[1] >= v[1])) memory.hearts[c] = [v[0] ? 1 : 0, +v[1] || 0]
+  for (const d of Array.isArray(b.requests) ? b.requests : []) if (Array.isArray(d) && !memory.requests.some(x => x[0] === d[0] && x[1] === d[1])) memory.requests.push(d)
+  memory.requests = memory.requests.sort((x, y) => x[1] - y[1]).slice(-10)
+  if (b.here?.when > (memory.here?.when || 0)) memory.here = { track_id: String(b.here.track_id), set: String(b.here.set || ''), at: +b.here.at || 0, when: +b.here.when }
+}
+const authHeaders = () => ({ 'X-Me': me }) // never in the URL: the proxy logs it
+// No write without a successful re-read: it would erase what the other device just saved.
+const memoryUrl = () => personal ? '/memory.json' : '/hearts.json'
+const readMemory = async () => { const r = await fetch(memoryUrl(), { cache: 'no-store', headers: authHeaders() }); if (r.ok) merge(await r.json()); else if (r.status !== 404) throw r.status }
+const saveMemory = () => { const d = JSON.stringify(memory); store.set('memory', d); return fetch(memoryUrl(), { method: 'PUT', body: d, headers: authHeaders(), keepalive: true }) }
+const notePosition = () => { if (solo?.personal) memory.here = { track_id: solo.track_id, set: solo.set, at: Math.round(current().h), when: Math.round(now()) } }
+async function remember() { if (!me) return; notePosition(); store.set('memory', JSON.stringify(memory)); try { await readMemory(); await saveMemory() } catch {} }
+setInterval(() => { if (solo?.personal && !audio.paused) remember() }, 15000)
+audio.addEventListener('pause', () => solo?.personal && remember())
+addEventListener('visibilitychange', () => { if (document.hidden && solo?.personal) remember() })
+addEventListener('hashchange', () => { if (/^#me=/.test(location.hash)) location.reload() })
+
+const pick = (k, at = 0) => { solo = { ...queue[k], cue: queue[k].start, start: 0, ready: false, at, k, personal: true } }
+function goPersonal(dir, ended) {
+  if (dir < 0 && current().h > 5) return playSolo(0)
+  const k = solo.k + dir
+  if (k < 0) return playSolo(0)
+  if (k < queue.length) { pick(k); playSolo(); remember(); return }
+  if (!ended) return
+  audio.pause(); wanted = false; pick(0); message = mode === 'personal' ? 'Your playlist is over. “Listen” starts it again.' : 'Your playlist is over. “Listen” starts the radio.'; remember(); render()
+}
+// The view (mode) and the sound (solo) are independent: changing view never touches the sound.
+const away = () => mode !== (solo?.personal ? 'personal' : 'radio')
+function resumePoint() {
+  const same = x => x.track_id === memory.here?.track_id, inSet = queue.findIndex(x => same(x) && x.set === memory.here.set), k = inSet < 0 ? queue.findIndex(same) : inSet
+  return k < 0 ? { k: 0, at: 0 } : { k, at: Math.min(memory.here.at, Math.max(0, queue[k].seconds - 5)) }
+}
+// The listener acts on the playlist while hearing the radio: the playlist becomes the sound.
+function take() { if (away() && mode === 'personal') { const { k, at } = resumePoint(); pick(k, at) } }
+function switchMode(m) {
+  if (!$('#schedule').hidden) showSchedule(false)
+  if (m === mode) return
+  mode = m; message = ''; centered = ''
+  history.replaceState(null, '', m === 'personal' ? '/#personal' : '/')
+  renderLists(); render()
+}
+async function identify() {
+  const link = location.hash.match(/^#me=([0-9a-f]{32})$/)?.[1], wants = link || location.hash === '#personal'
+  if (link) history.replaceState(null, '', '/#personal')
+  me = link || store.get('me'); if (!me) return anonymous()
+  try {
+    const r = await fetch('/personal.json', { cache: 'no-store', headers: authHeaders() })
+    if (r.status === 404) { store.set('me', null); store.set('memory', null); me = null; if (link) { message = 'This personal link is no longer valid. Here is the radio.'; history.replaceState(null, '', '/'); render() } return anonymous() }
+    if (!r.ok) throw 0
+    personal = await r.json(); ready = true
+  } catch { me = null; if (link) { message = 'Your playlist does not answer. Reload the page in a moment.'; render() } return }
+  queue = personal.sets.flatMap(s => s.tracks.map(x => ({ ...x, set: s.name })))
+  if (store.get('me') === me) try { merge(JSON.parse(store.get('memory'))) } catch {}
+  store.set('me', me); await readMemory().catch(() => {})
+  $('#modes').hidden = !queue.length
+  if (wants && queue.length) { switchMode('personal'); if (!message) message = memory.here ? `Welcome back, ${personal.first_name}. Picking up where you left off.` : `Hello ${personal.first_name}. This playlist is for you.` }
+  renderLists(); render()
+}
+// Without a personal link, the device gives itself a token on first heart or request: we count hearts, not people.
+async function anonymous() {
+  me = store.get('anonyme')
+  if (me) { try { merge(JSON.parse(store.get('memory'))) } catch {} await readMemory().catch(() => {}) }
+  ready = true; renderLists(); render()
+}
+function ensureToken() {
+  if (me) return false
+  me = [...crypto.getRandomValues(new Uint8Array(16))].map(o => o.toString(16).padStart(2, '0')).join(''); store.set('anonyme', me)
+  return true
+}
+$('#modes').onclick = e => e.target.dataset.mode && switchMode(e.target.dataset.mode)
+$('#heart').innerHTML = HEART_ICON
+$('#heart').onclick = () => {
+  const { x } = shown(); if (!x?.track_id) return
+  if (ensureToken()) {
+    const thanks = message = 'Thank you! The studio will see this heart, without knowing who it is from.'; setTimeout(() => { if (message === thanks) { message = ''; render() } }, 6000)
+  }
+  memory.hearts[x.track_id] = [isLiked(x.track_id) ? 0 : 1, Math.round(now())]; remember(); renderLists(); render()
+}
+$('#request-button').onclick = () => { $('#reply').textContent = ''; $('#request-name-label').hidden = !!personal; $('#request-name').value = store.get('first_name') || ''; $('#request').showModal(); $('#request-text').focus() }
+$('#close').onclick = () => $('#request').close()
+$('#request').onclick = e => { if (e.target === e.currentTarget) e.target.close() }
+$('#request form').onsubmit = async e => {
+  e.preventDefault()
+  const text = $('#request-text').value.trim(), firstName = $('#request-name').value.trim(); if (!text) return
+  const d = [text, Math.round(now()), firstName]
+  $('#send').disabled = true; $('#reply').textContent = 'Sending your request…'; store.set('first_name', firstName || null)
+  try {
+    ensureToken(); await readMemory(); merge({ requests: [d] })
+    if (!(await saveMemory()).ok) throw 0
+    $('#request-text').value = ''; $('#reply').textContent = `Got it, thank you. The studio will see your request: “${text}”.`
+  } catch { memory.requests = memory.requests.filter(x => x !== d); $('#reply').textContent = 'Your request was not sent. It is still written here, try again in a moment.' }
+  $('#send').disabled = false
+}
+let toShare, entries = {}
+const entryOf = async x => x.tags ? x : entries[x.track_id] ??= await fetch(`/tracks/${x.track_id}.json`, { cache: 'no-cache' }).then(r => r.ok ? r.json() : undefined).catch(() => {}) ?? (x.link ? x : undefined)
+const toggleMenu = open => { $('#link-menu').hidden = !open; $('#link-button').setAttribute('aria-expanded', open) }
+$('#link-button').onclick = () => {
+  const { x, h } = shown(); if (!x?.track_id) return
+  entryOf(x)
+  toShare = { x, at: Math.floor(Math.min(x.seconds, Math.max(0, h - x.start))) }
+  $('#from-here').textContent = `From ${mmss(toShare.at)}`; $('#from-here').hidden = toShare.at < 5; toggleMenu($('#link-menu').hidden)
+}
+// Never wait for the network here: browsers only allow copying or sharing right after the click.
+$('#link-menu').onclick = async e => {
+  const from = e.target.dataset.from; if (!from) return
+  const { x, at } = toShare, slug = x.link || entries[x.track_id]?.link, url = `http://localhost:8080/${slug || `?track=${x.track_id}`}${from === '1' && at ? `${slug ? '?' : '&'}t=${mmss(at)}` : ''}`
+  toggleMenu(false); $('#link-button').focus()
+  if (navigator.share && matchMedia('(pointer:coarse)').matches) {
+    try { return await navigator.share({ title: `${x.title}, ${x.artist}`, text: `${x.title}, ${x.artist}, on Radio DIY`, url }) } catch (e) { if (e.name === 'AbortError') return }
+  }
+  try { await navigator.clipboard.writeText(url); $('#link-button').textContent = 'Link copied' } catch { prompt('Copy this link', url) }
+  setTimeout(() => $('#link-button').textContent = 'Share', 2500)
+}
+document.addEventListener('click', e => { if (!e.target.closest('#links')) toggleMenu(false) })
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#link-menu').hidden) { toggleMenu(false); $('#link-button').focus() } })
+
+// --- Display
+function current() {
+  if (solo) return { x: solo, i: -1, h: solo.ready && audio.readyState ? Math.max(0, audio.currentTime - solo.cue) : solo.at }
+  return airedAt(listeningTime() ?? now() - 12)
+}
+function airedAt(h) {
+  const i = past.findLastIndex(x => x.start <= h + .3)
+  return { h, i, x: past[i] ?? past[0] }
+}
+// What the view shows, which may not be what is heard
+function shown() {
+  if (!away()) return current()
+  if (mode === 'radio') return airedAt(now() - 12)
+  const { k, at } = resumePoint(); return { x: { ...queue[k], start: 0, k, personal: true }, i: -1, h: at }
+}
+// Loud tracks draw a wall: spread the loud part out, relative to the track itself. .15 keeps a truly even track even.
+const contrast = v => {
+  const s = v.filter(x => x > .12).sort((a, b) => a - b); if (!s.length) return v
+  const low = s[Math.floor(s.length * .15)], high = s[Math.floor(s.length * .98)], room = Math.max(high - low, .15)
+  return v.map(x => x >= high ? 1 : x >= low ? 1 - .7 * (high - x) / room : x / low * (1 - .7 * (high - low) / room))
+}
+const waveSvg = n => `<svg viewBox="0 0 ${n.length} 40" preserveAspectRatio="none" aria-hidden="true"><path d="${n.map((v, i) => `M${i + .5} ${20 - Math.max(.8, v * 19)}V${20 + Math.max(.8, v * 19)}`).join('')}"/></svg>`
+function fitTitle() {
+  const scene = $('.scene'), css = getComputedStyle(scene), room = Math.max(150, scene.clientHeight - parseFloat(css.paddingTop) * 2 - parseFloat(css.rowGap) * 2 - $('.bottom').offsetHeight - $('#seek').offsetHeight)
+  scene.style.setProperty('--room', room + 'px') // the cover first: its width leaves the title its own
+  const el = $('#title'), l = el.clientWidth, shortScreen = innerHeight <= 500 && innerWidth <= 1000, mobile = innerWidth <= 820, max = shortScreen ? (innerHeight <= 360 ? 52 : 72) : mobile ? innerWidth * .42 : innerWidth <= 1000 ? innerHeight * .4 : room
+  let t = shortScreen || innerWidth <= 560 ? 72 : mobile ? 130 : 230
+  const text = document.createRange(); text.selectNodeContents(el)
+  el.style.overflowWrap = 'normal' // otherwise a broken word stands in for one that fits
+  for (; t > 22; t -= 2) { el.style.setProperty('--size', t + 'px'); if (text.getBoundingClientRect().width < l - 1 && el.offsetHeight <= max) break }
+  el.style.overflowWrap = ''
+}
+const LEVELS = $('link[rel=icon]').getAttribute('href') // at rest
+function favicon(e) {
+  const c = { live: '%23ffb800', down: '%238b93a7' }[e] || '%2337c6b0', on = e === 'playing' || e === 'live'
+  $('link[rel=icon]').href = LEVELS.replace('%2337c6b0', c).replace('M2 10h3v3H2zM6 10h4v3H6zM11 10h3v3h-3z', on ? 'M2 7h3v6H2zM6 3h4v10H6zM11 5h3v8h-3z' : '$&').replace('</svg>', e === 'down' ? "<path d='M2 2l12 12' stroke='%23ff2d4d' stroke-width='2.500'/></svg>" : '</svg>')
+}
+let lastFav = '', heardKey = ''
+const onAirNote = x => down ? 'No news from the radio. Trying again.' : !x ? '' : x.live ? 'Someone is on the decks.' : x.by === 'dj' ? `Picked by the 🤖 DJ${x.set ? `, set “${x.set}”` : ''}` : x.set ? `${x.by === 'programme' ? 'Slot' : 'Set'} “${x.set}”` : ''
+function render() {
+  const { h, i, x } = shown(), playing = !audio.paused, other = away(), heard = playing ? current().x : x, alone = other ? x?.personal : solo
+  const fav = down ? 'down' : playing ? (heard?.live ? 'live' : 'playing') : 'pause'
+  if (fav !== lastFav) favicon(lastFav = fav)
+  const b = (playing || wanted) && !other ? `${PAUSE_ICON}<span>Pause</span>` : `${PLAY_ICON}<span>Listen</span>`
+  if ($('#play').innerHTML !== b) $('#play').innerHTML = b
+  $('#live').hidden = mode === 'personal' || other || !isBehind()
+  $('#prev').disabled = other ? mode === 'radio' : !neighbor(-1); $('#next').disabled = other ? mode === 'radio' || x.k >= queue.length - 1 : !neighbor(1)
+  $('#byline').textContent = message || (other && playing ? (mode === 'personal' ? 'The radio goes on. “Listen” starts your playlist.' : 'Your playlist goes on. “Listen” starts the radio.') : x?.personal ? `Your playlist${x.set ? `, set “${x.set}”` : ''}` : other ? onAirNote(x) : solo?.aired ? `Played ${dayOf(solo.aired, true)} at ${hhmm(solo.aired)}. The next ones follow in order.` : solo ? 'Shared track. The radio is back right after.' : onAirNote(x))
+  $('#links').hidden = !x?.track_id
+  $('#heart').hidden = $('#request-button').hidden = !ready; $('#heart').setAttribute('aria-pressed', isLiked(x?.track_id))
+  $('#note').hidden = mode !== 'personal'; $('#invite').hidden = mode === 'personal'
+  for (const b of $('#modes').children) b.setAttribute('aria-pressed', b.dataset.mode === mode)
+  if (heard && heardKey !== (heardKey = heard.title + '|' + heard.artist)) {
+    document.title = `${heard.title}, ${heard.artist} · Radio DIY`
+    if ('mediaSession' in navigator) navigator.mediaSession.metadata = new MediaMetadata({ title: heard.title, artist: heard.artist, album: 'Radio DIY', artwork: heard.cover ? [{ src: `/covers/${heard.cover}`, type: 'image/webp' }] : [] })
+  }
+  if (!x) return
+  const key = x.track_id + '|' + x.start + '|' + (x.k ?? i)
+  if (key !== seen) {
+    seen = key; $('#album').textContent = $('#tags').textContent = ''
+    if (x.track_id) entryOf(x).then(e => { if (e && seen === key) { $('#album').textContent = [e.album !== e.title && e.album, e.year].filter(Boolean).join(', '); $('#tags').innerHTML = (e.tags || []).map(t => `<span>${esc(t)}</span>`).join(''); fitTitle() } })
+    document.documentElement.style.setProperty('--bg', x.background || '#37c6b0'); document.documentElement.style.setProperty('--ink', x.ink || '#111')
+    $('meta[name=theme-color]').content = x.background || '#37c6b0'
+    $('#title').textContent = x.title; $('#artist').textContent = x.artist
+    $('#cover').hidden = !x.cover; if (x.cover) $('#cover').src = `/covers/${x.cover}`
+    $('#seek').hidden = !(x.seconds > 0)
+    const o = waveSvg(contrast([...(x.wave || '')].map(c => parseInt(c, 36) / 35))); $('#wave').innerHTML = `${o}${o.replace('<svg', '<svg class="available"')}${o.replace('<svg', '<svg class="done"')}`
+    fitTitle(); renderLists()
+  }
+  if (x.seconds > 0) {
+    const t = Math.min(x.seconds, Math.max(0, h - x.start)), z = $('#seek').style
+    z.setProperty('--p', t / x.seconds); z.setProperty('--live', alone ? 1 : Math.min(1, Math.max(0, liveEnd() - x.start) / x.seconds))
+    $('#t1').textContent = mmss(t); $('#t2').textContent = mmss(x.seconds)
+  }
+}
+const thumbnail = x => x.cover ? `<img src="/covers/${esc(x.cover)}" alt="" loading="lazy">` : `<i style="background:${esc(x.background || '#37c6b0')};border:3px solid"></i>`
+let centered = ''
+function renderPersonal() {
+  const focused = document.activeElement?.dataset?.p, at = shown().x.k; let k = -1
+  $('#list').innerHTML = personal.sets.map(s => `<section><h2>${raiseEmoji(esc(s.name))}</h2><ol>${s.tracks.map(x => { k++; const isCurrent = k === at; return `<li class="${isCurrent ? 'current' : ''}"><button type="button" data-p="${k}" ${isCurrent ? 'aria-current="true"' : ''}><span>${k + 1}</span>${thumbnail(x)}<span><b>${esc(x.title)}</b>${esc(x.artist)}</span><span class="end">${isLiked(x.track_id) ? LIKED_ICON : ''}${mmss(x.seconds)}${PLAY_ICON}</span></button></li>` }).join('')}</ol></section>`).join('')
+  if (focused) $(`[data-p="${focused}"]`)?.focus({ preventScroll: true })
+  if (centered !== 'p' + at) { centered = 'p' + at; $('.playlist').scrollTop = Math.max(0, ($('.current')?.offsetTop || 0) - 200) }
+}
+const fetched = new Set()
+function renderLists() {
+  renderOlder()
+  if (mode === 'personal') return renderPersonal()
+  const i = solo?.aired && !away() ? past.findIndex(x => x.start === solo.aired) : shown().i, limit = rewindLimit(), n = past.length - 1
+  past.forEach((x, k) => { if (isCut(k) && !fetched.has(x.track_id)) { fetched.add(x.track_id); entryOf(x) } }) // ready before the click: phones refuse a sound that starts after a wait
+  const row = (x, k) => `<li class="${k === i ? 'current' : ''}"><button type="button" data-k="${k}" ${k === i ? 'aria-current="true"' : ''} title="Play again from the start"><span>${hhmm(x.start)}</span>${thumbnail(x)}<span><b>${esc(x.title)}</b>${esc(x.artist)}</span><span class="end">${isLiked(x.track_id) ? LIKED_ICON : ''}${x.seconds ? mmss(x.seconds) : ''}${PLAY_ICON}</span></button></li>`
+  const p = past.map((x, k) => ({ x, k })).filter(({ x, k }) => k === n || !x.resumed && x.start > limit), part = (t, l) => l ? `<section><h2>${t}</h2><ol>${l}</ol></section>` : ''
+  const d = past[n]; let t = d?.seconds && !d.live ? Math.max(now(), d.start + d.seconds) : 0
+  const ahead = upcoming.slice(0, 5).map(x => { const h = t && hhmm(t); if (t) t += x.seconds; return `<li><div><span>${h || ''}</span>${thumbnail(x)}<span><b>${esc(x.title)}</b>${esc(x.artist)}</span><span>${mmss(x.seconds)}</span></div></li>` }).join('')
+  const focused = document.activeElement?.dataset?.k, el = $('.playlist')
+  $('#list').innerHTML = part('On air', d && row(d, n)) + part('Next', ahead) + part('Already played', p.slice(0, -1).reverse().map(({ x, k }) => row(x, k)).join(''))
+  if (focused) $(`[data-k="${focused}"]`)?.focus({ preventScroll: true })
+  // The playing track stays in view; after that, scroll freely.
+  const isCurrent = $('.current'), key = past[i]?.start + '|' + p.length
+  if (isCurrent && key !== centered) { centered = key; el.scrollTop = i === n || !isBehind() ? 0 : isCurrent.offsetTop - 200 }
+}
+$('#list').onclick = e => { const b = e.target.closest('[data-k],[data-p]'); if (!b) return; if (b.dataset.p) { picked = null; pick(+b.dataset.p); playSolo(); remember() } else { const k = +b.dataset.k, x = past[k]; pickTrack(x); isCut(k) ? playWhole(x) : resumeAt(x.start + .1) } toTop() }
+$('#wave').onclick = e => {
+  const { x, i } = shown(); if (!x?.seconds) return
+  const r = $('#wave').getBoundingClientRect(); const t = (e.clientX - r.left) / r.width * x.seconds
+  take(); solo && !away() ? playSolo(t) : isCut(i) ? playWhole(x, t) : resumeAt(Math.min(x.start + t, liveEdge()))
+}
+$('#wave').onkeydown = e => { const d = { ArrowLeft: -10, ArrowRight: 10 }[e.key]; if (d) { e.preventDefault(); take(); const { x, h, i } = shown(); solo && !away() ? playSolo(Math.max(0, h + d)) : isCut(i) ? playWhole(x, Math.max(0, h + d - x.start)) : resumeAt(Math.min(h + d, liveEdge())) } }
+if ('mediaSession' in navigator) for (const [a, d] of [['previoustrack', -1], ['nexttrack', 1]]) navigator.mediaSession.setActionHandler(a, () => go(d))
+addEventListener('resize', fitTitle); document.fonts?.ready.then(fitTitle)
+$('#play').innerHTML = `${PLAY_ICON}<span>Listen</span>`; favicon('pause'); fitTitle()
+arrive(); identify(); fetchState(); setInterval(fetchState, 10000); fetchHere(); setInterval(fetchHere, 60000); fetchAnnouncement(); setInterval(fetchAnnouncement, 10000); fetchSchedule(); setInterval(fetchSchedule, 10000); setInterval(renderSchedule, 5000); setInterval(render, 500)
+</script></body></html>

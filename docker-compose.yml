@@ -1,0 +1,52 @@
+name: radio-diy
+
+x-build: &build
+  context: .
+  args:
+    RADIO_NAME: ${RADIO_NAME:-Radio DIY}
+    RADIO_URL: ${RADIO_URL:-http://localhost:8080}
+
+services:
+  # Folders, owners and empty lists: liquidsoap does not watch a file that is missing when it starts.
+  setup:
+    build: { <<: *build, target: studio }
+    command: ["bash", "/studio/server/setup.sh"]
+    volumes: [lists:/music, state:/state]
+
+  icecast:
+    build: { <<: *build, target: icecast }
+    environment: [SOURCE_PASSWORD, ADMIN_PASSWORD]
+    restart: unless-stopped
+
+  liquidsoap:
+    build: { <<: *build, target: liquidsoap }
+    environment:
+      SOURCE_PASSWORD:
+      HARBOR_PASSWORD: ${LIVE_PASSWORD}
+      TZ:
+    volumes: ["lists:/music:ro", "${MUSIC_DIR:-./music}:/music/library:ro", "state:/state"]
+    ports: ["${LIVE_LISTEN:-127.0.0.1:8005}:8005"]
+    depends_on: { setup: { condition: service_completed_successfully }, icecast: { condition: service_started } }
+    restart: unless-stopped
+
+  web:
+    build: { <<: *build, target: web }
+    volumes: ["lists:/music:ro", "${MUSIC_DIR:-./music}:/music/library:ro", "state:/srv/all"]
+    ports: ["${PAGE_LISTEN:-127.0.0.1:8080}:80"]
+    depends_on: { setup: { condition: service_completed_successfully }, icecast: { condition: service_started } }
+    restart: unless-stopped
+
+  studio:
+    build: { <<: *build, target: studio }
+    init: true
+    environment:
+      TZ:
+      STUDIO_HOST: ${STUDIO_HOST:-127.0.0.1:8138,localhost:8138}
+    volumes: ["lists:/music", "${MUSIC_DIR:-./music}:/music/library:ro", "state:/state", "./data:/data"]
+    ports: ["${STUDIO_LISTEN:-127.0.0.1:8138}:8138"]
+    depends_on: { web: { condition: service_started } }
+    restart: unless-stopped
+
+volumes:
+  lists:
+  state:
