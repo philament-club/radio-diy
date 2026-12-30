@@ -21,7 +21,7 @@ git clone https://github.com/philament-club/radio-diy && cd radio-diy
 
 The first run writes `.env` with random passwords. Then:
 
-1. Put your music in `music/`, best as `Artist/Album (Year)/NN Title.mp3` (or set `MUSIC_DIR` in `.env` and run `./start.sh` again). It is mounted read-only: nothing here changes your files.
+1. Put your music in `music/`, best as `Artist/Album (Year)/NN Title.mp3` (or set `MUSIC_DIR` in `.env` and run `./start.sh` again). It is mounted read-only: nothing here changes your files. They must be readable by everyone (`chmod -R a+rX music`).
 2. Read it: `docker compose exec studio python3 studio.py index`
 3. Open the studio, http://localhost:8138, pick a few tracks and press “Send to the radio”.
 4. Listen: http://localhost:8080
