@@ -4,6 +4,8 @@ A small web radio of your own: your music, on air day and night, on a page your 
 
 ![The public page: the track on air in giant letters, its cover, its waveform and the playlist](docs/page.webp)
 
+The pictures show the radio this was made for, in French. Yours speaks English.
+
 - **One radio, the same for everyone.** Rewind up to 3 h 30, replay past tracks, then come back to live.
 - **A studio** to prepare what plays: your queue, sets that loop, a weekly programme, a banner, going live with Mixxx.
 - **Volumes levelled and silences trimmed** without re-encoding. An album played in order keeps its own pauses.
@@ -42,7 +44,11 @@ A person can be that DJ, or a script, or an AI agent with the command line. The 
 
 ![The studio: the queue as a strip of coloured tracks, and the library below](docs/studio.webp)
 
-![The programme page as a calendar, with two slots](docs/programme.webp)
+![The studio's week: slots to come in colour, those already played in grey](docs/week.webp)
+
+![The programme on the public page, as a calendar](docs/programme.webp)
+
+<img src="docs/phone.webp" width="300" alt="The public page on a phone">
 
 To go live, point Mixxx (Icecast 2, mount `live`, port 8005, user `source`, `LIVE_PASSWORD` from `.env`) at the machine. The radio switches to you, and back when you stop.
 
@@ -69,4 +75,4 @@ This repository is generated from a radio that runs every day: an English copy i
 
 ## Licence
 
-[MIT](LICENSE). Bundled: [hls.js](licenses/hls.js.txt) (Apache 2.0), [Anton](licenses/anton.txt) (OFL 1.1) and [Pictos](https://github.com/philament-club/pictos), the drawings that replace the emoji ([OFL 1.1](licenses/pictos.txt)).
+[WTFPL](LICENSE), without any warranty. Bundled: [hls.js](licenses/hls.js.txt) (Apache 2.0), [Anton](licenses/anton.txt) (OFL 1.1) and [Pictos](https://github.com/philament-club/pictos), the drawings that replace the emoji (WTFPL). The first two keep their own licences; the covers in the pictures belong to their owners.
