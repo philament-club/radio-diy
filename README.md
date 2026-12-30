@@ -32,7 +32,7 @@ mp3, flac, m4a, ogg, opus and wma are read. Covers come from the files, else fro
 
 ## What plays
 
-In this order: someone live, your queue (played once), the slots of the programme, the 🤖 DJ's sets (in a loop), silence.
+In this order: someone live, the slots of the programme, your queue (played once, it waits for the end of a slot), the 🤖 DJ's sets (in a loop), silence.
 
 The “🤖 DJ” is a list of sets, nothing more: one text file per set in `data/reserve/`, `NN Name.txt`, one `library/Artist/Album/NN Title.mp3` path per line. Create them in the studio, or by hand followed by:
 

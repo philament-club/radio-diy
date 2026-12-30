@@ -23,7 +23,7 @@ h1,h2,p,ol{margin:0;padding:0}ol{list-style:none}button{font:inherit;color:inher
 h1{font:400 27px/1 Pictos,EmojiTitle,Anton,Impact,sans-serif}header a{color:inherit;font-weight:700}
 #announcement:empty{display:none}#announcement{display:flex;gap:16px;align-items:center;padding:14px 30px;background:var(--ink);color:var(--bg);font-weight:800;font-size:21px;line-height:1.25}#announcement p{flex:1;min-width:0;overflow-wrap:anywhere}#announcement button{flex:none;min-height:44px;padding:8px 16px;border:3px solid var(--bg);background:none;font-size:17px;font-weight:800}#announcement button:focus-visible{outline-color:var(--bg)}
 #soon{display:flex;justify-content:space-between;align-items:center;gap:4px 24px;flex-wrap:wrap;padding:12px 30px;background:var(--ink);color:var(--bg);font-weight:800}#soon a{color:inherit;padding:6px 0}#soon a:focus-visible{outline-color:var(--bg)}#announcement:not(:empty)+#soon{border-top:2px solid var(--bg)}
-#schedule{flex:1;min-height:0;overflow:auto}#schedule:focus{outline:0}#schedule .heading{display:flex;justify-content:space-between;align-items:center;gap:4px 24px;flex-wrap:wrap;padding:18px 30px;border-bottom:4px solid var(--ink)}#schedule h2{padding:0}#schedule .heading a{color:inherit;font-weight:700;padding:10px 0}
+#schedule{flex:1;min-height:0;overflow:auto}#schedule:focus{outline:0}#schedule .heading{display:flex;justify-content:space-between;align-items:center;gap:4px 24px;flex-wrap:wrap;padding:18px 30px;border-bottom:4px solid var(--ink)}#schedule h2{padding:0}#schedule .ways{display:flex;flex-wrap:wrap;gap:0 24px}#schedule .ways>*{color:inherit;font:inherit;font-weight:700;padding:10px 0;border:0;background:none;text-decoration:underline;cursor:pointer}#agenda-card p{margin-top:12px}#agenda-card .buttons{flex-wrap:wrap}#agenda-card .big{text-align:center;text-decoration:none}#agenda-card p a{color:inherit;font-weight:700}
 #schedule li{display:grid;grid-template-columns:minmax(170px,24%) minmax(0,1fr);gap:8px 30px;align-items:center;padding:26px 30px;border-bottom:4px solid #111;background:var(--c);color:#111}#schedule b{font:400 27px/1.1 Pictos,EmojiTitle,Anton,Impact,sans-serif;text-transform:uppercase}#schedule b+b{display:block;font-size:clamp(52px,7vw,112px);line-height:1.08;white-space:nowrap}#schedule li b{overflow-wrap:normal}#schedule h3{margin:0;font:400 clamp(38px,6.4vw,100px)/1.1 Pictos,EmojiTitle,Anton,Impact,sans-serif;text-transform:uppercase;overflow-wrap:break-word}#schedule li p{font-weight:700;margin-top:6px}#schedule li .word{font-weight:400;font-size:21px;line-height:1.35;max-width:60ch;overflow-wrap:anywhere}.rest{padding:24px 30px;font-size:21px;font-weight:700}
 .views{display:flex;border:4px solid var(--ink)}.views button,#cal-nav button{min-height:44px;padding:6px 16px;border:0;background:none;color:inherit;font:inherit;font-weight:800;cursor:pointer}.views [aria-pressed=true]{background:var(--ink);color:var(--bg)}
 #cal-nav{display:flex;justify-content:space-between;align-items:center;gap:8px 20px;padding:12px 30px;border-bottom:4px solid var(--ink)}#cal-nav b{font-size:23px;text-align:center}#cal-nav button{border:4px solid var(--ink)}#cal-nav button:disabled{visibility:hidden}
@@ -46,7 +46,7 @@ li .liked{width:16px;height:16px}
 #wave path{stroke:currentColor;stroke-width:.68}.times{display:flex;justify-content:space-between;margin-top:8px;font-weight:700}
 .playlist{position:relative;overflow:auto;border-left:4px solid var(--ink);scrollbar-color:var(--ink) transparent;overscroll-behavior:contain}
 .raised{position:relative;top:-.19em;margin:0 -.05em}h2{font:400 27px/1.1 Pictos,EmojiTitle,Anton,Impact,sans-serif;text-transform:uppercase;padding:18px 18px 10px}
-:where(#list,#older) li>*{width:100%;display:grid;grid-template-columns:50px 48px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 18px;text-align:left;border:0;border-top:2px solid var(--ink);background:none;font-size:16px;line-height:1.25}main,.playlist,#list,#list section,#list h2,#older,#older section,#older h2{background:inherit}#list h2,#older h2{position:sticky;top:0;z-index:1}#more{display:block;width:calc(100% - 36px);margin:14px 18px;padding:12px;border:3px solid var(--ink);background:none;color:inherit;font-weight:800}@media(hover:hover){#more:hover{background:var(--ink);color:var(--bg)}}
+:where(#list,#older) li>*{width:100%;display:grid;grid-template-columns:50px 48px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 18px;text-align:left;border:0;border-top:2px solid var(--ink);background:none;font-size:16px;line-height:1.25}main,.playlist,#list,#list section,#list h2,#older,#older section,#older h2{background:inherit}#list h2,#older h2{position:sticky;top:0;z-index:1}#list .call a{grid-template-columns:50px minmax(0,1fr);padding:12px 18px;background:var(--ink);color:var(--bg);text-decoration:none;overflow-wrap:anywhere}#list .call b{font-size:18px}#more{display:block;width:calc(100% - 36px);margin:14px 18px;padding:12px;border:3px solid var(--ink);background:none;color:inherit;font-weight:800}@media(hover:hover){#more:hover{background:var(--ink);color:var(--bg)}}
 li img,li i{width:48px;height:48px;display:block;object-fit:cover}li b{display:block;overflow-wrap:anywhere}.end{display:flex;gap:8px;align-items:center}
 li.current>*{background:var(--ink);color:var(--bg)}@media(hover:hover){li button:hover{background:var(--ink);color:var(--bg)}}li button:focus-visible{outline-offset:-6px}li.current button:focus-visible{outline-color:var(--bg)}
 @media(min-width:1001px){.bottom{flex-wrap:nowrap}.bottom>div:first-child{min-width:0}#links{flex:none}body{height:100vh;height:100svh}.scene{overflow:auto}}
@@ -71,7 +71,7 @@ dialog{width:min(480px,calc(100vw - 32px));padding:22px;background:var(--bg);col
 <dialog id="slot-card" aria-labelledby="slot-name"><h2 id="slot-name"></h2><div></div><form method="dialog" class="buttons"><button class="big">Close</button></form></dialog>
 <div id="announcement" role="status"></div>
 <div id="soon" hidden><span></span><a href="/programme">The full programme</a></div>
-<section id="schedule" aria-labelledby="schedule-title" tabindex="-1" hidden><div class="heading"><h2 id="schedule-title">The programme</h2><div class="views" role="group" aria-label="Programme layout"><button type="button" data-as="list">List</button><button type="button" data-as="calendar">Calendar</button></div><a href="/">Back to the radio</a></div><div id="cal"><div id="cal-nav"><button type="button" data-step="-1">Before</button><b aria-live="polite"></b><button type="button" data-step="1">After</button></div><div class="days"></div></div><ol></ol><p class="rest">The rest of the time, the 🤖 DJ picks the music, day and night.</p></section>
+<section id="schedule" aria-labelledby="schedule-title" tabindex="-1" hidden><div class="heading"><h2 id="schedule-title">The programme</h2><div class="views" role="group" aria-label="Programme layout"><button type="button" data-as="list">List</button><button type="button" data-as="calendar">Calendar</button></div><div class="ways"><button type="button" id="agenda">Add to my calendar</button><a href="/">Back to the radio</a></div></div><div id="cal"><div id="cal-nav"><button type="button" data-step="-1">Before</button><b aria-live="polite"></b><button type="button" data-step="1">After</button></div><div class="days"></div></div><ol></ol><p class="rest">The rest of the time, the 🤖 DJ picks the music, day and night.</p></section>
 <main><section class="scene" aria-label="On air">
 <div class="top"><p class="title" id="title">Radio DIY</p><img id="cover" alt="" hidden></div>
 <div class="bottom"><div role="status"><p id="artist">A small radio among friends.</p><p id="album"></p><p id="byline"></p><p id="tags"></p></div><div id="links"><button type="button" class="big hollow" id="heart" aria-label="I like this track" aria-pressed="false" hidden></button><button type="button" class="big hollow" id="link-button" aria-expanded="false" aria-controls="link-menu">Share</button><div id="link-menu" hidden><button type="button" data-from="0">From the start</button><button type="button" data-from="1" id="from-here"></button></div></div></div>
@@ -79,6 +79,7 @@ dialog{width:min(480px,calc(100vw - 32px));padding:22px;background:var(--bg);col
 </section>
 <section class="playlist" aria-label="The playlist" tabindex="0"><button type="button" id="request-button" aria-haspopup="dialog" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18" fill="none" stroke="currentColor" stroke-width="4"/></svg>Request a track</button><div id="list"><h2>The playlist is coming…</h2></div><div id="older"></div><button type="button" id="more" hidden>Go further back</button><p class="link" id="note" hidden>This link is yours: whoever has it can listen to your playlist. The radio remembers where you stopped, and the owner sees your hearts.</p><p class="link" id="invite">A friend wants to listen? Send them <a href="http://localhost:8080/">this link</a></p></section></main>
 <footer><button type="button" class="big" id="prev" aria-label="Previous track" title="Previous track"></button><button type="button" class="big" id="play"></button><button type="button" class="big" id="next" aria-label="Next track" title="Next track"></button><button type="button" class="big hollow" id="live" aria-label="Back to live" hidden><span class="long">Back to live</span><span class="short">Live</span></button></footer>
+<dialog id="agenda-card" aria-labelledby="agenda-title"><h2 id="agenda-title">The programme in your calendar</h2><p>Subscribe once, and the coming slots arrive by themselves. A change can take a few hours to show, sometimes a day.</p><p id="agenda-help"></p><label>The address to give to your calendar<input id="agenda-url" readonly></label><div class="buttons"><a class="big" id="agenda-google" target="_blank" rel="noopener noreferrer">Google Calendar</a><button type="button" class="big hollow" id="agenda-copy">Copy the address</button></div><form method="dialog" class="buttons"><button class="big hollow">Close</button></form></dialog>
 <dialog id="request" aria-labelledby="request-title"><form><h2 id="request-title">Request a track</h2><p>A track, an album or an artist. The studio reads the requests and plays what it can.</p>
 <label>What would you like to hear?<input id="request-text" required maxlength="120" autocomplete="off" enterkeyhint="send"></label><label id="request-name-label">Your first name, if you like<input id="request-name" maxlength="30" autocomplete="given-name" enterkeyhint="send"></label>
 <p id="reply" role="status"></p><div class="buttons"><button type="button" class="big hollow" id="close">Close</button><button class="big" id="send">Send</button></div></form></dialog>
@@ -170,10 +171,12 @@ function renderSchedule() {
   $('#cal-nav b').textContent = `${short(dayFrom(page * 7))} to ${short(dayFrom(page * 7 + 6))}`; $('[data-step="-1"]').disabled = !page; $('[data-step="1"]').disabled = page > 2
   for (const b of document.querySelectorAll('.views button')) b.setAttribute('aria-pressed', (b.dataset.as === 'list') === flat)
   $('#soon span').textContent = text; $('#soon').hidden = !text || open; $('#schedule ol').innerHTML = list; fitTitle()
+  if (past.length) renderLists()
 }
 function showSchedule(open) { $('#schedule').hidden = !open; $('main').hidden = open; renderSchedule(); if (open) { fetchSchedule(); $('#schedule').focus({ preventScroll: true }); scrollTo(0, 0) } else render() }
 $('#schedule').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return
+  if (b.id === 'agenda') return subscribe()
   if (b.dataset.as) store.set('programme', b.dataset.as)
   if (b.dataset.step) page = Math.min(3, Math.max(0, page + +b.dataset.step))
   const s = b.dataset.slot && slots.find(s => s.from === +b.dataset.slot)
@@ -181,9 +184,23 @@ $('#schedule').addEventListener('click', e => {
   renderSchedule()
 })
 document.addEventListener('click', e => {
-  const a = e.target.closest('#soon a, #schedule a'); if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return
+  const a = e.target.closest('#soon a, #schedule .ways a, .call a'); if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return
   e.preventDefault(); const open = a.pathname === '/programme'; history.pushState(null, '', open ? '/programme' : mode === 'personal' ? '/#personal' : '/'); showSchedule(open)
 })
+// iPhones and iPads (which claim to be Macs) take a webcal: link; elsewhere the address has to be given to the calendar
+const FEED = 'http://localhost:8080/programme.ics', WEBCAL = FEED.replace(/^https?/, 'webcal')
+function subscribe() {
+  if (/iPhone|iPad/.test(navigator.userAgent) || /Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1) return location.href = WEBCAL
+  const android = /Android/.test(navigator.userAgent)
+  $('#agenda-help').innerHTML = android ? 'Google Calendar can only subscribe from a computer: open this page there. The programme will then reach your phone too.' : `For Google Calendar, the button is enough. For Outlook or another, copy the address and look for “subscribe to a calendar”. On a Mac, <a href="${WEBCAL}">open it in Calendar</a>.`
+  $('#agenda-google').hidden = android; $('#agenda-google').href = `https://calendar.google.com/calendar/render?cid=${encodeURIComponent(WEBCAL)}`
+  $('#agenda-url').value = FEED; $('#agenda-card').showModal()
+}
+$('#agenda-url').onfocus = e => e.target.select()
+$('#agenda-copy').onclick = async () => {
+  try { await navigator.clipboard.writeText(FEED); $('#agenda-copy').textContent = 'Address copied' } catch { $('#agenda-url').focus() }
+  setTimeout(() => $('#agenda-copy').textContent = 'Copy the address', 2500)
+}
 addEventListener('popstate', () => showSchedule(location.pathname === '/programme'))
 addEventListener('visibilitychange', () => { if (!document.hidden) fetchSchedule() })
 
@@ -570,7 +587,10 @@ function renderLists() {
   const row = (x, k) => `<li class="${k === i ? 'current' : ''}"><button type="button" data-k="${k}" ${k === i ? 'aria-current="true"' : ''} title="Play again from the start"><span>${hhmm(x.start)}</span>${thumbnail(x)}<span><b>${esc(x.title)}</b>${esc(x.artist)}</span><span class="end">${isLiked(x.track_id) ? LIKED_ICON : ''}${x.seconds ? mmss(x.seconds) : ''}${PLAY_ICON}</span></button></li>`
   const p = past.map((x, k) => ({ x, k })).filter(({ x, k }) => k === n || !x.resumed && x.start > limit), part = (t, l) => l ? `<section><h2>${t}</h2><ol>${l}</ol></section>` : ''
   const d = past[n]; let t = d?.seconds && !d.live ? Math.max(now(), d.start + d.seconds) : 0
-  const ahead = upcoming.slice(0, 5).map(x => { const h = t && hhmm(t); if (t) t += x.seconds; return `<li><div><span>${h || ''}</span>${thumbnail(x)}<span><b>${esc(x.title)}</b>${esc(x.artist)}</span><span>${mmss(x.seconds)}</span></div></li>` }).join('')
+  // The next slot stands at its place, or last when it is later than the tracks shown
+  const next = (slots || []).find(s => s.from > now()), call = (s, at) => `<li class="call"><a href="/programme"><span>${hhmm(at)}</span><b>${raiseEmoji(esc(named(s)))}</b></a></li>`
+  let called = !next || next.from > now() + 86400
+  const ahead = upcoming.slice(0, 5).map(x => { const h = t && hhmm(t), due = !called && t >= next.from, first = due ? call(next, t) : ''; if (due) called = true; if (t) t += x.seconds; return `${first}<li><div><span>${h || ''}</span>${thumbnail(x)}<span><b>${esc(x.title)}</b>${esc(x.artist)}</span><span>${mmss(x.seconds)}</span></div></li>` }).join('') + (called ? '' : call(next, next.from))
   const focused = document.activeElement?.dataset?.k, el = $('.playlist')
   $('#list').innerHTML = part('On air', d && row(d, n)) + part('Next', ahead) + part('Already played', p.slice(0, -1).reverse().map(({ x, k }) => row(x, k)).join(''))
   if (focused) $(`[data-k="${focused}"]`)?.focus({ preventScroll: true })

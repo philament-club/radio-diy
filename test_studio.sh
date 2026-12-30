@@ -231,6 +231,17 @@ ev 200 /api/schedule "{\"id\":\"$one_off\",\"from\":\"12:00\"}"; grep -q "set=\"
 w=$(date -d "$in2 -$(($(date -d "$in2" +%u) - 1)) days" +%F); ev 200 /api/schedule "{\"id\":\"$id\",\"text\":\" Some  funk \",\"notes\":{\"$w\":\"Guest\",\"2020-01-06\":\"old\"}}"; ev 200 /api/schedule "{\"id\":\"$id\",\"to\":\"01:00\"}"
 python3 -c 'import json,sys; l = [x for x in json.load(open(sys.argv[1])) if x["weekly"]]; assert [(x["text"], x["note"]) for x in l[:2]] == [("Some funk", "Guest"), ("Some funk", "")], l' "$STATE/public/schedule/schedule.json"; ! grep -q old "$STUDIO_DATA/schedule.json"
 ev 400 /api/schedule "{\"id\":\"$id\",\"text\":\"$(printf 'a%.0s' {1..301})\"}"; ev 400 /api/schedule "{\"id\":\"$id\",\"notes\":{\"zz\":\"a\"}}"
+# the same programme for calendar apps: short lines, special characters escaped, one lasting name per date
+python3 - "$STATE/public" <<'PY'
+import json, sys
+raw = open(sys.argv[1] + "/calendar/calendar.ics", "rb").read(); public = json.load(open(sys.argv[1] + "/schedule/schedule.json"))
+assert raw.startswith(b"BEGIN:VCALENDAR\r\n") and raw.endswith(b"END:VCALENDAR\r\n") and all(len(l) <= 75 for l in raw.split(b"\r\n"))
+lines = raw.decode().replace("\r\n ", "").split("\r\n"); uids = [l for l in lines if l.startswith("UID:")]
+assert len(uids) == len(set(uids)) == len(public) and any(l.startswith("DESCRIPTION:") and "\\n\\nGuest\\n\\n" in l for l in lines), lines
+import studio
+one = studio.ics([{"id": "a", "name": "Oh, café ; \\o/" + "ß" * 60, "dj": True, "from": 0, "to": 60, "text": "", "note": ""}]).decode().replace("\r\n ", "")
+assert "SUMMARY:🤖 Oh\\, café \\; \\\\o/ß" in one and "DTSTART:19700101T000000Z\r\nDTEND:19700101T000100Z" in one, one
+PY
 # the resident DJ fills weekly slots, not the owner's
 STUDIO_REMOTE= ./studio.py events | grep -q "^$id .*every week  Night <funk>"; tail -1 "$t/list" | STUDIO_REMOTE= ./studio.py event "$id" - >/dev/null; ! tail -1 "$t/list" | STUDIO_REMOTE= ./studio.py event "$one_off" - 2>/dev/null
 STUDIO_REMOTE= ./studio.py note "$id" "Tonight's  café guest" | grep -q "$(date -d "$in2" +%Y-%m-%d)"; grep -q "\"note\": \"Tonight's caf\\\\u00e9 guest\"\|\"note\": \"Tonight's café guest\"" "$STATE/public/schedule/schedule.json"; STUDIO_REMOTE= ./studio.py note "$one_off" 'One night only' >/dev/null; grep -q '"text": "One night only"' "$STATE/public/schedule/schedule.json"; STUDIO_REMOTE= ./studio.py events "$one_off" | grep -A2 '^Text: One night only$' | grep -q '^library/'; printf '' | STUDIO_REMOTE= ./studio.py note "$id" - >/dev/null; ! grep -q "café guest" "$STATE/public/schedule/schedule.json"

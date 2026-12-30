@@ -26,7 +26,7 @@ With STUDIO_REMOTE set (a command that runs studio.py elsewhere, over ssh for in
 import argparse, array, base64, colorsys, gzip, hashlib, html, io, json, math, os, random, re, secrets, shlex, shutil, subprocess, sys, tarfile, tempfile, threading, time, unicodedata, urllib.error, urllib.request
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, quote, urlparse
@@ -1135,6 +1135,29 @@ def fill_from_sets(entries):
     return done
 
 
+def ics(entries):
+    """The public programme for calendar apps, which come back to read it. A slot keeps its UID when it moves."""
+    text = lambda s: re.sub(r"([\\;,])", r"\\\1", s).replace("\n", "\\n")
+    stamp = lambda t: datetime.fromtimestamp(t, timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    host = urlparse(SITE).hostname
+    lines = ["BEGIN:VCALENDAR", "VERSION:2.0", f"PRODID:-//{host}//programme//EN", "METHOD:PUBLISH", "X-WR-CALNAME:Radio DIY", "REFRESH-INTERVAL;VALUE=DURATION:PT1H", "X-PUBLISHED-TTL:PT1H"]
+    for e in entries:
+        name = e["name"] if "🤖" in e["name"] or not e["dj"] else f"🤖 {e['name']}"
+        words = "\n\n".join(filter(None, (e["text"], e["note"], f"To listen: {SITE}/")))
+        lines += ["BEGIN:VEVENT", f"UID:{e['id']}@{host}", f"DTSTAMP:{stamp(time.time())}", f"DTSTART:{stamp(e['from'])}", f"DTEND:{stamp(e['to'])}",
+                  f"SUMMARY:{text(name)}", f"DESCRIPTION:{text(words)}", f"URL:{SITE}/", "TRANSP:TRANSPARENT", "END:VEVENT"]
+    out = b""
+    for l in [*lines, "END:VCALENDAR"]:
+        # 75 bytes a line at most, never cutting a character
+        row = b""
+        for c in l:
+            if len(row) + len(c.encode()) > 75:
+                out, row = out + row + b"\r\n", b" "
+            row += c.encode()
+        out += row + b"\r\n"
+    return out
+
+
 def sync_schedule(entries=None):
     """Sends the coming slots and the public programme, if they changed."""
     with _schedule:
@@ -1148,7 +1171,7 @@ def sync_schedule(entries=None):
             tracks = slot_tracks(e, a)
             # an empty weekly slot is still a promise: the DJ fills it, or plays the sets as usual
             if tracks or e["weekly"] or e.get("sets"):
-                public.append({"name": e["name"], "from": a, "to": b if e["to"] else -(-b // 300) * 300, "open": not e["to"], "weekly": e["weekly"], "dj": bool(e["weekly"] or e.get("sets")),
+                public.append({"id": f"{e['id']}-{week_of(a)}" if e["weekly"] else e["id"], "name": e["name"], "from": a, "to": b if e["to"] else -(-b // 300) * 300, "open": not e["to"], "weekly": e["weekly"], "dj": bool(e["weekly"] or e.get("sets")),
                                "text": e.get("text", ""), "note": e.get("notes", {}).get(week_of(a), "") if e["weekly"] else ""})
             if tracks and a < t + SCHEDULED_DAYS * 86400:
                 extra = {"slot_from": a, "slot_to": b}
@@ -1163,13 +1186,14 @@ def sync_schedule(entries=None):
                     # it starts late, after the track on air: leave time for its last tracks
                     extra = {"slot_from": a, "slot_to": min([b + 1800, *(o[0] for o, _ in coming[n + 1:n + 2])]), "slot_once": 1}
                 lines += prepare(tracks, "programme", e["name"], extra)
-        public = json.dumps(public, ensure_ascii=False)
+        feed, public = public, json.dumps(public, ensure_ascii=False)
         done, sent = [hashlib.sha1(x.encode()).hexdigest() for x in ("\n".join(lines), public)], load("schedule_sent.json", ["", ""])
         if done[0] != sent[0]:
             send("slots", lines)
             save("schedule_sent.json", [done[0], sent[1]])
         if done[1] != sent[1]:
             push("schedule", public.encode())
+            push("calendar", ics(feed))
             save("schedule_sent.json", done)
 
 

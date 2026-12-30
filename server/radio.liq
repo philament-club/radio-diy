@@ -1,7 +1,7 @@
 settings.server.telnet.set(false)
 
 # /music (read-only): file.m3u = tracks picked by the owner, played once; dj.m3u = the DJ's sets, looped;
-# slots.m3u = the scheduled slots, before the DJ and after the owner's queue; skip = key of the track to cut short.
+# slots.m3u = the scheduled slots, before the owner's queue, which waits for their end, and the DJ; skip = key of the track to cut short.
 # /state (writable): rest of the queue, last DJ track, history, state read by the page, rewindable live.
 def annotated_lines(f) =
   if file.exists(f) then
@@ -73,11 +73,11 @@ ends_at = ref(0.)
 def rec foresee(n, t, queue, slot, others) =
   if n == 0 then [] else
     scheduled = slot_order(t, slot)
-    l = list.hd(default="", list.append(queue, list.append(scheduled, others)))
+    l = list.hd(default="", list.append(scheduled, list.append(queue, others)))
     if l == "" then [] else
       next = t + number(l, r/seconds="([0-9.]+)"/)
-      if queue != [] then [l, ...foresee(n - 1, next, list.tl(queue), slot, others)]
-      elsif scheduled != [] then [l, ...foresee(n - 1, next, [], l, others)]
+      if scheduled != [] then [l, ...foresee(n - 1, next, queue, l, others)]
+      elsif queue != [] then [l, ...foresee(n - 1, next, list.tl(queue), slot, others)]
       else [l, ...foresee(n - 1, next, [], slot, list.tl(others))] end
     end
   end
@@ -117,7 +117,7 @@ def next_track() =
       write_state("/state/last", l)
     end
   end
-  prepared := list.hd(default="", list.append(pending(), list.append(slot_order(time(), last_slot()), dj_order())))
+  prepared := list.hd(default="", list.append(slot_order(time(), last_slot()), list.append(pending(), dj_order())))
   if prepared() == "" then null else request.create(prepared()) end
 end
 
@@ -175,7 +175,7 @@ thread.run(every=2., fun () -> begin
   s = slot_at(time())
   if s != slot_now() then
     slot_now := s
-    if pending() == [] then reprepare() end
+    reprepare()
   end
 end)
 publish_state()

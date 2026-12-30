@@ -6,6 +6,7 @@
 #   publish covers | tracks: a tar archive of covers, or of entries for shared links
 #   publish people: a tar archive, one playlist per token; a token absent from the archive is revoked
 #   publish slots: tracks of the scheduled slots (may be empty)   publish schedule: the public programme, as JSON
+#   publish calendar: the same programme for calendar apps, as iCalendar
 #   publish skip: key of the track on air, to cut it short
 #   publish announcement: the banner on the public page, as JSON ({} removes it)
 set -euo pipefail
@@ -16,14 +17,14 @@ BUCKET=${BUCKET:-none:}
 KEEP_FREE_GB=${KEEP_FREE_GB:-2}
 CLEANUP_GB=${CLEANUP_GB:-0}
 
-case "${1:-}" in file|file-prepend|file-append|dj|skip|personal|covers|tracks|people|announcement|schedule|history|slots) target=$1 ;; *) echo "Usage: publish file|file-prepend|file-append|dj|skip|personal|covers|tracks|people|announcement|schedule|history|slots" >&2; exit 2 ;; esac
+case "${1:-}" in file|file-prepend|file-append|dj|skip|personal|covers|tracks|people|announcement|schedule|calendar|history|slots) target=$1 ;; *) echo "Usage: publish file|file-prepend|file-append|dj|skip|personal|covers|tracks|people|announcement|schedule|calendar|history|slots" >&2; exit 2 ;; esac
 
-if [ "$target" = announcement ] || [ "$target" = schedule ] || [ "$target" = history ]; then
+if [ "$target" = announcement ] || [ "$target" = schedule ] || [ "$target" = calendar ] || [ "$target" = history ]; then
   # Ahead of the lock: a long publication must not hold it back.
   # Its own folder: public/ belongs to liquidsoap, and root in the studio container cannot write there.
   d=$STATE/public/$target; mkdir -p "$d"; new=$(mktemp "$d/.XXXXXX")
-  max=65536; [ "$target" != history ] || max=2000000
-  head -c "$max" > "$new"; chmod 644 "$new"; mv "$new" "$d/$target.json"
+  max=65536; ext=json; case $target in history) max=2000000 ;; calendar) max=2000000; ext=ics ;; esac
+  head -c "$max" > "$new"; chmod 644 "$new"; mv "$new" "$d/$target.$ext"
   exit 0
 fi
 
