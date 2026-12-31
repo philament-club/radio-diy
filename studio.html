@@ -433,7 +433,7 @@ function openSet(c) {
 }
 function pick(c) {
   $('#sets').close(); openSet(c)
-  say(editing === 'file' ? 'Your queue plays before the 🤖 DJ, once.' : eventOf(editing) ? eventHint(editing) : isPersonal(editing) ? `${of(firstName(whoOf(editing)))} playlist does not go on air: it is on their page, with their link.` : 'The 🤖 DJ plays its sets in order when your queue is empty.')
+  say(editing === 'file' ? 'Your queue plays before the 🤖 DJ, once.' : eventOf(editing) ? eventHint(editing) : isPersonal(editing) ? `${of(firstName(whoOf(editing)))} playlist does not go on air: it is on their page, with their link.` : set.length && shelfOf(set) !== 'Mixes' ? ASIDE : 'The 🤖 DJ plays its sets in order when your queue is empty.')
 }
 // --- Choosing a set. Its shelf and its labels come from its tracks: nothing to keep up to date
 const stateOf = c => created.includes(c) ? ' (new)' : edits[c] ? ' (changed)' : ''
@@ -444,6 +444,7 @@ function shelfOf(s) {
   const most = key => { const n = {}; for (const p of s) if (lib.has(p)) n[key(lib.get(p))] = (n[key(lib.get(p))] || 0) + 1; return Math.max(0, ...Object.values(n)) / s.length }
   return most(f => f.p.slice(0, f.p.lastIndexOf('/'))) >= .9 ? 'Albums and concerts' : most(f => fold(f.a).split(/ feat| ft\.|,| & | \+ /)[0]) >= .8 ? 'Artists' : 'Mixes'
 }
+const ASIDE = 'An album, a concert or a single artist: this set does not go on air by itself. Put it in a slot or in your queue.'
 const labelsOf = s => { const n = {}; for (const p of s) for (const t of new Set([...lib.get(p)?.auto || [], ...lib.get(p)?.tags || []])) n[t] = (n[t] || 0) + 1; return Object.keys(n).filter(t => n[t] >= s.length / 2) }
 function drawSetList() {
   const eventDay = c => new Date(weekOf(c) ? dateIn(eventOf(c), weekOf(c)) : eventOf(c).next * 1000).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' })
@@ -535,7 +536,7 @@ $('#send').onclick = async () => {
     else await api(c === 'file' ? '/api/queue' : '/api/sets', { name: c, set: s, is_new: created.includes(c) })
     if (c === 'file') { base = s; sentAt = Date.now(); save() }
     else { if (!c.startsWith('event:')) setTracks(c, s); created = created.filter(n => n !== c); localStorage.created = JSON.stringify(created); if (edits[c] && same(edits[c], s)) delete edits[c]; localStorage.edits = JSON.stringify(edits); drawPicker() }
-    say(eventOf(c) ? s.length ? `Sent: “${labelOf(c)}” will play these tracks.` : `Sent. ${eventHint(c)}` : isPersonal(c) ? `Done: ${of(firstName(whoOf(c)))} playlist is up to date. The link is in “People and links”.` : c !== 'file' ? 'Sent: the 🤖 DJ will follow your version.' : s.length ? 'Sent: your queue plays after the current track.' : 'Sent: the 🤖 DJ takes over again.')
+    say(eventOf(c) ? s.length ? `Sent: “${labelOf(c)}” will play these tracks.` : `Sent. ${eventHint(c)}` : isPersonal(c) ? `Done: ${of(firstName(whoOf(c)))} playlist is up to date. The link is in “People and links”.` : c !== 'file' ? shelfOf(s) !== 'Mixes' ? `Sent. ${ASIDE}` : 'Sent: the 🤖 DJ will follow your version.' : s.length ? 'Sent: your queue plays after the current track.' : 'Sent: the 🤖 DJ takes over again.')
   } catch (e) { say(e.message, true) }
   sending = false; drawSet(); drawOnAir()
 }

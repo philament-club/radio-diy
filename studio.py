@@ -546,6 +546,12 @@ def is_mix(paths):
     return most(lambda p: p.rsplit("/", 1)[0]) < .9 and most(lambda p: re.split(r" feat| ft\.|,| & | \+ ", track(p)["a"].lower())[0]) < .8
 
 
+def rotation():
+    """The sets played between slots. An album, a concert or a single artist only plays in a slot or from the owner's queue."""
+    sets = reserve_sets()
+    return [s for s in sets if s["set"] and is_mix(s["set"])] or sets  # never silent
+
+
 def in_turn(name, paths):
     """A mix plays in the DJ's order the first time, then in another one each time. Its first and last tracks never move."""
     turn = load("turns.json", {}).get("turns", {}).get(name, 0)
@@ -573,7 +579,7 @@ def turn_sets():
 
 
 def prepare_reserve():
-    lines = [l for s in reserve_sets() for l in prepare(in_turn(unnumbered(s["name"]), s["set"]), "dj", re.sub(r"^\d+ ", "", s["name"]))]
+    lines = [l for s in rotation() for l in prepare(in_turn(unnumbered(s["name"]), s["set"]), "dj", re.sub(r"^\d+ ", "", s["name"]))]
     if not lines:
         raise StudioError("The 🤖 DJ has no sets yet.")
     if duplicates := {l for l in lines if lines.count(l) > 1}:
@@ -781,7 +787,7 @@ def dashboard(names=False):
             src = json.load(r)["icestats"].get("source", [])
         return sum(int(x.get("listeners", 0)) for x in (src if isinstance(src, list) else [src]))
     personal = sum(1 for j in load("people.json", {}).values() if t - safe(lambda: memory(j)["here"]["when"], 0) < 60)
-    r = [l for s in reserve_sets() for l in s["set"]]
+    r = [l for s in rotation() for l in s["set"]]
     return {"when": round(t),
             "state": "down" if not e else "live" if m and m.get("live") else "silence" if not m or t > m["start"] + (m.get("seconds") or 0) + 90 else "ok",
             "now": m and {k: m.get(k) for k in ("title", "artist", "cover", "background", "ink", "start", "seconds", "by", "set")},
@@ -946,16 +952,25 @@ def push(kind, data):
     return r.stdout.decode()
 
 
+REST_DAYS = 3
+
+
 def resume_reserve(lines):
     """The reserve loops: restart it after its last played track still there, or the radio would go back to the first."""
     played = [*(on_air() or {}).get("played", []), *reversed(load("history.json", []))]
     field = lambda l, c: (re.search(rf'[:,]{c}="((?:[^"\\]|\\.)*)"', l) or [0, ""])[1].replace('\\"', '"')
     at = {(field(l, "track_id"), field(l, "set")): k for k, l in enumerate(lines)}
     by_key, names = {c: k for (c, _), k in reversed(at.items())}, {n for _, n in at}
+    aside = {unnumbered(s["name"]) for s in reserve_sets()} - names
     # a renamed set is found again by its track
-    places = (at.get((x["track_id"], x.get("set")), -1) if x.get("set") in names else by_key.get(x["track_id"], -1) for x in played if x["by"] == "dj")
+    places = (at.get((x["track_id"], x.get("set")), -1) if x.get("set") in names else by_key.get(x["track_id"], -1) for x in played if x["by"] == "dj" and x.get("set") not in aside)
     i = next((k for k in places if k >= 0), -1)
-    return lines[i + 1:] + lines[:i + 1]
+    # what was on air lately, in a slot or in the owner's queue too, waits behind the rest; the longest unheard first
+    heard = {}
+    for x in played:
+        if x.get("start", 0) > time.time() - REST_DAYS * 86400:
+            heard[x["track_id"]] = max(x["start"], heard.get(x["track_id"], 0))
+    return sorted(lines[i + 1:] + lines[:i + 1], key=lambda l: heard.get(field(l, "track_id"), 0))
 
 
 def send_pages(paths):

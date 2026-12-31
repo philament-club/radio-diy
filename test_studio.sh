@@ -301,6 +301,17 @@ studio.index = lambda: {p: 1 for l in pool.values() for p in l}; studio.reserve_
 for k in range(200):
     l = studio.arrange(["a", "b"], 7200, k); assert len(l) == len(set(l)) == 36 and {p[0] for p in l} == {"a", "b"} and all(x[:2] != y[:2] for x, y in zip(l, l[1:])), l
 assert studio.arrange(["a", "b"], 7200, 1) == studio.arrange(["a", "b"], 7200, 1) and len(studio.arrange(["a"], 1e6, 1)) == 40 and studio.arrange(["nothing"], 7200, 1) == []
+# albums and single artists stay out of the rotation, and the reserve resumes after the last set of the rotation; alone, they still play
+studio.reserve_sets = lambda: [{"name": n, "set": s} for n, s in (("01 Mix", ["m/x/1", "n/y/2"]), ("02 Album", ["o/z/1", "o/z/2"]), ("03 Mix bis", ["p/x/1", "q/y/2"]))]
+studio.track = lambda p: {"a": p.split("/")[0]}
+assert [s["name"] for s in studio.rotation()] == ["01 Mix", "03 Mix bis"]
+studio.on_air = lambda: {"played": [{"track_id": "q2", "set": "Album", "by": "dj"}, {"track_id": "n2", "set": "Mix", "by": "dj"}]}
+r = studio.resume_reserve([f'annotate:track_id="{c}",set="{n}":x' for c, n in (("m1", "Mix"), ("n2", "Mix"), ("p1", "Mix bis"), ("q2", "Mix bis"))]); assert 'track_id="p1"' in r[0], r
+# heard two days ago, even in a slot: it waits behind the others; four days ago: it is back in its place
+import time
+studio.on_air = lambda: {"played": [{"track_id": c, "set": "x", "by": "programme", "start": time.time() - d * 86400} for c, d in (("a", 1), ("b", 2), ("c", 4))]}
+r = studio.resume_reserve([f'annotate:track_id="{c}",set="Mix":x' for c in "abcd"]); assert [l.split('"')[1] for l in r] == list("cdba"), r
+studio.reserve_sets = lambda: [{"name": "02 Album", "set": ["o/z/1", "o/z/2"]}]; assert len(studio.rotation()) == 1
 studio.save("schedule.json", [])
 PY
 # cleanup, only if space runs short: an old unlisted track goes, the one in slots.m3u stays; no library folder, no error
@@ -322,7 +333,7 @@ import studio
 L = lambda c, s: f'annotate:artist="x",track_id="{c}",by="dj",set="{s}",seconds="1":/music/x'
 lines, P = [L("a1", "A"), L("a2", "A"), L("b1", "B"), L("a1", "B"), L("b2", 'C \\"c\\"')], lambda c, s, by="dj": {"track_id": c, "set": s, "by": by}
 def first(played, hist=()):
-    studio.on_air, studio.load = lambda: {"played": played}, lambda n, d=None: list(hist)
+    studio.on_air, studio.load, studio.reserve_sets = lambda: {"played": played}, lambda n, d=None: list(hist), lambda: []
     r = studio.resume_reserve(lines); assert sorted(r) == sorted(lines); return r[0]
 for played, hist, i in ([], (), 0), ([P("a1", "B")], (), 4), ([P("zz", "B"), P("b1", "B")], (), 3), ([P("b2", "A"), P("a1", "A")], (), 1), ([P("x", "", "owner")] * 80, [P("a1", "A"), P("a2", "A")], 2), ([P("a2", "Renamed")], (), 2), ([P("b2", 'C "c"')], (), 0):
     assert first(played, hist) == lines[i], (played[-1:], hist)
@@ -339,7 +350,7 @@ order = lambda n: [p for name, p in sent[-1] if name == n]
 studio.turn_sets(); assert order("Mix") == sets["Mix"]; studio.turn_sets(); assert len(sent) == 1
 seen = [sets["Mix"]]
 for name in ("Album", "Mix") * 3:
-    air[0] = name; studio.turn_sets(); m = order("Mix"); assert order("Album") == sets["Album"] and sorted(m) == sorted(sets["Mix"]) and (m[0], m[-1]) == ("m0/0", "m5/23")
+    air[0] = name; studio.turn_sets(); m = order("Mix"); assert not order("Album") and sorted(m) == sorted(sets["Mix"]) and (m[0], m[-1]) == ("m0/0", "m5/23")
     assert all(a.split("/")[0] != b.split("/")[0] for a, b in zip(m[:-1], m[1:-1])), m
     if name == "Album":
         assert m not in seen; seen.append(m)
