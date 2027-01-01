@@ -204,6 +204,13 @@ def tagger():
     return shown
 
 
+def video_of(p, videos):
+    """The video a track comes from, or shows it: link at the right second, and whose channel it is."""
+    if v := videos.get(p):
+        return {"video": {"url": f"https://youtu.be/{v['id']}" + (f"?t={v['t']}" if v.get("t") else ""), "by": v.get("ch", ""), "home": v.get("cu", "")}}
+    return {}
+
+
 def clean_tag(t):
     return re.sub(r"[\s-]+", "-", str(t).lower().replace("’", "'").lstrip("# ").strip())
 
@@ -234,6 +241,11 @@ def check_genres(g):
         raise StudioError("genres.json does not have the right shape.")
     if not all(isinstance(l.get("emoji"), str) and n == clean_tag(n) for n, l in g.get("labels", {}).items()):
         raise StudioError("labels.json does not have the right shape.")
+    # these addresses end up on the public page
+    for p, v in g.get("videos", {}).items():
+        if not (isinstance(v, dict) and re.fullmatch(r"[\w-]{11}", str(v.get("id")), re.A) and type(v.get("t", 0)) is int and v.get("t", 0) >= 0
+                and isinstance(v.get("ch", ""), str) and len(v.get("ch", "")) <= 100 and re.fullmatch(r"(https://www\.youtube\.com/[^\s\"'<>]{1,150})?", v.get("cu", ""))):
+            raise StudioError(f"sources-youtube.json is malformed: {p}")
     return g
 
 
@@ -832,7 +844,7 @@ def put(kind, seen, dry_run):
             lines = send_people(dry_run=True)
         if dry_run:
             return lines
-        old = Path(t, "ancien")
+        old = Path(t, "old")
         if current.exists():
             current.rename(old)
         Path(t, kind).rename(current)
@@ -862,7 +874,7 @@ def forward(a):
         build_index(a.playlist)
         run_remote(["receive-index"], gzip.compress((DATA / "index.json").read_bytes()))
     elif a.cmd == "genres":
-        g = check_genres(load("genres.json", {}) | {"labels": load("labels.json", {})})
+        g = check_genres(load("genres.json", {}) | {"labels": load("labels.json", {}), "videos": load("sources-youtube.json", {})})
         run_remote(["receive-genres"], json.dumps(g, ensure_ascii=False).encode())
         print(f"Genres sent: {len(g['artists'])} artists")
     elif a.cmd == "queue":
@@ -919,10 +931,10 @@ def public_entry(p):
              "gain": a["gain"], "cover": j["image"], "background": j["background"], "ink": j["ink"], "wave": waveform(a), "sound": track_key(p) + Path(p).suffix.lower()}
 
 
-def track_page_files(p, tags_of):
+def track_page_files(p, tags_of, videos):
     """Files served for a shared link: the entry read by the page, and the messaging-app preview."""
     f, j, l, entry, site = track(p), cover(p), slug(p), public_entry(p), "http://localhost:8080"
-    entry |= {"tags": tags_of(f)}  # not in public_entry: a personal playlist would keep old ones
+    entry |= {"tags": tags_of(f)} | video_of(p, videos)  # not in public_entry: a personal playlist would keep old ones
     title = html.escape(f"{f['t']}, {f['a']}")
     image = f"{site}/covers/{Path(j['image']).stem}.jpg" if j["image"] else f"{site}/share.jpg"
     og = {"og:site_name": "Radio DIY", "og:type": "music.song", "og:locale": "en_US", "og:title": title, "og:description": "Listen on Radio DIY",
@@ -977,14 +989,14 @@ def send_pages(paths):
     """Covers and entries, only those the radio does not have yet."""
     from PIL import Image
     sent = load("envoyes.json", {})
-    covers, pages, fresh_entries, tags_of = {}, {}, {}, tagger()
+    covers, pages, fresh_entries, tags_of, videos = {}, {}, {}, tagger(), load("genres.json", {}).get("videos", {})
     for p in paths:
         if (image := cover(p)["image"]) and image not in sent and image not in fresh_entries:
             im = Image.open(DATA / "covers" / image)
             im.save(t := io.BytesIO(), "JPEG", quality=80)
             covers |= {image: (DATA / "covers" / image).read_bytes(), f"{Path(image).stem}.jpg": t.getvalue()}
             fresh_entries[image] = 1
-        page_files = track_page_files(p, tags_of)
+        page_files = track_page_files(p, tags_of, videos)
         if sent.get(track_key(p)) != (h := hashlib.sha1(b"".join(page_files.values())).hexdigest()):
             pages |= page_files
             fresh_entries[track_key(p)] = h

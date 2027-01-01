@@ -67,7 +67,7 @@ Port 8005 takes the live sound, protected by its password only, in clear: keep i
 - `STUDIO_ALLOWED` (addresses, behind a proxy that sets `X-Forwarded-For`) and `STUDIO_HOST` restrict who may open the studio. See the settings at the top of `studio.py`.
 - The dashboard counts VLC listeners. Listeners on the page, listening time and cities need a small collector of your own that reads the web server's log: `/heard.json` is requested once a minute while the sound plays. Without it, those boxes stay empty.
 - Genres and moods for the search go in `data/genres.json`: `{"artists": {"Nina Simone": ["jazz"]}, "albums": {}, "tracks": {}, "synonyms": {"party": "funk"}}`.
-- “Mix” chains sets at random. To say which go well together, fill in `CHORDS` in `studio.html`.
+- “Top up” adds tracks from sets that go well together; “Shuffle” only changes the order. To say which go well together, fill in `CHORDS` in `studio.html`.
 - Back up `data/`. The rest can be rebuilt.
 - Tests: `./test_studio.sh` (needs ffmpeg, rclone, node and [uv](https://docs.astral.sh/uv/)).
 

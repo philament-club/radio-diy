@@ -187,6 +187,18 @@ print(json.dumps({"upcoming": [], "played": [json.dumps(row), json.dumps(row | {
 PY
 for i in 1 2; do STUDIO_STATE="file://$t/hist-state.json" STUDIO_REMOTE= python3 -c 'import studio; studio.sync_history()'; done
 python3 -c 'import json,sys; h = json.load(open(sys.argv[1])); assert len(h) == 1 and h[0]["sound"] and "library" not in str(h), h' "$STATE/public/history/history.json"
+# video sources: a link at the right second, the channel named; no address from elsewhere on the public page
+python3 - <<'PY'
+import studio
+ok = {"id": "aB3-_567890", "t": 75, "ch": "A channel", "cu": "https://www.youtube.com/@a.channel"}
+assert studio.video_of("x", {"x": ok}) == {"video": {"url": "https://youtu.be/aB3-_567890?t=75", "by": "A channel", "home": ok["cu"]}} and studio.video_of("y", {"x": ok}) == {}
+g = lambda v: studio.check_genres({"artists": {"A": ["funk"]}, "videos": {"x": v}})
+g(ok); g({"id": ok["id"]})
+for bad in {"id": "court"}, {"t": 3}, ok | {"t": -1}, ok | {"t": "75"}, ok | {"cu": "javascript:alert(1)"}, ok | {"cu": "https://www.youtube.com.example.test/"}, ok | {"ch": 3}, "x":
+    try: g(bad)
+    except studio.StudioError: continue
+    raise AssertionError(bad)
+PY
 # genres: the most precise list wins; a malformed file is refused and the good one stays
 STUDIO_REMOTE= python3 -c 'import json,studio; f = {"p": "library/A/B/01 x.mp3", "a": "A"}; g = {"artists": {"A": ["rock"]}, "albums": {"library/A/B": ["live"]}, "tracks": {}, "synonyms": {}}
 studio.save("genres.json", g); assert studio.genres()[0](f) == ["live"] and studio.genres()[0](f | {"p": "library/A/C/01 x.mp3"}) == ["rock"]'
@@ -366,6 +378,13 @@ PY
 cat >> "$t/m.mjs" <<'JS'
 import assert from 'node:assert'
 const names = [...'abcdef']
+// shuffle: the same tracks, another order, a frequent artist spread from end to end
+const list = Array.from({ length: 30 }, (_, i) => ({ p: `t${i}`, a: i < 6 ? `Big feat. ${i}` : `a${i}` })), orders = new Set()
+for (let k = 0; k < 200; k++) {
+  const l = shuffle(list), at = l.flatMap((p, i) => +p.slice(1) < 6 ? [i] : []); orders.add(l.join())
+  assert.deepEqual([...l].sort(), list.map(x => x.p).sort()); assert(at[5] - at[0] > 15, at)
+}
+assert(orders.size > 190)
 for (const a of names) for (const b of names) assert(!(matches(0, a, b) && matches(1, a, b)), `${a} / ${b}`)
 const sets = names.map(name => ({ name, tracks: Array.from({ length: 20 }, (_, i) => ({ p: `${name}#${i}`, a: `${name} ${i % 12}`, d: 240 })) })), of = p => p.replace(/#\d+$/, '')
 for (let k = 0; k < 500; k++) {
