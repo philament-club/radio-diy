@@ -486,7 +486,8 @@ def cover(p):
     from PIL import Image
     f = track(p)
     key = hashlib.sha1(str(Path(p).parent).encode()).hexdigest()[:16]
-    if j := load(f"covers/{key}.json", None):
+    # a mixed folder has no cover of its own: its tracks may each have one
+    if j := load(f"covers/{hashlib.sha1(p.encode()).hexdigest()[:16]}.json", None) or load(f"covers/{key}.json", None):
         return j
     blank = {"image": "", "background": GREEN, "ink": "#111111"}
     try:

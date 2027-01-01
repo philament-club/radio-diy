@@ -212,6 +212,14 @@ for bad in {"p": "x"}, {}, {"a": ""}, {"t": "a\nb"}, {"year": "1976"}, "x":
     raise AssertionError(bad)
 send({}); assert studio.track(p) == before
 PY
+# covers: a track's own goes before its folder's
+STUDIO_REMOTE= python3 - <<'PY'
+import hashlib, studio
+p = next(iter(studio.index())); name = lambda x: f"covers/{hashlib.sha1(x.encode()).hexdigest()[:16]}.json"
+folder = studio.cover(p); studio.save(name(p), folder | {"image": "own.webp"})
+assert studio.cover(p)["image"] == "own.webp"
+(studio.DATA / name(p)).unlink(); assert studio.cover(p) == folder
+PY
 # genres: the most precise list wins; a malformed file is refused and the good one stays
 STUDIO_REMOTE= python3 -c 'import json,studio; f = {"p": "library/A/B/01 x.mp3", "a": "A"}; g = {"artists": {"A": ["rock"]}, "albums": {"library/A/B": ["live"]}, "tracks": {}, "synonyms": {}}
 studio.save("genres.json", g); assert studio.genres()[0](f) == ["live"] and studio.genres()[0](f | {"p": "library/A/C/01 x.mp3"}) == ["rock"]'
