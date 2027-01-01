@@ -199,6 +199,19 @@ for bad in {"id": "court"}, {"t": 3}, ok | {"t": -1}, ok | {"t": "75"}, ok | {"c
     except studio.StudioError: continue
     raise AssertionError(bad)
 PY
+# corrections: shown over the tags at once, gone when removed; anything else is refused
+STUDIO_REMOTE= python3 - <<'PY'
+import studio
+p, before = next(iter(studio.index().items()))
+send = lambda c: studio.save("genres.json", studio.check_genres({"artists": {"A": ["funk"]}, "corrections": c}))
+send({p: {"a": "The Meters", "t": "Good Old Funky Music"}})
+assert studio.track(p) == before | {"a": "The Meters", "t": "Good Old Funky Music"}
+for bad in {"p": "x"}, {}, {"a": ""}, {"t": "a\nb"}, {"year": "1976"}, "x":
+    try: send({p: bad})
+    except studio.StudioError: continue
+    raise AssertionError(bad)
+send({}); assert studio.track(p) == before
+PY
 # genres: the most precise list wins; a malformed file is refused and the good one stays
 STUDIO_REMOTE= python3 -c 'import json,studio; f = {"p": "library/A/B/01 x.mp3", "a": "A"}; g = {"artists": {"A": ["rock"]}, "albums": {"library/A/B": ["live"]}, "tracks": {}, "synonyms": {}}
 studio.save("genres.json", g); assert studio.genres()[0](f) == ["live"] and studio.genres()[0](f | {"p": "library/A/C/01 x.mp3"}) == ["rock"]'

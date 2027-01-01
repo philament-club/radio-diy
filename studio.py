@@ -147,14 +147,21 @@ def build_index(playlist=None):
 _index = (0, {})
 
 
+def corrections():
+    """The DJ's {path: {a, t, album, year}}, over poor tags: the files stay as they are. Online, they come with the genres."""
+    sent = load("genres.json", {})
+    return sent["corrections"] if "corrections" in sent else load("corrections.json", {})
+
+
 def index():
     global _index
     f = DATA / "index.json"
     if not f.exists():
         build_index()
     # `./studio.py index` may run while the page is open
-    if (m := f.stat().st_mtime_ns) != _index[0]:
-        _index = (m, {x["p"]: x for x in load("index.json", [])})
+    if (m := [x.stat().st_mtime_ns for x in (f, DATA / "genres.json", DATA / "corrections.json") if x.exists()]) != _index[0]:
+        fixed = corrections()
+        _index = (m, {x["p"]: x | fixed.get(x["p"], {}) for x in load("index.json", [])})
     return _index[1]
 
 
@@ -246,6 +253,10 @@ def check_genres(g):
         if not (isinstance(v, dict) and re.fullmatch(r"[\w-]{11}", str(v.get("id")), re.A) and type(v.get("t", 0)) is int and v.get("t", 0) >= 0
                 and isinstance(v.get("ch", ""), str) and len(v.get("ch", "")) <= 100 and re.fullmatch(r"(https://www\.youtube\.com/[^\s\"'<>]{1,150})?", v.get("cu", ""))):
             raise StudioError(f"sources-youtube.json is malformed: {p}")
+    for p, c in g.get("corrections", {}).items():
+        if not (isinstance(c, dict) and c and c.keys() <= {"a", "t", "album", "year"} and type(c.get("year", 0)) is int
+                and all(isinstance(c[k], str) and c[k].strip() and c[k].isprintable() and len(c[k]) <= 200 for k in c.keys() - {"year"})):
+            raise StudioError(f"corrections.json is malformed: {p}")
     return g
 
 
@@ -874,7 +885,9 @@ def forward(a):
         build_index(a.playlist)
         run_remote(["receive-index"], gzip.compress((DATA / "index.json").read_bytes()))
     elif a.cmd == "genres":
-        g = check_genres(load("genres.json", {}) | {"labels": load("labels.json", {}), "videos": load("sources-youtube.json", {})})
+        g = check_genres(load("genres.json", {}) | {"labels": load("labels.json", {}), "videos": load("sources-youtube.json", {}), "corrections": load("corrections.json", {})})
+        if lost := g["corrections"].keys() - index().keys():
+            raise StudioError("corrections.json: not in the library: " + ", ".join(sorted(lost)))
         run_remote(["receive-genres"], json.dumps(g, ensure_ascii=False).encode())
         print(f"Genres sent: {len(g['artists'])} artists")
     elif a.cmd == "queue":
